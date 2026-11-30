@@ -481,8 +481,9 @@ main { padding-bottom: 120px; }
 .cp-btns button:focus-visible { outline: 2px solid var(--sc); outline-offset: 2px; }
 @keyframes cpIn { from { opacity: 0; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .cp-steps li, .cp-ans { animation: none; } }
-.secnav .sec[data-sec="doors"] { color: var(--dim); }
-@media (max-width: 700px) { .secnav .sec[data-sec="doors"] svg { display: block; } .secnav .sec[data-sec="doors"] .N { display: none; } }
+.secnav .sec[data-sec="doors"] { color: var(--dim); padding-inline: 11px; }
+.secnav .sec[data-sec="doors"] svg { display: block; width: 18px; height: 18px; }
+.sect h2.big, .sect h2.mid { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--pg) 70%, transparent); text-decoration-thickness: 3px; text-underline-offset: .22em; text-decoration-skip-ink: auto; }
 
 /* Picture it plates */
 .plate .pl-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 14px; max-width: 920px; }
@@ -545,7 +546,7 @@ main { padding-bottom: 120px; }
 <header class="top gut">
   <button class="iconbtn fglass backbtn off" id="backBtn" type="button" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <nav class="secnav fglass" aria-label="Topics">
-    <a class="sec" data-sec="doors" href="index.html" aria-label="Home: all classes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14M5 12h14M5 17.5h14"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg><span class="L">Home</span><span class="S">Home</span><span class="N">Home</span></a>
+    <a class="sec" data-sec="doors" href="index.html" aria-label="Home: all classes" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M6 9.6V20h12V9.6"/><path d="M10 20v-5.5h4V20"/></svg></a>
     <a class="sec" data-sec="home" href="#home" aria-label="Biology start"><span class="L">Biology</span><span class="S">Bio</span><span class="N">Bio</span></a>
     <a class="sec" data-sec="division" href="#division"><span class="L">Cell Division</span><span class="S">Division</span><span class="N">1</span></a>
     <a class="sec" data-sec="meiosis" href="#meiosis"><span class="L">Meiosis</span><span class="S">Meiosis</span><span class="N">2</span></a>
@@ -565,7 +566,7 @@ main { padding-bottom: 120px; }
   <div class="hero gut">
     <div class="kicker fade">BIOL 11A &middot; <b>Exam 4</b></div>
     <h1 class="giant fade" style="--d:.08s">Hi mi amor! Good luck on your exam! :)</h1>
-    <p class="lede fade" style="--d:.16s">Cell division to biotech, one picture at a time. Your exam is <b>Tuesday, Nov 24</b>: multiple choice, fill-in and short answer.</p>
+    <p class="lede fade" style="--d:.16s">Cell division to biotech, one picture at a time. Your final is <b>Thursday, Dec 11</b>.</p>
     <a class="vbtn fade" style="--d:.2s" href="#home-videos"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><b>Watch the videos</b><small>All 30, by topic</small></span></a>
     <ul class="lcards">
       <li class="rv"><a class="lcard tc-division" href="#division-try"><span class="pk"><i></i>Counting drill</span><canvas data-anim="split" aria-hidden="true"></canvas><b class="t">Count like a pro</b><span class="ps">Chromosomes, chromatids and DNA at any phase. Your focus area.</span></a></li>
