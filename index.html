@@ -526,11 +526,18 @@ a.card:focus-visible { outline: 2px solid var(--dk); outline-offset: 3px; }
 .a-wave { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; }
 .a-arw { fill: none; stroke: var(--dk); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: no-preference) {
-  .a-draw { stroke-dasharray: 200; stroke-dashoffset: 200; animation: a-dr 2.2s var(--ease) .4s forwards; }
-  @keyframes a-dr { to { stroke-dashoffset: 0; } }
+  .a-draw { stroke-dasharray: 200; stroke-dashoffset: 200; animation: a-dr 5s ease-in-out .3s infinite; }
+  @keyframes a-dr { 0% { stroke-dashoffset: 200; } 45%, 72% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -200; } }
+  .a-p { animation: a-pp 5s ease-in-out .3s infinite; }
+  @keyframes a-pp { 0%, 30% { opacity: 0; } 45%, 72% { opacity: 1; } 90%, 100% { opacity: 0; } }
+  .a-t { animation: a-pp 5s ease-in-out .3s infinite; }
+  .a-breathe { transform-box: fill-box; transform-origin: center; animation: a-br 3.2s ease-in-out infinite alternate; }
+  @keyframes a-br { from { transform: scale(.97); } to { transform: scale(1.03); } }
+  .a-bob { animation: a-bb 2.6s ease-in-out infinite alternate; }
+  @keyframes a-bb { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
   .a-pulse { animation: a-pl 3s ease-in-out infinite; }
   @keyframes a-pl { 50% { opacity: .55; } }
-  .a-spin { transform-box: fill-box; transform-origin: center; animation: a-sp 14s linear infinite; }
+  .a-spin { transform-box: fill-box; transform-origin: center; animation: a-sp 8s linear infinite; }
   @keyframes a-sp { to { transform: rotate(360deg); } }
   .a-swing { transform-origin: 60px 12px; animation: a-sw 2.2s ease-in-out infinite alternate; }
   @keyframes a-sw { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
@@ -554,11 +561,11 @@ a.card:focus-visible { outline: 2px solid var(--dk); outline-offset: 3px; }
     <circle class="a-p" cx="43" cy="55.2" r="5.5"/><text class="a-tx" x="74" y="22">f′(x)</text></svg></span>
       <span class="txt"><span class="k"><i></i>Math 5A <span class="flag">Next exam</span></span><b class="t">Math</b><span class="p">Exam 3 on <b>Tuesday, Dec 1</b>. Limits to optimization, with graphs you can drag.</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
     <a class="card fade" style="--dd:#4CC266;--dl:#237733;--d:0.28s" href="bio.html"><span class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><rect class="a-bg" width="120" height="120"/>
-    <ellipse class="a-cell" cx="48" cy="62" rx="38" ry="34"/><circle class="a-nuc a-pulse" cx="44" cy="58" r="13"/><circle class="a-bg" cx="47" cy="55" r="4"/>
+    <g class="a-breathe"><ellipse class="a-cell" cx="48" cy="62" rx="38" ry="34"/><circle class="a-nuc a-pulse" cx="44" cy="58" r="13"/><circle class="a-bg" cx="47" cy="55" r="4"/>
     <g class="a-spin"><ellipse class="a-mito" cx="66" cy="80" rx="10" ry="5"/><path class="a-mi" d="M59 80q3-3 5 0t5 0t5 0"/></g>
-    <ellipse class="a-org" cx="27" cy="78" rx="6" ry="3.5"/><ellipse class="a-org" cx="66" cy="40" rx="5" ry="3"/>
-    <path class="a-h" d="M96 12c12 9 12 18 0 27s-12 18 0 27s12 18 0 27"/><path class="a-h2" d="M112 12c-12 9-12 18 0 27s12 18 0 27s-12 18 0 27"/>
-    <path class="a-rung" d="M98 21h12M98 48h12M98 75h12M101 34h6M101 61h6M101 88h6"/></svg></span>
+    <ellipse class="a-org" cx="27" cy="78" rx="6" ry="3.5"/><ellipse class="a-org" cx="66" cy="40" rx="5" ry="3"/></g>
+    <g class="a-bob"><path class="a-h" d="M96 12c12 9 12 18 0 27s-12 18 0 27s12 18 0 27"/><path class="a-h2" d="M112 12c-12 9-12 18 0 27s12 18 0 27s-12 18 0 27"/>
+    <path class="a-rung" d="M98 21h12M98 48h12M98 75h12M101 34h6M101 61h6M101 88h6"/></g></svg></span>
       <span class="txt"><span class="k"><i></i>BIOL 11A</span><b class="t">Biology</b><span class="p">Cell division to biotech, with videos and games. Final on <b>Thursday, Dec 11</b>.</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
     <div class="card soon fade" style="--dd:#4A9EF0;--dl:#1C7ED6;--d:0.36s" aria-label="Physics, coming up"><span class="pic"><svg viewBox="0 0 120 120" aria-hidden="true"><rect class="a-bg" width="120" height="120"/>
     <path class="a-bar" d="M36 12H84"/><path class="a-arc" d="M30 74A32 32 0 0 0 90 74"/>
