@@ -797,6 +797,10 @@ details.mv-topic > summary span { color: var(--dim); font-size: 14px; }
 :root[data-sec="q7"] { --dc-l: #E5533D; --dc-d: #FF7A5C; }
 .secnav .sec[data-sec="doors"] { color: var(--dim); padding-inline: 11px; }
 .secnav .sec[data-sec="doors"] svg { display: block; width: 18px; height: 18px; }
+/* Narrow phones: tighten the top pills so the back and theme buttons stay on screen */
+@media (max-width: 540px) { .top { gap: 6px; } .top nav.secnav { gap: 0; } .secnav .sec, .secnav .sec[data-sec="doors"] { padding-inline: 8px; } }
+@media (max-width: 440px) { .secnav .sec, .secnav .sec[data-sec="doors"] { padding-inline: 6px; font-size: 13px; } }
+@media (max-width: 380px) { .secnav .sec, .secnav .sec[data-sec="doors"] { padding-inline: 5px; } }
 /* Section headings: underlined in the topic colour */
 .sect h2.big, .sect h2.mid { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--pg) 70%, transparent); text-decoration-thickness: 3px; text-underline-offset: .22em; text-decoration-skip-ink: auto; }
 /* Every step has a why */
@@ -815,7 +819,7 @@ details.mv-topic > summary span { color: var(--dim); font-size: 14px; }
 /* Hints before you answer */
 .mq-hint { margin-top: 14px; }
 .mq-hint-body { margin-bottom: 10px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--pg) 9%, transparent); border: 1px solid color-mix(in srgb, var(--pg) 32%, transparent); display: grid; gap: 12px; min-width: 0; }
-.hint-sec { min-width: 0; overflow-x: auto; }
+.hint-sec { min-width: 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 3px; }
 .hint-sec + .hint-sec { border-top: 1px dashed color-mix(in srgb, var(--pg) 40%, transparent); padding-top: 12px; }
 .hint-lbl { margin: 0 0 6px; font: 700 12px var(--text); letter-spacing: .06em; text-transform: uppercase; color: var(--pg); }
 .hint-sec p { margin: 0 0 8px; line-height: 1.55; }
