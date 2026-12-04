@@ -1195,7 +1195,7 @@ math { font-size: 1.08em; }
         <li><b>Stuck?</b> Come back here and tap the problem for a hint. Problems you get a hint on go to My misses.</li>
         <li><b>Tap I&rsquo;m done</b> when you finish, or when time runs out. The answer key has every step and why.</li>
       </ol>
-      <p class="btnrow"><a class="btn primary" data-pdf href="final-print-a.pdf" target="_blank" rel="noopener">Open the <span data-vname>Version A</span> PDF</a><button type="button" class="btn" data-pf-start>Start the 1:30 timer</button></p>
+      <p class="btnrow"><a class="btn primary" data-pdf href="final-print-a.pdf" target="_blank" rel="noopener" data-pdfl>Open the Version A PDF</a><button type="button" class="btn" data-pf-start>Start the 1:30 timer</button></p>
     </div>
     <div data-pf="run" hidden>
       <div class="pf-timer"><p class="pf-lbl"><span data-vname>Version A</span> &middot; <span data-pf-state>Time left</span></p><div class="pf-clock" role="timer" aria-live="off">1:30:00</div><div class="pf-bar"><i></i></div>
@@ -2552,6 +2552,7 @@ examBox({ box: "#fexam", t: "final", pool: QZ.final, key: "susie-math-final", na
     $(".pf-vers", box).hidden = ph === "run";
     $$("[data-pdf]", box).forEach(function (a) { a.href = "final-print-" + ver.toLowerCase() + ".pdf"; });
     $$("[data-vname]", box).forEach(function (s) { s.textContent = "Version " + ver; });
+    $$("[data-pdfl]", box).forEach(function (a) { a.textContent = "Open the Version " + ver + " PDF"; });
     $$("[data-pf]", box).forEach(function (x) { x.hidden = x.dataset.pf !== ph; });
     $$("[data-pkey]", box).forEach(function (x) { x.hidden = x.dataset.pkey !== ver; });
     var dn = $("[data-pf-done]", box); armed = 0; dn.textContent = "I’m done";
@@ -2579,7 +2580,7 @@ examBox({ box: "#fexam", t: "final", pool: QZ.final, key: "susie-math-final", na
   });
   $("[data-pf-done]", box).addEventListener("click", function () {
     var b = this;
-    if (!armed) { armed = 1; b.textContent = "Tap again to finish"; setTimeout(function () { if (armed) { armed = 0; b.textContent = "I’m done"; } }, 4000); return; }
+    if (!armed) { armed = 1; b.textContent = "Tap again to finish"; setTimeout(function () { if (armed) { armed = 0; b.textContent = "I’m done"; } }, 8000); return; }
     finish(false);
   });
   $("[data-pf-new]", box).addEventListener("click", function () {
@@ -2595,7 +2596,7 @@ examBox({ box: "#fexam", t: "final", pool: QZ.final, key: "susie-math-final", na
   });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && st && !st.done) { if (st.pause == null) wake(true); tick(); } });
   window.addEventListener("site:route", function (e) {
-    if (e.detail.t === "final" && e.detail.s === "print") { var a = $('.tabbar[data-for="final"] a[href="#final-exam"]'); if (a) a.setAttribute("aria-current", "page"); paint(); }
+    if (e.detail.t === "final" && e.detail.s === "print") { var a = $('.tabbar[data-for="final"] a[href="#final-exam"]'); if (a) a.setAttribute("aria-current", "page"); document.title = "Final: Printable final | Math Exam 3"; paint(); }
     paintPill();
   });
   paint();
