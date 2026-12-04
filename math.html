@@ -973,6 +973,7 @@ math { font-size: 1.08em; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pf-pill { color: #1E1630; background: #C9AEF7; } }
 .pf-pill.low { background: var(--c-red); color: #fff; }
 .pf-pill svg { width: 16px; height: 16px; }
+.cp-steps li { overflow-y: hidden; padding-block: 3px; }
 .ex-part { margin: 0 0 8px; font-weight: 700; font-size: .85em; letter-spacing: .04em; text-transform: uppercase; color: var(--hi); }
 
 </style>
@@ -2559,6 +2560,7 @@ examBox({ box: "#fexam", t: "final", pool: QZ.final, key: "susie-math-final", na
     if (ph === "run") { buildHints(); tick(); if (!timer) timer = setInterval(tick, 1000); if (st.pause == null) wake(true); }
     else { clearInterval(timer); timer = null; wake(false); }
     if (ph === "key") paintMarks();
+    if (ph !== "run" && cur.t === "final" && cur.s === "print") document.title = "Final: Printable final | Math Exam 3";
     paintPill();
   }
   function finish(out) {
