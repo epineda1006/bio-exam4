@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Bio Final">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Bio Final</title>
-<script>(function(){var r=document.documentElement;r.classList.add("js");try{var t=JSON.parse(localStorage.getItem("susie-bio-theme"));if(t==="light"||t==="dark")r.dataset.theme=t;}catch(e){}var h=(location.hash||"#plan").slice(1).split("-")[0];var m={plan:"home",u1:"review",u2:"review",u3:"review"};r.dataset.sec=m[h]||h;})();</script>
+<script>(function(){var r=document.documentElement;r.classList.add("js");try{var t=JSON.parse(localStorage.getItem("susie-bio-theme"));if(t==="light"||t==="dark")r.dataset.theme=t;}catch(e){}var h=(location.hash||"#plan").slice(1).split("-")[0];var m={plan:"home",u1:"review",u2:"review",u3:"review",lab:"review",cards:"quiz",cheat:"home"};r.dataset.sec=m[h]||h;})();</script>
 <style>
 /* ===== Tokens, matched to Susie's Pathology Lab. Dark is the base (true black, white text, caramel accent); light is a soft pink with a cocoa accent. ===== */
 :root {
@@ -796,6 +796,52 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
 .start p + p { margin-top: 8px; }
 .start p b:first-child { color: var(--hi); }
 
+/* ===== Lab review visuals ===== */
+.scope { display: grid; place-items: center; padding: 8px 0 14px; }
+.fov { width: 190px; height: 190px; border-radius: 50%; background: #f7f3ea; box-shadow: 0 0 0 10px var(--bg3), 0 0 0 11px var(--rule); display: grid; place-items: center; overflow: hidden; transition: opacity .3s var(--ease); }
+.fov span { display: block; font: 700 30px/1 Georgia, serif; color: #6b2d6b; transform: rotate(180deg); transition: font-size .45s var(--ease); }
+.gel { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
+.gel-bg { fill: var(--bg3); stroke: var(--rule); }
+.gel-well rect { fill: none; stroke: var(--dim); stroke-width: 1.5; }
+.gel-band rect { fill: var(--sc, var(--pg)); }
+.gel-t { font: 700 22px var(--text); fill: var(--hi); }
+.gel-s { font: 600 12px var(--text); fill: var(--dim); }
+.gel-arrow { fill: none; stroke: var(--sc, var(--pg)); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ===== Flashcards ===== */
+.fc-wrap { max-width: 620px; margin-top: 18px; }
+.fc-count { font: 600 14px var(--text); color: var(--dim); margin: 0 0 10px; }
+.fcard { width: 100%; min-height: 230px; display: flex; flex-direction: column; justify-content: center; gap: 12px; text-align: left; padding: 22px 20px; border: 0; border-radius: 22px; cursor: pointer; background: var(--bg2); color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--sc, var(--pg)); font: inherit; touch-action: manipulation; transition: transform .25s var(--ease); }
+.fcard:active { transform: scale(.985); }
+.fc-tag { font: 700 11.5px var(--text); letter-spacing: .06em; text-transform: uppercase; color: var(--sc, var(--pg)); }
+.fc-front { font: 700 clamp(24px, 6vw, 34px)/1.15 var(--display); color: var(--hi); letter-spacing: -.01em; }
+.fc-back { font-size: 18px; line-height: 1.45; color: var(--fg); border-top: 1px solid var(--rule); padding-top: 12px; }
+.fc-hint { font: 600 13px var(--text); color: var(--dim); }
+.fc-btns { margin-top: 14px; }
+.fc-btns .pill { flex: 1 1 0; }
+.fc-done { margin-top: 10px; }
+@media (orientation: landscape) and (max-height: 520px) { .fcard { min-height: 170px; padding: 16px 18px; } }
+
+/* ===== Cheat sheet ===== */
+.cheat { display: grid; gap: 12px; max-width: 1100px; padding-bottom: 24px; }
+@media (min-width: 820px) { .cheat { grid-template-columns: 1fr 1fr; } .cheat .ch-title { grid-column: 1 / -1; } }
+.cheat .ch-title { font: 700 clamp(18px, 2vw, 22px)/1.25 var(--display); color: var(--hi); margin: 0 0 4px; }
+.cheat .blk { background: var(--bg2); border-radius: 16px; padding: 12px 14px; box-shadow: inset 0 0 0 .5px var(--rule); }
+.cheat h3 { font: 700 15px var(--text); color: var(--sc, var(--pg)); margin: 0 0 6px; }
+.cheat p { margin: 0; color: var(--fg); }
+.cheat p + p { margin-top: 5px; }
+@media print {
+  @page { size: letter; margin: .35in; }
+  html, body { background: #fff !important; color: #000 !important; }
+  body::before, footer, .noprint, .tabbar, .top { display: none !important; }
+  #cheat .cheat { display: block; columns: 2; column-gap: .22in; max-width: none; padding: 0 !important; margin: 0 !important; font: 9.4pt/1.3 Arial, Helvetica, sans-serif; }
+  #cheat .ch-title { column-span: all; font: 700 11pt Arial, sans-serif; color: #000; margin: 0 0 6pt; }
+  #cheat .blk { break-inside: avoid; background: none !important; box-shadow: none !important; border: .6pt solid #999; border-radius: 5pt; padding: 4pt 6pt; margin: 0 0 5pt; }
+  #cheat h3 { font: 700 10pt Arial, sans-serif; color: #000 !important; margin: 0 0 2pt; }
+  #cheat p, #cheat b { color: #000 !important; }
+  #cheat p + p { margin-top: 2pt; }
+}
+
 .fd-dish { fill: color-mix(in srgb, var(--sc, var(--pg)) 8%, var(--bg2)); stroke: var(--rule); stroke-width: 1.5; }
 .fd-b { fill: var(--c-blue); } .fd-r { fill: var(--c-red); }
 .fd-t { fill: var(--fg); font: 600 13px var(--text); }
@@ -848,8 +894,11 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
       <li data-k="forces"><div><b>19.2 Drift, gene flow, mutation, mating</b><span>About 30 min. Play with the drift simulator.</span></div><a href="#forces">Open</a></li>
       <li data-k="select"><div><b>19.3 Types of selection</b><span>About 30 min. Learn the 3 curve shapes.</span></div><a href="#select">Open</a></li>
       <li data-k="review"><div><b>Semester review, units 1 to 3</b><span>About 75 min. Skim every section card, then practice.</span></div><a href="#review">Open</a></li>
+      <li data-k="lab"><div><b>Lab review</b><span>About 30 min. Labs are on the final too.</span></div><a href="#lab">Open</a></li>
+      <li data-k="cards"><div><b>Flashcards for 18 and 19</b><span>About 15 min. Say each word out loud.</span></div><a href="#cards">Open</a></li>
       <li data-k="quiz"><div><b>Mixed final quiz, twice</b><span>About 30 min. New questions each time.</span></div><a href="#quiz">Open</a></li>
       <li data-k="short"><div><b>Short answers, tomorrow morning</b><span>About 20 min. Say each answer out loud first.</span></div><a href="#quiz-short">Open</a></li>
+      <li data-k="cheat"><div><b>Cheat sheet, morning of</b><span>About 10 min. Print it or read it on your phone.</span></div><a href="#cheat">Open</a></li>
     </ol>
   </div>
   <div class="sect gut">
@@ -1400,6 +1449,7 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
       <li><div><b>Unit 1: Life, chemistry, molecules, cells</b><span>Chapters 1 to 4. Water, the 4 macromolecules, organelles.</span></div><a href="#u1">Open</a></li>
       <li><div><b>Unit 2: Membranes and energy</b><span>Chapters 5 to 8. Transport, enzymes, respiration, photosynthesis.</span></div><a href="#u2">Open</a></li>
       <li><div><b>Unit 3: Division, genetics, DNA, biotech</b><span>Chapters 9 to 17. Mitosis, meiosis, Mendel, DNA to protein, PCR.</span></div><a href="#u3">Open</a></li>
+      <li><div><b>Lab review</b><span>Every lab from the syllabus. Microscopes, food tests, osmosis, enzymes, mitosis, gels.</span></div><a href="#lab">Open</a></li>
     </ol>
     <div class="note trick"><span class="lbl">How the semester connects to evolution</span><p>DNA (unit 3) mutates, making new <b>alleles</b>. Meiosis shuffles them into <b>variation</b>. Proteins built from them change how cells use <b>energy</b> and build <b>molecules</b> (units 1 and 2). Natural selection then picks which alleles get passed on. That's the whole course in one chain.</p></div>
   </div>
@@ -1671,7 +1721,219 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
     <div class="qset" data-practice="u3" data-n="10"></div>
     <div class="wb" style="margin-top:14px"><button class="pill ghost newset" type="button" data-for="u3">Give me a new set</button></div>
   </div>
-  <div class="endrow gut" style="margin-top:0"><button class="done-btn" type="button" data-done="u3" aria-pressed="false">I've got unit 3</button><a class="nextlink" href="#quiz">Next<b>Mixed final quiz</b></a></div>
+  <div class="endrow gut" style="margin-top:0"><button class="done-btn" type="button" data-done="u3" aria-pressed="false">I've got unit 3</button><a class="nextlink" href="#lab">Next<b>Lab review</b></a></div>
+</section>
+
+<!-- ================= LAB REVIEW ================= -->
+<section class="page" id="lab" data-sec="review" hidden>
+  <div class="hero gut">
+    <div class="kicker fade"><b>Lab review</b></div>
+    <h1 class="giant fade" style="--d:.08s">Every lab from the semester, in plain words</h1>
+    <p class="lede fade" style="--d:.16s">Your syllabus says lab work gets tested. For each lab: what you did, what to know, and the trick to remember it. Practice is at the bottom.</p>
+    <div class="note"><span class="lbl">Your handouts come first</span><p>This follows the lab list in your syllabus and the usual way these labs are done. If your lab handout did something a little different, go with the handout.</p></div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Labs 1 and 2</div>
+    <h2 class="big">Scientific method and homeostasis</h2>
+    <ul class="rows">
+      <li><b>Variables</b><div><p><b>Independent</b>: what you change on purpose. <b>Dependent</b>: what you measure. <b>Controlled</b>: everything you keep the same. The <b>control group</b> gets no change so you can compare.</p></div></li>
+      <li><b>Graphs</b><div><p>Independent variable on the <b>x-axis</b>, dependent on the <b>y-axis</b>.</p></div></li>
+      <li><b>Negative feedback</b><div><p>The body <b>undoes</b> a change to get back to its set point. Too hot, you sweat. Blood sugar up, insulin brings it down. Most of homeostasis works this way.</p></div></li>
+      <li><b>Positive feedback</b><div><p>The body makes a change <b>bigger</b> until something finishes. Childbirth contractions (oxytocin), blood clotting.</p></div></li>
+    </ul>
+    <div class="note trick"><span class="lbl">Memory trick</span><p><b>DRY MIX</b>: Dependent, Responding, Y-axis. Manipulated, Independent, X-axis.</p></div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Labs 3 and 5 <span class="tag hard">Easy points</span></div>
+    <h2 class="big">Microscopes and cells</h2>
+    <div class="tool tc-review">
+      <span class="lbl">Try it</span>
+      <div class="tt">Zoom in on the letter e</div>
+      <p class="ts">The eyepiece (ocular) is 10×. Pick an objective lens and see what happens.</p>
+      <div class="sim">
+        <div class="scope"><div class="fov" id="fov"><span id="fovE">e</span></div></div>
+        <div class="chips" id="objPick">
+          <button class="chip" type="button" data-x="4" aria-pressed="true">4×</button>
+          <button class="chip" type="button" data-x="10" aria-pressed="false">10×</button>
+          <button class="chip" type="button" data-x="40" aria-pressed="false">40×</button>
+          <button class="chip" type="button" data-x="100" aria-pressed="false">100× oil</button>
+        </div>
+        <div class="readout"><div><span>Total magnification</span><b id="magTot">40×</b></div><div><span>Focus with</span><b id="magKnob">Coarse, then fine</b></div></div>
+        <p class="say" id="magSay"></p>
+      </div>
+    </div>
+    <ul class="rows" style="margin-top:18px">
+      <li><b>Total magnification</b><div><p><b>Ocular × objective</b>. 10 × 4 = 40×, 10 × 10 = 100×, 10 × 40 = 400×, 10 × 100 = 1,000×.</p></div></li>
+      <li><b>Rules</b><div><p>Always start on the <b>lowest</b> power. Use the <b>coarse</b> knob only on low power, then only the <b>fine</b> knob. Higher power = <b>smaller</b> field of view and <b>dimmer</b>.</p></div></li>
+      <li><b>The letter e</b><div><p>It looks upside down and backwards, and moving the slide left moves the image right.</p></div></li>
+      <li><b>Cells you looked at</b><div><p><b>Cheek cells</b> (animal: no wall, round, stained with methylene blue). <b>Elodea</b> or <b>onion</b> (plant: cell wall, boxy shape, Elodea has green chloroplasts). <b>Bacteria</b> (prokaryotes: tiny, no nucleus).</p></div></li>
+      <li><b>Other microscopes</b><div><p><b>Scanning electron</b> (SEM) shows 3D surfaces. <b>Transmission electron</b> (TEM) shows inside details. Electron microscopes can't look at living cells.</p></div></li>
+    </ul>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Lab 4</div>
+    <h2 class="big">Testing food for organic molecules</h2>
+    <div class="vs">
+      <div><b>Iodine (Lugol's)</b><span>Tests for starch</span><p>Amber-brown = no. <b>Blue-black</b> = starch.</p></div>
+      <div><b>Benedict's</b><span>Tests for simple sugar</span><p>Needs <b>heat</b>. Blue = none, then green, yellow, <b>orange to red</b> = lots of sugar like glucose.</p></div>
+      <div><b>Biuret</b><span>Tests for protein</span><p>Blue = no. <b>Purple</b> (violet) = protein.</p></div>
+      <div><b>Sudan stain or paper</b><span>Tests for lipids</span><p>Red stain in the oil layer, or a <b>see-through spot</b> on brown paper = fat.</p></div>
+    </div>
+    <div class="note"><span class="lbl">Controls</span><p><b>Water</b> is the <b>negative control</b> (shows what "no" looks like). A known sample, like glucose for Benedict's, is the <b>positive control</b>.</p></div>
+    <div class="note trick"><span class="lbl">Memory trick</span><p><b>I</b>odine = <b>I</b>s it starch. <b>B</b>enedict's = <b>B</b>oil for sugar. <b>Bi</b>uret = <b>Bi</b>g proteins go purple.</p></div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Lab 6 <span class="tag hard">Key idea</span></div>
+    <h2 class="big">Membranes and osmosis</h2>
+    <div class="start"><span class="lbl">Start here</span>
+      <p><b>In everyday words:</b> water moves toward the side with more stuff dissolved in it.</p>
+      <p><b>Picture it:</b> salt pulls water toward it. Put a slug in salt and it shrivels, because the water leaves toward the salt.</p>
+      <p><b>Book word:</b> <b>osmosis</b>. Compare the solution <b>outside</b> to the inside of the cell.</p></div>
+    <div class="vs" style="margin-top:18px">
+      <div><b>Hypotonic</b><span>Less solute outside</span><p>Water moves <b>in</b>. Animal cell swells and can burst (<b>lysis</b>). Plant cell gets firm (<b>turgid</b>), which plants like.</p></div>
+      <div><b>Isotonic</b><span>Same on both sides</span><p>No net change. Best for animal cells, like an IV bag of saline.</p></div>
+      <div><b>Hypertonic</b><span>More solute outside</span><p>Water moves <b>out</b>. Animal cell shrivels (<b>crenation</b>). Plant membrane pulls off the wall (<b>plasmolysis</b>).</p></div>
+    </div>
+    <ul class="rows" style="margin-top:18px">
+      <li><b>Potato or dialysis bag</b><div><p>Weigh before and after. <b>Gained mass</b> = the outside was hypotonic. <b>Lost mass</b> = the outside was hypertonic. No change = about isotonic.</p></div></li>
+      <li><b>Diffusion</b><div><p>Small molecules spread from high to low concentration. Dialysis tubing lets small things (water, iodine, glucose) through but not big things (starch).</p></div></li>
+    </ul>
+    <div class="note trick"><span class="lbl">Memory trick</span><p>Hyp<b>O</b> = water g<b>O</b>es in and the cell swells into an <b>O</b>. Hyp<b>er</b> = water <b>exits</b>.</p></div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Labs 7 and 8</div>
+    <h2 class="big">Enzymes and cell metabolism</h2>
+    <ul class="rows">
+      <li><b>Catalase</b><div><p>An enzyme in potato and liver. It breaks down hydrogen peroxide: 2 H₂O₂ → 2 H₂O + O₂. <b>More bubbles = faster</b> reaction.</p></div></li>
+      <li><b>Temperature and pH</b><div><p>Each enzyme has an <b>optimum</b>. Too hot or the wrong pH changes its shape (<b>denatures</b>), so the substrate no longer fits the active site. Cold just slows it down.</p></div></li>
+      <li><b>More substrate</b><div><p>Speeds it up until every enzyme is busy (saturated), then it levels off.</p></div></li>
+      <li><b>Yeast fermentation</b><div><p>Yeast + sugar, no oxygen → ethanol + <b>CO₂</b>. The CO₂ fills the balloon or bubbles up in the tube. More sugar (up to a point) = more CO₂.</p></div></li>
+      <li><b>Respiration in seeds</b><div><p><b>Germinating</b> seeds use the most O₂ and give off CO₂. Dry seeds barely do. Glass beads are the control.</p></div></li>
+    </ul>
+    <div class="note trick"><span class="lbl">Memory trick</span><p>Enzymes are like a key and lock. <b>Heat melts the lock</b> so no key fits anymore.</p></div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Labs 9 and 10 <span class="tag hard">Has math</span></div>
+    <h2 class="big">Mitosis and modeling cell division</h2>
+    <ul class="rows">
+      <li><b>Onion root tip</b><div><p>Plant cells dividing fast. You count how many cells are in each phase.</p></div></li>
+      <li><b>Whitefish blastula</b><div><p>Animal embryo cells dividing fast.</p></div></li>
+      <li><b>Most cells</b><div><p>Are in <b>interphase</b>, because cells spend most of their life there.</p></div></li>
+      <li><b>Plant vs animal</b><div><p>Plant: <b>cell plate</b> forms in the middle. Animal: <b>cleavage furrow</b> pinches in.</p></div></li>
+      <li><b>Time in a phase</b><div><p>(cells in that phase ÷ total cells) × total cycle time. Example: 10 of 100 cells in metaphase, 24-hour cycle → 0.10 × 24 = <b>2.4 hours</b>.</p></div></li>
+      <li><b>Bead models</b><div><p><b>Mitosis</b>: 1 division, 2 identical cells, same number (2n → 2n). <b>Meiosis</b>: 2 divisions, 4 different cells, half the number (2n → n), with <b>crossing over</b> and <b>independent assortment</b>.</p></div></li>
+    </ul>
+    <div class="note trick"><span class="lbl">Memory trick</span><p>Phases in order: <b>I P-MAT</b>. Interphase, Prophase, Metaphase (Middle), Anaphase (Apart), Telophase (Two).</p></div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Labs 11 to 13</div>
+    <h2 class="big">Genetics, protein synthesis and DNA technology</h2>
+    <ul class="rows">
+      <li><b>Corn and crosses</b><div><p>Count kernels and compare to the expected ratio. Monohybrid Aa × Aa → <b>3 : 1</b>. Dihybrid AaBb × AaBb → <b>9 : 3 : 3 : 1</b>. Test cross Aa × aa → <b>1 : 1</b>.</p></div></li>
+      <li><b>Reading codons</b><div><p>DNA template → mRNA by pairing (A→U, T→A, C→G, G→C). Read mRNA 3 bases at a time on the codon chart. <b>AUG</b> = start (Met). UAA, UAG, UGA = stop.</p></div></li>
+      <li><b>Gel electrophoresis</b><div><p>DNA is <b>negative</b>, so it runs toward the <b>positive</b> (red) end. <b>Small</b> pieces go <b>farthest</b>. The <b>ladder</b> has known sizes to compare against.</p></div></li>
+      <li><b>Transformation</b><div><p>Bacteria take up a <b>plasmid</b>. Only those with the plasmid's <b>ampicillin resistance</b> gene grow on ampicillin plates. That's selection, just like 18.1.</p></div></li>
+      <li><b>PCR</b><div><p>Copies a piece of DNA over and over: heat to separate, cool so primers stick, then DNA polymerase builds.</p></div></li>
+    </ul>
+    <figure class="fig narrow">
+      <svg class="gel" viewBox="0 0 340 230" role="img" aria-label="Gel with a ladder and two samples. Small pieces travel farthest toward the positive end.">
+        <rect x="40" y="14" width="250" height="200" rx="10" class="gel-bg"/>
+        <text x="20" y="34" class="gel-t">−</text><text x="18" y="208" class="gel-t">+</text>
+        <g class="gel-well"><rect x="62" y="22" width="44" height="8" rx="2"/><rect x="143" y="22" width="44" height="8" rx="2"/><rect x="224" y="22" width="44" height="8" rx="2"/></g>
+        <g class="gel-band"><rect x="62" y="58" width="44" height="5" rx="2"/><rect x="62" y="88" width="44" height="5" rx="2"/><rect x="62" y="120" width="44" height="5" rx="2"/><rect x="62" y="152" width="44" height="5" rx="2"/><rect x="62" y="186" width="44" height="5" rx="2"/>
+          <rect x="143" y="74" width="44" height="5" rx="2"/><rect x="143" y="170" width="44" height="5" rx="2"/><rect x="224" y="104" width="44" height="5" rx="2"/></g>
+        <text x="84" y="226" class="gel-s" text-anchor="middle">Ladder</text><text x="165" y="226" class="gel-s" text-anchor="middle">Sample 1</text><text x="246" y="226" class="gel-s" text-anchor="middle">Sample 2</text>
+        <path d="M312 40 V190" class="gel-arrow"/><path d="M306 182 L312 192 L318 182" class="gel-arrow"/>
+        <text x="324" y="120" class="gel-s" transform="rotate(90 324 120)" text-anchor="middle">DNA moves</text>
+      </svg>
+      <figcaption>Wells at the top (negative). Bands near the bottom are the smallest pieces. Sample 1 was cut into 2 pieces, sample 2 into 1.</figcaption>
+    </figure>
+    <div class="note trick"><span class="lbl">Memory trick</span><p>"<b>Run to red</b>": DNA runs toward the red, positive end. "<b>Small and fast</b>": small pieces win the race.</p></div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Practice</div>
+    <h2 class="big">Lab practice</h2>
+    <div class="qset" data-practice="lab" data-n="10"></div>
+    <div class="wb" style="margin-top:16px"><button class="pill newset" type="button" data-for="lab">Give me a new set</button></div>
+  </div>
+  <div class="endrow gut" style="margin-top:0"><button class="done-btn" type="button" data-done="lab" aria-pressed="false">I've got the labs</button><a class="nextlink" href="#cards">Next<b>Flashcards</b></a></div>
+</section>
+
+<!-- ================= FLASHCARDS ================= -->
+<section class="page" id="cards" data-sec="quiz" hidden>
+  <div class="hero gut">
+    <div class="kicker fade"><b>Flashcards</b></div>
+    <h1 class="giant fade" style="--d:.08s">Vocab for 18.1 and 19.1 to 19.3</h1>
+    <p class="lede fade" style="--d:.16s">Say the meaning out loud, then tap the card to check. <b>Got it</b> takes the card out. <b>Again</b> puts it at the back.</p>
+  </div>
+  <div class="sect gut">
+    <div class="chips" id="deckPick">
+      <button class="chip" type="button" data-d="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-d="evo" aria-pressed="false">18.1</button>
+      <button class="chip" type="button" data-d="pop" aria-pressed="false">19.1</button>
+      <button class="chip" type="button" data-d="forces" aria-pressed="false">19.2</button>
+      <button class="chip" type="button" data-d="select" aria-pressed="false">19.3</button>
+    </div>
+    <div class="fc-wrap">
+      <p class="fc-count" id="fcCount"></p>
+      <button class="fcard" type="button" id="fcCard" aria-live="polite"><span class="fc-tag" id="fcTag"></span><span class="fc-front" id="fcFront"></span><span class="fc-back" id="fcBack" hidden></span><span class="fc-hint" id="fcHint">Tap to flip</span></button>
+      <div class="chips fc-btns" id="fcBtns">
+        <button class="pill ghost" type="button" id="fcAgain">Again</button>
+        <button class="pill" type="button" id="fcGot">Got it</button>
+      </div>
+      <div class="fc-done" id="fcDone" hidden>
+        <div class="big">You got every card.</div>
+        <p class="lede">Shuffle and go again, or pick another set above.</p>
+        <button class="pill" type="button" id="fcRestart">Shuffle and go again</button>
+      </div>
+    </div>
+  </div>
+  <div class="endrow gut" style="margin-top:0"><button class="done-btn" type="button" data-done="cards" aria-pressed="false">I did the flashcards</button><a class="nextlink" href="#quiz">Next<b>Mixed final quiz</b></a></div>
+</section>
+
+<!-- ================= CHEAT SHEET ================= -->
+<section class="page" id="cheat" data-sec="plan" hidden>
+  <div class="hero gut noprint">
+    <div class="kicker fade">Morning of the final</div>
+    <h1 class="giant fade" style="--d:.08s">One-page cheat sheet</h1>
+    <p class="lede fade" style="--d:.16s">Read it over breakfast. Tap Print to get it on one sheet of paper.</p>
+    <div class="wb" style="margin-top:14px"><button class="pill" type="button" id="cheatPrint">Print it</button></div>
+  </div>
+  <article class="cheat gut">
+    <h2 class="ch-title">BIOL 11A final · Tue Dec 8, 2:00 PM · mostly 18.1 and 19.1 to 19.3</h2>
+    <div class="blk"><h3>18.1 Natural selection</h3>
+      <p><b>VIP-S</b>: Variation (from mutation), Inheritance (in DNA), Production of too many offspring, then Selection. <b>Populations</b> evolve, not individuals. Mutations are random, selection is not. <b>Fitness</b> = number of offspring.</p></div>
+    <div class="blk"><h3>Drug resistance</h3>
+      <p>Resistant bacteria were <b>already there</b>. The drug kills the rest, survivors regrow. Plasmids share resistance genes. Worse with overuse and not finishing antibiotics. MRSA.</p></div>
+    <div class="blk"><h3>Evidence and patterns</h3>
+      <p>Fossils, anatomy, embryos, biogeography, DNA. <b>Homologous</b> = same bones, shared ancestor. <b>Analogous</b> = same job, different origin. <b>Vestigial</b> = leftover part. <b>Divergent</b> = relatives grow apart. <b>Convergent</b> = strangers look alike. Theory = well-tested explanation.</p></div>
+    <div class="blk"><h3>19.1 Hardy-Weinberg</h3>
+      <p><b>p + q = 1</b> and <b>p² + 2pq + q² = 1</b>. p² = AA, 2pq = Aa, q² = aa.</p>
+      <p>1. q² = fraction showing recessive. 2. q = √q². 3. p = 1 − q. 4. Plug in, × population for a count.</p>
+      <p>Example: 16% aa → q = 0.4, p = 0.6, Aa = 2(0.6)(0.4) = 0.48, AA = 0.36.</p>
+      <p>Equilibrium needs: no mutation, no gene flow, huge population, random mating, no selection.</p></div>
+    <div class="blk"><h3>19.2 The 5 forces</h3>
+      <p><b>My Gene Drifted Not Naturally</b>: Mutation (only new alleles), Gene flow (migration, makes groups alike), Drift (luck, small groups: <b>bottleneck</b> = disaster, <b>founder</b> = few move away), Nonrandom mating (more homozygotes), Natural selection (only one that adapts). Only <b>genetic</b> variation can evolve. Hydrangea color is environmental.</p></div>
+    <div class="blk"><h3>19.3 Selection shapes</h3>
+      <p><b>Stabilizing</b> = middle wins (birth weight). <b>Directional</b> = one end wins (peppered moths). <b>Diversifying</b> = both ends win (beach mice). <b>Frequency-dependent</b> = rare wins (lizards, rock-paper-scissors). <b>Sexual selection</b>: male competition, female choice, dimorphism, handicap principle, good genes. No perfect organism.</p></div>
+    <div class="blk"><h3>Units 1 and 2</h3>
+      <p><b>CLiP N</b>: Carbs (monosaccharides), Lipids, Proteins (amino acids), Nucleic acids (nucleotides). Dehydration joins, hydrolysis splits. Protein path: ribosome → rough ER → Golgi → vesicle. Prokaryotes: no nucleus. Hypotonic = water in, hypertonic = water out. Enzymes lower activation energy and denature with heat or wrong pH. Respiration: glucose + O₂ → CO₂ + H₂O + ATP, most ATP from the electron transport chain. Fermentation = 2 ATP. Photosynthesis: light reactions make ATP and NADPH, Calvin cycle makes sugar.</p></div>
+    <div class="blk"><h3>Unit 3</h3>
+      <p>Mitosis: I P-MAT, 2 identical cells. Meiosis: 4 different cells, half the chromosomes, crossing over. Mendel: Aa × Aa = 3:1, dihybrid 9:3:3:1, test cross 1:1. DNA → mRNA (transcription, nucleus) → protein (translation, ribosome). AUG = start. Mutations make new alleles. Cancer = cell cycle checkpoints fail.</p></div>
+    <div class="blk"><h3>Labs</h3>
+      <p>Total magnification = 10 × objective. Iodine blue-black = starch, Benedict's + heat orange = sugar, Biuret purple = protein. Catalase bubbles = O₂. Gel: DNA runs to red (+), small goes farthest. DRY MIX for graphs.</p></div>
+    <div class="blk"><h3>On the test</h3>
+      <p>Watch for "individual" vs "population". In H-W, never take the square root of the dominant percent. Short answers: name the term in bold, then give one example. You've got this, mi amor.</p></div>
+  </article>
+  <div class="endrow gut noprint" style="margin-top:0"><button class="done-btn" type="button" data-done="cheat" aria-pressed="false">I read it</button><a class="nextlink" href="#plan">Back to<b>Tonight's plan</b></a></div>
 </section>
 
 <!-- ================= QUIZ ================= -->
@@ -1680,6 +1942,7 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
     <div class="kicker fade"><b>Final quiz</b></div>
     <h1 class="giant fade" style="--d:.08s">Mixed final quiz</h1>
     <p class="lede fade" style="--d:.16s">25 questions, mixed like the real final: mostly the last unit, plus the big ideas. You get new questions every time, and every answer explains why.</p>
+    <div class="wb" style="margin-top:14px"><a class="pill ghost" href="#cards" style="text-decoration:none;display:inline-flex;align-items:center">Vocab flashcards first</a></div>
   </div>
   <div class="sect gut">
     <div class="chips" id="quizMode">
@@ -2165,6 +2428,91 @@ var READ = [
 /* Add each quick check to the question bank so the quizzes cover every section too. */
 READ.forEach(function (r) { if (r.q) { var q = r.q; q.t = r.u; q.sec = r.s; QB.push(q); } });
 
+/* Lab review questions (t:"lab") and flashcards for 18.1 and 19.1 to 19.3.
+   MC: a = index of the right answer (options get shuffled on screen). */
+[
+{t:"lab",sec:"Sci. method",q:"Students test how light color affects plant growth. Which is the independent variable?",o:["Light color","Plant height","The plants with white light","The type of soil"],a:0,w:"The independent variable is what you change on purpose. Plant height is what you measure (dependent)."},
+{t:"lab",sec:"Sci. method",q:"On a graph, the independent variable goes on the:",o:["x-axis (horizontal)","y-axis (vertical)","title","key only"],a:0,w:"Trick: DRY MIX. Dependent, Responding, Y-axis. Manipulated, Independent, X-axis."},
+{t:"lab",sec:"Homeostasis",q:"After you eat, insulin lowers blood sugar back to normal. This is:",o:["Negative feedback","Positive feedback","Fermentation","Diffusion"],a:0,w:"Negative feedback undoes a change to bring the body back to its set point."},
+{t:"lab",sec:"Homeostasis",q:"Which is an example of positive feedback?",o:["Contractions during childbirth getting stronger","Sweating when you're hot","Shivering when you're cold","Insulin after a meal"],a:0,w:"Positive feedback makes a change bigger until an end point, like birth or a blood clot."},
+{t:"lab",sec:"Microscopy",q:"The eyepiece is 10× and you're on the 40× objective. Total magnification is:",o:["400×","50×","40×","4,000×"],a:0,w:"Multiply: ocular × objective = 10 × 40 = 400×."},
+{t:"lab",sec:"Microscopy",q:"When you switch from low power to high power, the field of view:",o:["Gets smaller and dimmer","Gets bigger and brighter","Stays the same","Flips right side up"],a:0,w:"Higher power zooms in, so you see a smaller area and less light gets through."},
+{t:"lab",sec:"Microscopy",q:"Which knob should you use only on low power?",o:["Coarse adjustment","Fine adjustment","Light dimmer","Stage clips"],a:0,w:"The coarse knob moves the stage a lot and can crack the slide on high power. Use fine focus there."},
+{t:"lab",sec:"Microscopy",q:"You move the slide to the left. The image you see moves:",o:["To the right","To the left","Up","It doesn't move"],a:0,w:"The microscope flips the image, so it moves the opposite way (and the letter e looks upside down)."},
+{t:"lab",sec:"Organic molecules",q:"Iodine (Lugol's) turns blue-black. That means the food has:",o:["Starch","Protein","Lipid","Simple sugar"],a:0,w:"Iodine is the starch test: amber-brown means no starch, blue-black means starch."},
+{t:"lab",sec:"Organic molecules",q:"Biuret turns from blue to purple. That means the sample has:",o:["Protein","Starch","Glucose","Fat"],a:0,w:"Biuret tests for protein (peptide bonds). Purple = protein."},
+{t:"lab",sec:"Organic molecules",q:"Benedict's turns orange after heating. That means:",o:["Reducing sugar like glucose is present","Starch is present","Protein is present","Nothing is present"],a:0,w:"Benedict's needs heat. Blue = none, then green, yellow, orange, red = more simple sugar."},
+{t:"lab",sec:"Organic molecules",q:"Why do you also test plain water with each reagent?",o:["It's the negative control","It's the positive control","It speeds up the test","It's the independent variable"],a:0,w:"Water has none of the molecules, so it shows what a negative result looks like."},
+{t:"lab",sec:"Cell structure",q:"Which cell from lab would have a cell wall and chloroplasts?",o:["Elodea leaf cell","Human cheek cell","Red blood cell","Bacterium"],a:0,w:"Elodea is a plant. Cheek cells are animal cells. Bacteria have walls but no chloroplasts."},
+{t:"lab",sec:"Membranes",q:"A red blood cell put in pure water will:",o:["Swell and may burst","Shrivel","Stay the same","Make a cell wall"],a:0,w:"Pure water is hypotonic to the cell, so water rushes in."},
+{t:"lab",sec:"Membranes",q:"A potato core in very salty water will:",o:["Lose mass","Gain mass","Stay exactly the same","Dissolve"],a:0,w:"Salty water is hypertonic, so water leaves the potato cells and it gets lighter."},
+{t:"lab",sec:"Membranes",q:"Fill in: a plant cell pulling its membrane away from the wall in salt water is called ______.",ty:"fill",a:["plasmolysis","plasmolyzed"],w:"Plasmolysis happens in a hypertonic solution."},
+{t:"lab",sec:"Enzymes",q:"Catalase breaks down hydrogen peroxide. What shows the reaction is happening?",o:["Bubbles of oxygen","A blue color","The solution freezes","Nothing visible"],a:0,w:"2 H₂O₂ → 2 H₂O + O₂. More bubbles = faster reaction."},
+{t:"lab",sec:"Enzymes",q:"Boiling catalase before the test makes it:",o:["Stop working because it denatured","Work faster","Turn into a carbohydrate","Make more product"],a:0,w:"High heat changes the enzyme's shape, so the substrate no longer fits the active site."},
+{t:"lab",sec:"Enzymes",q:"The temperature where an enzyme works fastest is its:",o:["Optimum","Activation energy","Substrate","Inhibitor"],a:0,w:"Each enzyme has an optimum temperature and pH. Away from it, the rate drops."},
+{t:"lab",sec:"Metabolism",q:"Yeast in sugar water with no oxygen blew up a balloon. The gas was:",o:["CO₂ from fermentation","O₂ from photosynthesis","H₂O vapor","Nitrogen"],a:0,w:"Alcohol fermentation makes ethanol and CO₂."},
+{t:"lab",sec:"Metabolism",q:"Which would use the most oxygen?",o:["Germinating (sprouting) peas","Dry peas","Glass beads","Boiled peas"],a:0,w:"Sprouting seeds are alive and growing, so they do the most cellular respiration. Beads are the control."},
+{t:"lab",sec:"Mitosis",q:"In the onion root tip, most cells you counted were in:",o:["Interphase","Metaphase","Anaphase","Telophase"],a:0,w:"Cells spend most of their time in interphase, so most cells are caught there."},
+{t:"lab",sec:"Mitosis",q:"How do you tell a dividing plant cell from an animal cell?",o:["Plant makes a cell plate, animal pinches with a cleavage furrow","Plant has no chromosomes","Animal makes a cell plate","They look exactly the same"],a:0,w:"The plant's cell wall can't pinch, so it builds a cell plate down the middle."},
+{t:"lab",sec:"Mitosis",q:"You counted 100 cells and 10 were in metaphase. If the cell cycle is 24 hours, about how long is metaphase?",o:["2.4 hours","10 hours","24 hours","0.1 hour"],a:0,w:"Fraction × total time: 10/100 × 24 = 2.4 hours."},
+{t:"lab",sec:"Cell division model",q:"In your chromosome bead model, which happened in meiosis but not mitosis?",o:["Crossing over between homologs","Sister chromatids separating","DNA copying before division","Two daughter cells forming"],a:0,w:"Crossing over happens in prophase I of meiosis. It's a big source of variation for evolution."},
+{t:"lab",sec:"Cell division model",q:"A cell with 2n = 4 goes through meiosis. Each gamete has:",o:["2 chromosomes","4 chromosomes","8 chromosomes","1 chromosome"],a:0,w:"Meiosis halves the number: n = 2."},
+{t:"lab",sec:"Mendel",q:"Two heterozygous purple corn plants (Pp × Pp) are crossed. Expected ratio of purple to yellow kernels:",o:["3 : 1","1 : 1","9 : 3 : 3 : 1","All purple"],a:0,w:"Pp × Pp gives 1 PP : 2 Pp : 1 pp, so 3 purple : 1 yellow."},
+{t:"lab",sec:"Mendel",q:"A test cross means crossing an unknown dominant-looking individual with:",o:["A homozygous recessive","A homozygous dominant","Another unknown","A heterozygote"],a:0,w:"Any recessive offspring reveal the unknown parent was heterozygous."},
+{t:"lab",sec:"Protein synthesis",q:"DNA template strand TAC. The mRNA codon is:",o:["AUG","ATG","UAC","TAC"],a:0,w:"Pair each base: T→A, A→U, C→G. RNA uses U, not T. AUG is the start codon (Met)."},
+{t:"lab",sec:"Protein synthesis",q:"Fill in: the 3 bases on tRNA that pair with a codon are called the ______.",ty:"fill",a:["anticodon","anti-codon"],w:"Codon on mRNA, anticodon on tRNA."},
+{t:"lab",sec:"DNA technology",q:"In gel electrophoresis, DNA moves toward the positive end because DNA is:",o:["Negatively charged","Positively charged","Neutral","Magnetic"],a:0,w:"The phosphate backbone is negative, so DNA runs to red (positive)."},
+{t:"lab",sec:"DNA technology",q:"Which DNA fragment travels farthest in a gel?",o:["The smallest one","The biggest one","They all travel the same","The one in the well"],a:0,w:"Small pieces slip through the gel easily, so they go farthest."},
+{t:"lab",sec:"DNA technology",q:"After transformation, why did only some bacteria grow on the ampicillin plate?",o:["Only they took up the plasmid with the resistance gene","Ampicillin made them mutate","They were bigger","They were a different species"],a:0,w:"The plasmid carries an ampicillin resistance gene. The antibiotic selects the bacteria that have it, like 18.1."}
+].forEach(function (q) { QB.push(q); });
+
+var CARDS = [
+{t:"evo",f:"Evolution",b:"A change in the genes of a <b>population</b> over generations."},
+{t:"evo",f:"Natural selection",b:"Individuals with helpful inherited traits survive and reproduce more, so those traits get more common."},
+{t:"evo",f:"Adaptation",b:"An inherited trait that helps an organism survive and reproduce in its environment."},
+{t:"evo",f:"Fitness (18.1 and 19.3)",b:"How many offspring you leave compared with others. Not strength."},
+{t:"evo",f:"Antibiotic resistance",b:"Bacteria that already had a resistance mutation survive the drug and take over. The drug does not cause the mutation."},
+{t:"evo",f:"Divergent evolution",b:"Related species become different as they adapt to different places. Darwin's finches."},
+{t:"evo",f:"Convergent evolution",b:"Unrelated species evolve similar traits for similar problems. Wings in birds and insects."},
+{t:"evo",f:"Homologous structures",b:"Same bones from a shared ancestor, different jobs. Human arm, whale flipper, bat wing."},
+{t:"evo",f:"Analogous structures",b:"Same job, different origin. Bird wing and insect wing."},
+{t:"evo",f:"Vestigial structure",b:"A leftover part with little or no use now. Whale hip bones, the human tailbone."},
+{t:"evo",f:"Biogeography",b:"Where species live. Australia's marsupials show evolution in isolation."},
+{t:"evo",f:"Speciation",b:"One species splitting into two or more new species."},
+{t:"evo",f:"Theory (in science)",b:"A well-tested explanation backed by lots of evidence. Not a guess."},
+{t:"pop",f:"Gene pool",b:"All the alleles in every individual of a population."},
+{t:"pop",f:"Allele frequency",b:"How common one allele is in the gene pool, as a decimal (p or q)."},
+{t:"pop",f:"Microevolution",b:"A change in allele frequencies from one generation to the next."},
+{t:"pop",f:"Population genetics",b:"The study of how allele frequencies change."},
+{t:"pop",f:"Modern synthesis",b:"Darwin's natural selection combined with Mendel's genetics."},
+{t:"pop",f:"Hardy-Weinberg equilibrium",b:"Allele frequencies stay the same when no force is acting: no mutation, no gene flow, huge population, random mating, no selection."},
+{t:"pop",f:"p + q = 1",b:"p = dominant allele frequency, q = recessive allele frequency."},
+{t:"pop",f:"p² + 2pq + q² = 1",b:"p² = AA, 2pq = Aa (carriers), q² = aa (shows the recessive trait)."},
+{t:"pop",f:"First move in any H-W problem",b:"Find q² = the fraction showing the recessive trait. Then q = √q², then p = 1 − q."},
+{t:"forces",f:"Genetic drift",b:"Allele frequencies change by random chance. Strongest in small populations."},
+{t:"forces",f:"Bottleneck effect",b:"A disaster kills most of a population at random, leaving less variation. Cheetahs, elephant seals."},
+{t:"forces",f:"Founder effect",b:"A small group starts a new population with only its own alleles. The Amish and Ellis-van Creveld syndrome."},
+{t:"forces",f:"Gene flow",b:"Alleles moving between populations through migration, pollen or seeds. Makes populations more alike."},
+{t:"forces",f:"Mutation",b:"A change in DNA. The only source of brand-new alleles."},
+{t:"forces",f:"Nonrandom mating",b:"Picking mates by trait or relatedness. Makes more homozygotes, fewer heterozygotes."},
+{t:"forces",f:"Assortative mating",b:"Choosing mates that look like you."},
+{t:"forces",f:"Inbreeding",b:"Mating with relatives. Raises homozygotes, can reveal harmful recessive alleles."},
+{t:"forces",f:"Genetic variance",b:"Differences between individuals caused by genes. Selection can act on it."},
+{t:"forces",f:"Environmental variance",b:"Differences caused by surroundings, not genes. Hydrangea color from soil pH."},
+{t:"forces",f:"Heritability",b:"How much of a trait's variation comes from genes."},
+{t:"forces",f:"Cline",b:"A trait changing gradually across a region, like body size from cold to warm places."},
+{t:"select",f:"Stabilizing selection",b:"The middle wins, both extremes lose. Human birth weight."},
+{t:"select",f:"Directional selection",b:"One extreme wins and the curve shifts. Peppered moths, drug resistance."},
+{t:"select",f:"Diversifying (disruptive) selection",b:"Both extremes win, the middle loses. Light and dark beach mice."},
+{t:"select",f:"Relative fitness",b:"An individual's share of offspring in the next generation compared with others."},
+{t:"select",f:"Frequency-dependent selection",b:"A trait's fitness depends on how common it is. Side-blotched lizards cycle like rock-paper-scissors."},
+{t:"select",f:"Sexual selection",b:"Selection from competing for mates: male competition and female choice."},
+{t:"select",f:"Sexual dimorphism",b:"Males and females look different. Peacock tails, antlers."},
+{t:"select",f:"Handicap principle",b:"A costly trait is an honest sign of health, because only a fit male can survive with it."},
+{t:"select",f:"Good genes hypothesis",b:"Showy traits advertise good genes, so choosy females get healthier offspring."},
+{t:"select",f:"No perfect organism",b:"Selection only works on variation that exists, and every trait has tradeoffs."}
+];
+
 (function () {
 var root = document.documentElement;
 function $(s, c) { return (c || document).querySelector(s); }
@@ -2187,9 +2535,9 @@ themeBtn.addEventListener("click", function () {
 if (LMQ.addEventListener) LMQ.addEventListener("change", function () { paintToggle(); drawAll(); });
 
 /* ---------- Pages and routing ---------- */
-var PAGES = ["plan", "evo", "pop", "forces", "select", "review", "u1", "u2", "u3", "quiz"];
-var SEC = { plan: "home", u1: "review", u2: "review", u3: "review" };
-var TAB = { u1: "review", u2: "review", u3: "review" };
+var PAGES = ["plan", "evo", "pop", "forces", "select", "review", "u1", "u2", "u3", "lab", "quiz", "cards", "cheat"];
+var SEC = { plan: "home", u1: "review", u2: "review", u3: "review", lab: "review", cards: "quiz", cheat: "home" };
+var TAB = { u1: "review", u2: "review", u3: "review", lab: "review", cards: "quiz", cheat: "plan" };
 function vidReset(card) {
   var f = $("iframe", card); if (!f) return;
   card.removeChild(f); card.classList.remove("on"); $(".vplay", card).hidden = false;
@@ -2241,7 +2589,7 @@ $$(".wp").forEach(function (wp) {
 });
 
 /* ---------- Questions ---------- */
-var TNAME = { evo: "18.1 Evolution", pop: "19.1 Hardy-Weinberg", forces: "19.2 Population genetics", select: "19.3 Selection", u1: "Unit 1 review", u2: "Unit 2 review", u3: "Unit 3 review" };
+var TNAME = { evo: "18.1 Evolution", pop: "19.1 Hardy-Weinberg", forces: "19.2 Population genetics", select: "19.3 Selection", u1: "Unit 1 review", u2: "Unit 2 review", u3: "Unit 3 review", lab: "Lab review" };
 QB.forEach(function (q, i) { q.id = i; });
 var SEEN = load("susie-final-seen", {});
 function pick(pool, n) {
@@ -2343,7 +2691,7 @@ $$(".qset[data-practice]").forEach(fillPractice);
 $$(".newset").forEach(function (b) { b.addEventListener("click", function () { var box = $(".qset[data-practice=\"" + b.dataset.for + "\"]"); fillPractice(box); window.scrollTo(0, window.scrollY + box.getBoundingClientRect().top - 90); }); });
 
 /* ---------- Mixed final quiz ---------- */
-var LAST = ["evo", "pop", "forces", "select"], REV = ["u1", "u2", "u3"], QN = 25, mode = "mix", score = 0, answered = 0, missed = [];
+var LAST = ["evo", "pop", "forces", "select"], REV = ["u1", "u2", "u3", "lab"], QN = 25, mode = "mix", score = 0, answered = 0, missed = [];
 function fromTopics(ts, n) {
   /* spread evenly across topics, then fill up */
   var per = Math.floor(n / ts.length), out = [];
@@ -2375,7 +2723,7 @@ function endQuiz(n) {
   $("#quizEndMsg").textContent = pct >= 90 ? "Amazing. You're ready, mi amor." : pct >= 75 ? "Really good. Look over the ones you missed, then take a new quiz." : "Good practice. Reread the topics below, then take a new quiz. It will give you different questions.";
   var byT = {}; missed.forEach(function (q) { byT[q.t] = (byT[q.t] || 0) + 1; });
   var ul = $("#quizEndMiss"); ul.innerHTML = "";
-  var link = { u1: "#u1", u2: "#u2", u3: "#u3", evo: "#evo", pop: "#pop", forces: "#forces", select: "#select" };
+  var link = { lab: "#lab", u1: "#u1", u2: "#u2", u3: "#u3", evo: "#evo", pop: "#pop", forces: "#forces", select: "#select" };
   Object.keys(byT).forEach(function (t) { ul.appendChild(el("li", "", "<a href=\"" + link[t] + "\">" + TNAME[t] + "</a>: missed " + byT[t])); });
   $("#quizEnd").hidden = false;
   if (!DONE.quiz) { DONE.quiz = true; save("susie-final-done", DONE); paintDone(); }
@@ -2390,6 +2738,57 @@ $$("#quizMode .chip").forEach(function (b) {
 });
 $("#quizNew").addEventListener("click", function () { newQuiz(); var l = $("#quizMode"); window.scrollTo(0, window.scrollY + l.getBoundingClientRect().top - 90); });
 newQuiz();
+
+/* ---------- Microscope zoom ---------- */
+(function () {
+  var box = $("#objPick"); if (!box) return;
+  var SAY = { 4: "Always start here. You see the biggest area, so it's easiest to find what you want.", 10: "Center what you want to see before you go higher.", 40: "High power: fine focus only. The view is smaller and dimmer.", 100: "Oil immersion: needs a drop of oil. Fine focus only. Used to see bacteria." };
+  var SIZE = { 4: 30, 10: 74, 40: 280, 100: 700 }, DIM = { 4: 1, 10: .9, 40: .72, 100: .55 };
+  function set(x) {
+    $$(".chip", box).forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.x === x ? "true" : "false"); });
+    $("#magTot").textContent = (10 * x).toLocaleString() + "×";
+    $("#magKnob").textContent = x <= 10 ? "Coarse, then fine" : "Fine only";
+    $("#magSay").textContent = "10 × " + x + " = " + (10 * x).toLocaleString() + "×. " + SAY[x];
+    $("#fovE").style.fontSize = SIZE[x] + "px"; $("#fov").style.opacity = DIM[x];
+  }
+  $$(".chip", box).forEach(function (b) { b.addEventListener("click", function () { set(+b.dataset.x); }); });
+  set(4);
+})();
+
+/* ---------- Flashcards ---------- */
+(function () {
+  var card = $("#fcCard"); if (!card) return;
+  var deck = [], got = 0, total = 0, which = "all";
+  function start() {
+    deck = shuffle(CARDS.filter(function (c) { return which === "all" || c.t === which; }));
+    total = deck.length; got = 0;
+    $("#fcDone").hidden = true; card.hidden = false; $("#fcBtns").hidden = false; show();
+  }
+  function show() {
+    if (!deck.length) { card.hidden = true; $("#fcBtns").hidden = true; $("#fcDone").hidden = false; $("#fcCount").textContent = "Got all " + total + " cards"; return; }
+    var c = deck[0];
+    card.className = "fcard tc-" + c.t;
+    $("#fcTag").textContent = TNAME[c.t]; $("#fcFront").innerHTML = c.f; $("#fcBack").innerHTML = c.b;
+    $("#fcBack").hidden = true; $("#fcHint").textContent = "Tap to flip";
+    $("#fcCount").textContent = "Got " + got + " of " + total + " · " + deck.length + " left";
+  }
+  card.addEventListener("click", function () {
+    var b = $("#fcBack"), open = b.hidden; b.hidden = !open; card.classList.toggle("flipped", open);
+    $("#fcHint").textContent = open ? "Tap to hide" : "Tap to flip";
+  });
+  $("#fcGot").addEventListener("click", function () { deck.shift(); got++; show(); });
+  $("#fcAgain").addEventListener("click", function () { deck.push(deck.shift()); show(); });
+  $("#fcRestart").addEventListener("click", start);
+  $$("#deckPick .chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      which = b.dataset.d;
+      $$("#deckPick .chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      start();
+    });
+  });
+  start();
+})();
+var cp = $("#cheatPrint"); if (cp) cp.addEventListener("click", function () { window.print(); });
 
 /* Short answers */
 (function () {
