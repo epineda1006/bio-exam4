@@ -770,6 +770,32 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
 #quiz-short { scroll-margin-top: 80px; }
 #plan .facts b { text-decoration: none !important; }
 
+/* ===== Reading cards: one per syllabus section ===== */
+.readlist { margin-top: clamp(18px, 2.5vw, 28px); max-width: 900px; display: grid; gap: 10px; }
+.rweek { font: 700 13px/1.2 var(--text); letter-spacing: .06em; text-transform: uppercase; color: var(--dim); margin: 18px 0 2px; }
+.rweek:first-child { margin-top: 0; }
+.rcard { background: var(--bg2); border-radius: 18px; box-shadow: inset 0 0 0 .5px var(--rule); }
+.rcard > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 14px 16px; min-height: 52px; touch-action: manipulation; }
+.rcard > summary::-webkit-details-marker { display: none; }
+.rcard > summary::after { content: "+"; margin-left: auto; font: 600 22px/1 var(--text); color: var(--sc, var(--pg)); }
+.rcard[open] > summary::after { content: "\2212"; }
+.rcard .rs { font: 700 15px var(--display); color: var(--sc, var(--pg)); min-width: 3.2em; }
+.rcard .rt { font: 650 16px/1.3 var(--text); color: var(--hi); }
+.rbody { padding: 0 16px 16px; }
+.rbody > p { color: var(--fg); max-width: 68ch; }
+.rpts, .rguide { margin: 10px 0 0; padding-left: 1.2em; display: grid; gap: 7px; max-width: 68ch; }
+.booklink { display: inline-flex; align-items: center; gap: 6px; margin: 14px 0 4px; text-decoration: none; }
+.booklink::after { content: "\2197"; }
+.rbody .qc { margin-top: 12px; background: var(--bg3); }
+.rcard.lead { box-shadow: inset 0 0 0 1.5px var(--sc, var(--pg)); }
+
+/* ===== Start here: plain words before a hard part ===== */
+.start { margin-top: clamp(16px, 2vw, 24px); max-width: 72ch; background: var(--bg2); border-radius: 18px; padding: 14px 16px 16px; box-shadow: inset 0 0 0 1.5px var(--sc, var(--pg)); }
+.start .lbl { color: var(--sc, var(--pg)); }
+.start p { color: var(--fg); }
+.start p + p { margin-top: 8px; }
+.start p b:first-child { color: var(--hi); }
+
 .fd-dish { fill: color-mix(in srgb, var(--sc, var(--pg)) 8%, var(--bg2)); stroke: var(--rule); stroke-width: 1.5; }
 .fd-b { fill: var(--c-blue); } .fd-r { fill: var(--c-red); }
 .fd-t { fill: var(--fg); font: 600 13px var(--text); }
@@ -811,16 +837,17 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
       <li><span>Question types</span><b>Multiple choice, fill in, short answer</b></li>
     </ul>
     <p class="lede">The syllabus says the final "will primarily assess the last unit, while including key principles and concepts covered throughout the semester." So the last unit gets the most space here.</p>
+    <div class="note"><span class="lbl">Checked against your syllabus</span><p><b>Week 16</b> (Nov 23 to 27, Thanksgiving week) was <b>18.1</b>. <b>Week 17</b> (Nov 30 to Dec 4) was <b>19.1 to 19.3</b>. Week 18 is the final. The syllabus also says reading assignments and lab work get tested, so every section has a reading link here.</p><p>The class outline is marked "tentative", so if your professor changed something in class, go with what he said.</p></div>
   </div>
   <div class="sect gut">
     <div class="kicker">Tonight's plan</div>
     <h2 class="big">Go in this order. Tap a row when it's done.</h2>
     <ol class="plan" id="planList">
-      <li data-k="evo"><div><b>18.1 Evolution and drug resistance</b><span>About 35 min. Lesson, one video, practice.</span></div><a href="#evo">Open</a></li>
-      <li data-k="pop"><div><b>19.1 Hardy-Weinberg math</b><span>About 45 min. Do every worked problem.</span></div><a href="#pop">Open</a></li>
+      <li data-k="evo"><div><b>18.1 Evolution and drug resistance</b><span>About 40 min. Reading guide, lesson, one video, practice.</span></div><a href="#evo">Open</a></li>
+      <li data-k="pop"><div><b>19.1 Hardy-Weinberg math</b><span>About 45 min. Reading guide, then every worked problem.</span></div><a href="#pop">Open</a></li>
       <li data-k="forces"><div><b>19.2 Drift, gene flow, mutation, mating</b><span>About 30 min. Play with the drift simulator.</span></div><a href="#forces">Open</a></li>
       <li data-k="select"><div><b>19.3 Types of selection</b><span>About 30 min. Learn the 3 curve shapes.</span></div><a href="#select">Open</a></li>
-      <li data-k="review"><div><b>Semester review, units 1 to 3</b><span>About 60 min. Practice at the end of each unit.</span></div><a href="#review">Open</a></li>
+      <li data-k="review"><div><b>Semester review, units 1 to 3</b><span>About 75 min. Skim every section card, then practice.</span></div><a href="#review">Open</a></li>
       <li data-k="quiz"><div><b>Mixed final quiz, twice</b><span>About 30 min. New questions each time.</span></div><a href="#quiz">Open</a></li>
       <li data-k="short"><div><b>Short answers, tomorrow morning</b><span>About 20 min. Say each answer out loud first.</span></div><a href="#quiz-short">Open</a></li>
     </ol>
@@ -845,6 +872,13 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
     <div class="kicker fade"><b>18.1</b> Understanding evolution</div>
     <h1 class="giant fade" style="--d:.08s">Where did all these drug-resistant germs come from?</h1>
     <p class="lede fade" style="--d:.16s">That is the question your class asked for this chapter. The answer is <b>natural selection</b>, the same process Darwin described for finches.</p>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Read it</div>
+    <h2 class="big">Your reading for 18.1</h2>
+    <p class="lede">Open your book to this page and read it with the guide below. Then come back to the lesson here.</p>
+    <div class="readlist" data-read="18.1"></div>
   </div>
 
   <div class="sect gut">
@@ -873,6 +907,7 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
   <div class="sect gut">
     <div class="kicker">Part 3 <span class="tag hard">Key idea</span></div>
     <h2 class="big">Natural selection in 4 steps</h2>
+    <div class="start"><span class="lbl">Start here</span><p><b>In everyday words:</b> The ones that fit their surroundings best have the most babies, so their traits get more common over time.</p><p><b>Picture it:</b> A bowl of mixed green and brown candies sits on brown carpet, and birds eat whatever they can spot. Soon the bowl is mostly brown. No candy changed color. The green ones just got eaten first.</p><p><b>Book word:</b> <b>Natural selection</b>. The birds are the <b>selective pressure</b>, and brown is the <b>adaptation</b>.</p></div>
     <p class="lede">Natural selection needs three things to be true. If all three are true, it happens automatically.</p>
     <ul class="rows">
       <li><b>1. Variation</b><div><p>Individuals are different from each other. New variation comes from <b>mutation</b> (and in sexual species, from shuffling during meiosis).</p></div></li>
@@ -887,6 +922,7 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
   <div class="sect gut">
     <div class="kicker">Part 4 <span class="tag hard">Most likely on the test</span></div>
     <h2 class="big">How bacteria become drug resistant</h2>
+    <div class="start"><span class="lbl">Start here</span><p><b>In everyday words:</b> The medicine kills the weak germs. A few tough ones were already there by luck, and they survive and multiply.</p><p><b>Picture it:</b> You spray ants in your kitchen. Almost all die, but a few were born tough. Next week every ant is the tough kind. The spray didn't make them tough. It just cleared out everyone else.</p><p><b>Book word:</b> <b>Antibiotic resistance</b>, which is natural selection. The drug is the <b>selective pressure</b>.</p></div>
     <figure class="fig"><svg viewBox="0 0 680 200" role="img" aria-label="Four dishes: before the drug, the drug kills the blue bacteria, the red survivors remain, then regrow into a resistant population"><circle cx="85" cy="86" r="70" class="fd-dish"/><circle cx="79.5" cy="92.9" r="5" class="fd-b"/><circle cx="134.2" cy="82.0" r="5" class="fd-b"/><circle cx="85.9" cy="96.1" r="5" class="fd-b"/><circle cx="48.4" cy="87.4" r="5" class="fd-r"/><circle cx="100.1" cy="120.0" r="5" class="fd-b"/><circle cx="37.9" cy="63.2" r="5" class="fd-b"/><circle cx="102.9" cy="99.4" r="5" class="fd-b"/><circle cx="88.3" cy="34.9" r="5" class="fd-b"/><circle cx="49.1" cy="56.1" r="5" class="fd-b"/><circle cx="30.5" cy="81.8" r="5" class="fd-b"/><circle cx="78.1" cy="125.7" r="5" class="fd-b"/><circle cx="87.2" cy="102.3" r="5" class="fd-b"/><circle cx="85.0" cy="104.8" r="5" class="fd-b"/><circle cx="80.1" cy="60.3" r="5" class="fd-b"/><circle cx="124.5" cy="110.1" r="5" class="fd-b"/><circle cx="63.6" cy="54.6" r="5" class="fd-b"/><circle cx="60.5" cy="36.1" r="5" class="fd-b"/><circle cx="115.9" cy="74.4" r="5" class="fd-r"/><circle cx="125.2" cy="72.8" r="5" class="fd-b"/><circle cx="132.6" cy="82.5" r="5" class="fd-b"/><circle cx="35.5" cy="101.0" r="5" class="fd-b"/><circle cx="117.3" cy="59.3" r="5" class="fd-b"/><circle cx="37.1" cy="66.6" r="5" class="fd-b"/><circle cx="40.7" cy="56.6" r="5" class="fd-b"/><circle cx="119.5" cy="48.6" r="5" class="fd-b"/><circle cx="91.9" cy="79.9" r="5" class="fd-b"/><circle cx="49.1" cy="112.9" r="5" class="fd-b"/><circle cx="42.2" cy="102.7" r="5" class="fd-b"/><circle cx="40.5" cy="76.8" r="5" class="fd-b"/><circle cx="51.7" cy="59.3" r="5" class="fd-b"/><circle cx="62.3" cy="130.6" r="5" class="fd-r"/><circle cx="51.4" cy="73.7" r="5" class="fd-b"/><circle cx="126.1" cy="102.5" r="5" class="fd-b"/><circle cx="51.7" cy="58.0" r="5" class="fd-b"/><circle cx="116.6" cy="66.2" r="5" class="fd-b"/><circle cx="61.4" cy="36.5" r="5" class="fd-b"/><circle cx="37.5" cy="95.6" r="5" class="fd-b"/><circle cx="55.2" cy="97.7" r="5" class="fd-b"/><circle cx="70.1" cy="80.6" r="5" class="fd-b"/><circle cx="138.3" cy="84.1" r="5" class="fd-b"/><circle cx="93.7" cy="128.5" r="5" class="fd-b"/><circle cx="48.2" cy="45.9" r="5" class="fd-b"/><circle cx="55.9" cy="50.0" r="5" class="fd-b"/><circle cx="129.3" cy="98.0" r="5" class="fd-b"/><text x="85" y="186" text-anchor="middle" class="fd-t">1. Before the drug</text><path d="M159 86h18" class="fd-a" marker-end="url(#arr)"/><circle cx="255" cy="86" r="70" class="fd-dish"/><circle cx="249.5" cy="92.9" r="5" class="fd-b" opacity=".22"/><circle cx="304.2" cy="82.0" r="5" class="fd-b" opacity=".22"/><circle cx="255.9" cy="96.1" r="5" class="fd-b" opacity=".22"/><circle cx="218.4" cy="87.4" r="5" class="fd-r"/><circle cx="270.1" cy="120.0" r="5" class="fd-b" opacity=".22"/><circle cx="207.9" cy="63.2" r="5" class="fd-b" opacity=".22"/><circle cx="272.9" cy="99.4" r="5" class="fd-b" opacity=".22"/><circle cx="258.3" cy="34.9" r="5" class="fd-b" opacity=".22"/><circle cx="219.1" cy="56.1" r="5" class="fd-b" opacity=".22"/><circle cx="200.5" cy="81.8" r="5" class="fd-b" opacity=".22"/><circle cx="248.1" cy="125.7" r="5" class="fd-b" opacity=".22"/><circle cx="257.2" cy="102.3" r="5" class="fd-b" opacity=".22"/><circle cx="255.0" cy="104.8" r="5" class="fd-b" opacity=".22"/><circle cx="250.1" cy="60.3" r="5" class="fd-b" opacity=".22"/><circle cx="294.5" cy="110.1" r="5" class="fd-b" opacity=".22"/><circle cx="233.6" cy="54.6" r="5" class="fd-b" opacity=".22"/><circle cx="230.5" cy="36.1" r="5" class="fd-b" opacity=".22"/><circle cx="285.9" cy="74.4" r="5" class="fd-r"/><circle cx="295.2" cy="72.8" r="5" class="fd-b" opacity=".22"/><circle cx="302.6" cy="82.5" r="5" class="fd-b" opacity=".22"/><circle cx="205.5" cy="101.0" r="5" class="fd-b" opacity=".22"/><circle cx="287.3" cy="59.3" r="5" class="fd-b" opacity=".22"/><circle cx="207.1" cy="66.6" r="5" class="fd-b" opacity=".22"/><circle cx="210.7" cy="56.6" r="5" class="fd-b" opacity=".22"/><circle cx="289.5" cy="48.6" r="5" class="fd-b" opacity=".22"/><circle cx="261.9" cy="79.9" r="5" class="fd-b" opacity=".22"/><circle cx="219.1" cy="112.9" r="5" class="fd-b" opacity=".22"/><circle cx="212.2" cy="102.7" r="5" class="fd-b" opacity=".22"/><circle cx="210.5" cy="76.8" r="5" class="fd-b" opacity=".22"/><circle cx="221.7" cy="59.3" r="5" class="fd-b" opacity=".22"/><circle cx="232.3" cy="130.6" r="5" class="fd-r"/><circle cx="221.4" cy="73.7" r="5" class="fd-b" opacity=".22"/><circle cx="296.1" cy="102.5" r="5" class="fd-b" opacity=".22"/><circle cx="221.7" cy="58.0" r="5" class="fd-b" opacity=".22"/><circle cx="286.6" cy="66.2" r="5" class="fd-b" opacity=".22"/><circle cx="231.4" cy="36.5" r="5" class="fd-b" opacity=".22"/><circle cx="207.5" cy="95.6" r="5" class="fd-b" opacity=".22"/><circle cx="225.2" cy="97.7" r="5" class="fd-b" opacity=".22"/><circle cx="240.1" cy="80.6" r="5" class="fd-b" opacity=".22"/><circle cx="308.3" cy="84.1" r="5" class="fd-b" opacity=".22"/><circle cx="263.7" cy="128.5" r="5" class="fd-b" opacity=".22"/><circle cx="218.2" cy="45.9" r="5" class="fd-b" opacity=".22"/><circle cx="225.9" cy="50.0" r="5" class="fd-b" opacity=".22"/><circle cx="299.3" cy="98.0" r="5" class="fd-b" opacity=".22"/><text x="255" y="186" text-anchor="middle" class="fd-t">2. Drug kills most</text><path d="M329 86h18" class="fd-a" marker-end="url(#arr)"/><circle cx="425" cy="86" r="70" class="fd-dish"/><circle cx="388.4" cy="87.4" r="5" class="fd-r"/><circle cx="455.9" cy="74.4" r="5" class="fd-r"/><circle cx="402.3" cy="130.6" r="5" class="fd-r"/><text x="425" y="186" text-anchor="middle" class="fd-t">3. Survivors</text><path d="M499 86h18" class="fd-a" marker-end="url(#arr)"/><circle cx="595" cy="86" r="70" class="fd-dish"/><circle cx="589.5" cy="92.9" r="5" class="fd-b"/><circle cx="644.2" cy="82.0" r="5" class="fd-r"/><circle cx="595.9" cy="96.1" r="5" class="fd-r"/><circle cx="558.4" cy="87.4" r="5" class="fd-r"/><circle cx="610.1" cy="120.0" r="5" class="fd-r"/><circle cx="547.9" cy="63.2" r="5" class="fd-r"/><circle cx="612.9" cy="99.4" r="5" class="fd-r"/><circle cx="598.3" cy="34.9" r="5" class="fd-r"/><circle cx="559.1" cy="56.1" r="5" class="fd-r"/><circle cx="540.5" cy="81.8" r="5" class="fd-b"/><circle cx="588.1" cy="125.7" r="5" class="fd-r"/><circle cx="597.2" cy="102.3" r="5" class="fd-r"/><circle cx="595.0" cy="104.8" r="5" class="fd-r"/><circle cx="590.1" cy="60.3" r="5" class="fd-r"/><circle cx="634.5" cy="110.1" r="5" class="fd-r"/><circle cx="573.6" cy="54.6" r="5" class="fd-r"/><circle cx="570.5" cy="36.1" r="5" class="fd-r"/><circle cx="625.9" cy="74.4" r="5" class="fd-r"/><circle cx="635.2" cy="72.8" r="5" class="fd-b"/><circle cx="642.6" cy="82.5" r="5" class="fd-r"/><circle cx="545.5" cy="101.0" r="5" class="fd-r"/><circle cx="627.3" cy="59.3" r="5" class="fd-r"/><circle cx="547.1" cy="66.6" r="5" class="fd-r"/><circle cx="550.7" cy="56.6" r="5" class="fd-r"/><circle cx="629.5" cy="48.6" r="5" class="fd-r"/><circle cx="601.9" cy="79.9" r="5" class="fd-r"/><circle cx="559.1" cy="112.9" r="5" class="fd-r"/><circle cx="552.2" cy="102.7" r="5" class="fd-b"/><circle cx="550.5" cy="76.8" r="5" class="fd-r"/><circle cx="561.7" cy="59.3" r="5" class="fd-r"/><circle cx="572.3" cy="130.6" r="5" class="fd-r"/><circle cx="561.4" cy="73.7" r="5" class="fd-r"/><circle cx="636.1" cy="102.5" r="5" class="fd-r"/><circle cx="561.7" cy="58.0" r="5" class="fd-r"/><circle cx="626.6" cy="66.2" r="5" class="fd-r"/><circle cx="571.4" cy="36.5" r="5" class="fd-r"/><circle cx="547.5" cy="95.6" r="5" class="fd-b"/><circle cx="565.2" cy="97.7" r="5" class="fd-r"/><circle cx="580.1" cy="80.6" r="5" class="fd-r"/><circle cx="648.3" cy="84.1" r="5" class="fd-r"/><circle cx="603.7" cy="128.5" r="5" class="fd-r"/><circle cx="558.2" cy="45.9" r="5" class="fd-r"/><circle cx="565.9" cy="50.0" r="5" class="fd-r"/><circle cx="639.3" cy="98.0" r="5" class="fd-r"/><text x="595" y="186" text-anchor="middle" class="fd-t">4. They regrow</text></svg><figcaption>Blue = killed by the antibiotic. Red = already had a resistance mutation before the drug was ever used.</figcaption></figure>
     <ul class="rows">
       <li><b>Before the drug</b><div><p>A huge bacteria population has random mutations. By chance, a few already carry a mutation (or a plasmid gene) that lets them survive the antibiotic.</p></div></li>
@@ -927,6 +963,7 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
   <div class="sect gut">
     <div class="kicker">Part 6 <span class="tag hard">Key idea</span></div>
     <h2 class="big">The evidence for evolution</h2>
+    <div class="start"><span class="lbl">Start here</span><p><b>In everyday words:</b> Living things carry clues that they share ancestors, like a family resemblance.</p><p><b>Picture it:</b> You and your cousins have the same nose because you share grandparents. That's <b>homologous</b>. You and a stranger can both wear a raincoat for the same job, but you're not family. That's <b>analogous</b>. An old house key you still carry but no longer use is <b>vestigial</b>.</p><p><b>Book word:</b> <b>Homologous</b>, <b>analogous</b> and <b>vestigial structures</b>, plus fossils, embryology, biogeography and DNA.</p></div>
     <figure class="fig narrow"><svg viewBox="0 0 520 222" role="img" aria-label="Human arm, cat leg, whale flipper and bat wing, each with the same three bone sections"><rect x="59.0" y="20" width="12" height="60" rx="6.0" class="fl-u"/><rect x="52" y="84" width="9.600000000000001" height="50" rx="4.800000000000001" class="fl-f"/><rect x="66" y="84" width="9.600000000000001" height="50" rx="4.800000000000001" class="fl-f"/><path d="M65 138 l-14.0 38" class="fl-d"/><path d="M65 138 l-7.0 38" class="fl-d"/><path d="M65 138 l0.0 38" class="fl-d"/><path d="M65 138 l7.0 38" class="fl-d"/><path d="M65 138 l14.0 38" class="fl-d"/><text x="65" y="212" text-anchor="middle" class="fd-t">Human arm</text><rect x="189.5" y="20" width="11" height="55" rx="5.5" class="fl-u"/><rect x="183" y="79" width="8.8" height="55" rx="4.4" class="fl-f"/><rect x="196" y="79" width="8.8" height="55" rx="4.4" class="fl-f"/><path d="M195 138 l-6.0 22" class="fl-d"/><path d="M195 138 l-3.0 22" class="fl-d"/><path d="M195 138 l0.0 22" class="fl-d"/><path d="M195 138 l3.0 22" class="fl-d"/><path d="M195 138 l6.0 22" class="fl-d"/><text x="195" y="212" text-anchor="middle" class="fd-t">Cat leg</text><rect x="316.0" y="20" width="18" height="22" rx="9.0" class="fl-u"/><rect x="306" y="46" width="14.4" height="26" rx="7.2" class="fl-f"/><rect x="326" y="46" width="14.4" height="26" rx="7.2" class="fl-f"/><path d="M325 76 l-18.0 70" class="fl-d"/><path d="M325 76 l-9.0 70" class="fl-d"/><path d="M325 76 l0.0 70" class="fl-d"/><path d="M325 76 l9.0 70" class="fl-d"/><path d="M325 76 l18.0 70" class="fl-d"/><text x="325" y="212" text-anchor="middle" class="fd-t">Whale flipper</text><rect x="451.0" y="20" width="8" height="40" rx="4.0" class="fl-u"/><rect x="446" y="64" width="6.4" height="50" rx="3.2" class="fl-f"/><rect x="456" y="64" width="6.4" height="50" rx="3.2" class="fl-f"/><path d="M455 118 l-44.0 100" class="fl-d"/><path d="M455 118 l-22.0 100" class="fl-d"/><path d="M455 118 l0.0 100" class="fl-d"/><path d="M455 118 l22.0 100" class="fl-d"/><path d="M455 118 l44.0 100" class="fl-d"/><text x="455" y="212" text-anchor="middle" class="fd-t">Bat wing</text></svg><div class="legend"><span><i style="background:var(--c-amber)"></i>Upper arm bone</span><span><i style="background:var(--c-blue)"></i>Two forearm bones</span><span><i style="background:var(--c-red)"></i>Hand and finger bones</span></div><figcaption>Homologous: the same three bone sections (colors) in very different limbs, because they came from a common ancestor.</figcaption></figure>
     <ul class="rows">
       <li><b>Fossils</b><div><p>Show organisms changing over time in rock layers. Example: horse fossils get bigger with fewer toes over millions of years.</p></div></li>
@@ -975,6 +1012,13 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
   </div>
 
   <div class="sect gut">
+    <div class="kicker">Read it</div>
+    <h2 class="big">Your reading for 19.1</h2>
+    <p class="lede">Open your book to this page and read it with the guide below. Then come back to the lesson here.</p>
+    <div class="readlist" data-read="19.1"></div>
+  </div>
+
+  <div class="sect gut">
     <div class="kicker">Part 1</div>
     <h2 class="big">Words you need first</h2>
     <ul class="rows">
@@ -988,6 +1032,7 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
   <div class="sect gut">
     <div class="kicker">Part 2 <span class="tag hard">Key idea</span></div>
     <h2 class="big">What Hardy-Weinberg says</h2>
+    <div class="start"><span class="lbl">Start here</span><p><b>In everyday words:</b> If nobody is changing the group, the gene mix stays exactly the same, generation after generation.</p><p><b>Picture it:</b> A jar has 70 red and 30 blue marbles. You scoop some out, then pour them back. If no one adds, removes or picks favorites, it stays 70 red and 30 blue forever.</p><p><b>Book word:</b> <b>Hardy-Weinberg equilibrium</b>. Each condition below is one way someone could "mess with the jar".</p></div>
     <div class="duo">
       <div class="simple"><span class="lbl">Simple</span><p>If nothing is pushing a population to change, its allele frequencies stay the same forever. That "nothing changing" state is called <b>Hardy-Weinberg equilibrium</b>.</p></div>
       <div><span class="lbl">Why it matters</span><p>It's the <b>baseline</b>. Scientists compare a real population to the Hardy-Weinberg numbers. If the real numbers are different, something is making the population <b>evolve</b>.</p></div>
@@ -1007,6 +1052,7 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
   <div class="sect gut">
     <div class="kicker">Part 3 <span class="tag hard">The math</span></div>
     <h2 class="big">The two equations</h2>
+    <div class="start"><span class="lbl">Start here</span><p><b>In everyday words:</b> p and q are just percents written as decimals: how much of the jar is red (p) and how much is blue (q). Together they make the whole jar, so they add to 1.</p><p><b>Picture it:</b> Pull marbles in pairs. Red and red is p × p. Blue and blue is q × q. One of each is p × q, and it counts twice because it can be red then blue or blue then red. That's where 2pq comes from.</p><p><b>Book word:</b> <b>Allele frequency</b> (p and q) and <b>genotype frequency</b> (p², 2pq, q²).</p></div>
     <div class="fbox"><b>p + q = 1</b><span>p = frequency of the dominant allele (A). q = frequency of the recessive allele (a). Together they are all the alleles.</span></div><br>
     <div class="fbox"><b>p² + 2pq + q² = 1</b><span>p² = AA (homozygous dominant). 2pq = Aa (carriers). q² = aa (shows the recessive trait).</span></div>
     <figure class="fig narrow"><svg viewBox="0 0 320 250" role="img" aria-label="Punnett square of allele frequencies: AA is p squared, Aa is pq twice, aa is q squared"><text x="200" y="24" text-anchor="middle" class="fd-t">Sperm</text><text x="22" y="150" text-anchor="middle" class="fd-t" transform="rotate(-90 22 150)">Eggs</text><text x="140" y="52" text-anchor="middle" class="pq-h">A (p)</text><text x="260" y="52" text-anchor="middle" class="pq-h">a (q)</text><text x="62" y="120" text-anchor="middle" class="pq-h">A (p)</text><text x="62" y="210" text-anchor="middle" class="pq-h">a (q)</text><rect x="80" y="66" width="116" height="86" rx="12" class="pq-1"/><text x="138" y="106" text-anchor="middle" class="pq-g">AA</text><text x="138" y="132" text-anchor="middle" class="pq-f">p²</text><rect x="200" y="66" width="116" height="86" rx="12" class="pq-2"/><text x="258" y="106" text-anchor="middle" class="pq-g">Aa</text><text x="258" y="132" text-anchor="middle" class="pq-f">pq</text><rect x="80" y="156" width="116" height="86" rx="12" class="pq-2"/><text x="138" y="196" text-anchor="middle" class="pq-g">Aa</text><text x="138" y="222" text-anchor="middle" class="pq-f">pq</text><rect x="200" y="156" width="116" height="86" rx="12" class="pq-3"/><text x="258" y="196" text-anchor="middle" class="pq-g">aa</text><text x="258" y="222" text-anchor="middle" class="pq-f">q²</text></svg><figcaption>Where the equation comes from: a Punnett square of the whole gene pool. Sperm with A (p) or a (q) meet eggs with A (p) or a (q).</figcaption></figure>
@@ -1145,6 +1191,13 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
   </div>
 
   <div class="sect gut">
+    <div class="kicker">Read it</div>
+    <h2 class="big">Your reading for 19.2</h2>
+    <p class="lede">Open your book to this page and read it with the guide below. Then come back to the lesson here.</p>
+    <div class="readlist" data-read="19.2"></div>
+  </div>
+
+  <div class="sect gut">
     <div class="kicker">Part 1</div>
     <h2 class="big">Where variation comes from</h2>
     <ul class="rows">
@@ -1158,6 +1211,7 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
   <div class="sect gut">
     <div class="kicker">Part 2 <span class="tag hard">Key idea</span></div>
     <h2 class="big">Genetic drift: evolution by luck</h2>
+    <div class="start"><span class="lbl">Start here</span><p><b>In everyday words:</b> In a small group, pure luck can change which genes get passed on.</p><p><b>Picture it:</b> Ten friends, and 3 wear red. Two of the red-shirt friends miss the bus. Now only 1 of the 8 on the bus wears red. Nobody chose that. It was bad luck, and it hits small groups hardest.</p><p><b>Book word:</b> <b>Genetic drift</b>. A disaster is the <b>bottleneck effect</b>. A small group moving away is the <b>founder effect</b>.</p></div>
     <div class="duo">
       <div class="simple"><span class="lbl">Simple</span><p>Sometimes alleles become more or less common just by <b>random chance</b>, not because they help. This matters most in <b>small populations</b>.</p></div>
       <div><span class="lbl">Picture it</span><p>Flip a coin 10 times and you might get 7 heads. Flip it 10,000 times and you'll get very close to half. Small populations are like the 10 flips: luck swings them a lot.</p></div>
@@ -1190,6 +1244,7 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
   <div class="sect gut">
     <div class="kicker">Part 3</div>
     <h2 class="big">Gene flow, mutation and nonrandom mating</h2>
+    <div class="start"><span class="lbl">Start here</span><p><b>In everyday words:</b> Genes can arrive from somewhere else, be newly made, or get sorted by who pairs up with whom.</p><p><b>Picture it:</b> A new kid moves to town and brings their accent (<b>gene flow</b>). Someone makes up a brand-new word (<b>mutation</b>). People only date others who look like them, so you get more look-alike kids (<b>nonrandom mating</b>).</p><p><b>Book word:</b> <b>Gene flow</b>, <b>mutation</b>, <b>assortative mating</b> and <b>inbreeding</b>.</p></div>
     <ul class="rows">
       <li><b>Gene flow</b><div><p>Alleles move <b>between populations</b> when individuals migrate, or when pollen or seeds blow to another population. It makes populations <b>more alike</b>. Easy to remember: gene <b>flow</b> = genes on the <b>go</b>.</p></div></li>
       <li><b>Mutation</b><div><p>A change in DNA. It's the <b>only source of brand-new alleles</b>. Most are neutral or harmful, a few help. Only mutations in <b>germ cells</b> (sperm and eggs) get passed on.</p></div></li>
@@ -1244,6 +1299,13 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
   </div>
 
   <div class="sect gut">
+    <div class="kicker">Read it</div>
+    <h2 class="big">Your reading for 19.3</h2>
+    <p class="lede">Open your book to this page and read it with the guide below. Then come back to the lesson here.</p>
+    <div class="readlist" data-read="19.3"></div>
+  </div>
+
+  <div class="sect gut">
     <div class="kicker">Part 1</div>
     <h2 class="big">Fitness</h2>
     <div class="duo">
@@ -1255,6 +1317,7 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
   <div class="sect gut">
     <div class="kicker">Part 2 <span class="tag hard">Most likely on the test</span></div>
     <h2 class="big">Stabilizing, directional, diversifying</h2>
+    <div class="start"><span class="lbl">Start here</span><p><b>In everyday words:</b> Selection decides which end of a trait does best: the middle, one side, or both sides.</p><p><b>Picture it:</b> Line everyone up by height. If medium-height people have the most kids, the line squeezes toward the middle. If tall people do, the whole line shifts tall. If both short and tall do and medium loses, the line splits into two groups.</p><p><b>Book word:</b> <b>Stabilizing</b>, <b>directional</b> and <b>diversifying</b> (also called <b>disruptive</b>) selection.</p></div>
     <div class="tool tc-select">
       <span class="lbl">Try it</span>
       <div class="tt">See each one</div>
@@ -1280,6 +1343,7 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
   <div class="sect gut">
     <div class="kicker">Part 3</div>
     <h2 class="big">Frequency-dependent selection</h2>
+    <div class="start"><span class="lbl">Start here</span><p><b>In everyday words:</b> Whether a trait helps depends on how many others have it.</p><p><b>Picture it:</b> Rock-paper-scissors: if almost everyone throws rock, paper wins. Then everyone switches to paper, so scissors wins. Being the rare one keeps paying off, so no choice takes over for good.</p><p><b>Book word:</b> <b>Negative frequency-dependent selection</b> (rare wins). The book's example is the <b>side-blotched lizard</b>.</p></div>
     <p class="lede">Whether a trait helps depends on <b>how common it is</b>.</p>
     <ul class="rows">
       <li><b>Negative (rare wins)</b><div><p>Being rare is an advantage. Example: <b>side-blotched lizards</b>. Orange males beat blue males, yellow males sneak past orange males, blue males beat yellow. Like <b>rock-paper-scissors</b>, whichever is rare does best, so the colors cycle.</p></div></li>
@@ -1403,6 +1467,13 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
     <div class="note"><span class="lbl">Ties to the final</span><p>Bacteria are prokaryotes with <b>plasmids</b>, which is how antibiotic-resistance genes get shared (18.1).</p></div>
   </div>
 
+  <div class="sect gut">
+    <div class="kicker">Every syllabus section</div>
+    <h2 class="big">Read unit 1 section by section</h2>
+    <p class="lede">Each section from your syllabus, in the week you had it. Tap one to see the short version, a link to that exact page in your book, and a quick check.</p>
+    <div class="readlist" data-unit="u1"></div>
+  </div>
+
   <div class="vids gut">
     <p class="vh"><b>Videos</b><span>Start with Basics, then College, then Deep dive. Tap a video to play it here, or tap Open in YouTube.</span></p>
     <div class="vgrid"><div class="vcard" data-vid="cQPVXrV0GNA" data-lv="1"><button class="vplay" type="button" aria-label="Play video: Characteristics of Life, Basics level"><span class="vlv">Basics</span><span class="vt">Characteristics of Life</span><span class="vm"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>Amoeba Sisters</span></button><div class="vfoot"><p class="vwhy">Chapter 1.</p><a class="vyt" href="https://www.youtube.com/watch?v=cQPVXrV0GNA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open in YouTube</a></div></div><div class="vcard" data-vid="3jwAGWky98c" data-lv="1"><button class="vplay" type="button" aria-label="Play video: Properties of Water, Basics level"><span class="vlv">Basics</span><span class="vt">Properties of Water</span><span class="vm"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>Amoeba Sisters</span></button><div class="vfoot"><p class="vwhy">Chapter 2.</p><a class="vyt" href="https://www.youtube.com/watch?v=3jwAGWky98c" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open in YouTube</a></div></div><div class="vcard" data-vid="1Dx7LDwINLU" data-lv="1"><button class="vplay" type="button" aria-label="Play video: Biomolecules, Basics level"><span class="vlv">Basics</span><span class="vt">Biomolecules</span><span class="vm"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>Amoeba Sisters</span></button><div class="vfoot"><p class="vwhy">Chapter 3: the 4 macromolecules.</p><a class="vyt" href="https://www.youtube.com/watch?v=1Dx7LDwINLU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open in YouTube</a></div></div><div class="vcard" data-vid="hok2hyED9go" data-lv="1"><button class="vplay" type="button" aria-label="Play video: Protein Structure and Folding, Basics level"><span class="vlv">Basics</span><span class="vt">Protein Structure and Folding</span><span class="vm"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>Amoeba Sisters</span></button><div class="vfoot"><p class="vwhy">Chapter 3: the 4 levels of structure.</p><a class="vyt" href="https://www.youtube.com/watch?v=hok2hyED9go" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open in YouTube</a></div></div><div class="vcard" data-vid="Pxujitlv8wc" data-lv="1"><button class="vplay" type="button" aria-label="Play video: Prokaryotic vs. Eukaryotic Cells, Basics level"><span class="vlv">Basics</span><span class="vt">Prokaryotic vs. Eukaryotic Cells</span><span class="vm"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>Amoeba Sisters</span></button><div class="vfoot"><p class="vwhy">Chapter 4.</p><a class="vyt" href="https://www.youtube.com/watch?v=Pxujitlv8wc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open in YouTube</a></div></div><div class="vcard" data-vid="FGnS-Xk0ZqU" data-lv="1"><button class="vplay" type="button" aria-label="Play video: Endosymbiotic Theory, Basics level"><span class="vlv">Basics</span><span class="vt">Endosymbiotic Theory</span><span class="vm"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>Amoeba Sisters</span></button><div class="vfoot"><p class="vwhy">Chapter 4.</p><a class="vyt" href="https://www.youtube.com/watch?v=FGnS-Xk0ZqU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open in YouTube</a></div></div><div class="vcard" data-vid="HVT3Y3_gHGg" data-lv="2"><button class="vplay" type="button" aria-label="Play video: Water: Liquid Awesome, College level"><span class="vlv">College</span><span class="vt">Water: Liquid Awesome</span><span class="vm"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>CrashCourse</span></button><div class="vfoot"><p class="vwhy">Chapter 2 at a college pace.</p><a class="vyt" href="https://www.youtube.com/watch?v=HVT3Y3_gHGg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open in YouTube</a></div></div><div class="vcard" data-vid="H8WJ2KENlK0" data-lv="2"><button class="vplay" type="button" aria-label="Play video: Biological Molecules, College level"><span class="vlv">College</span><span class="vt">Biological Molecules</span><span class="vm"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>CrashCourse</span></button><div class="vfoot"><p class="vwhy">Chapter 3 at a college pace.</p><a class="vyt" href="https://www.youtube.com/watch?v=H8WJ2KENlK0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open in YouTube</a></div></div><div class="vcard" data-vid="cj8dDTHGJBY" data-lv="2"><button class="vplay" type="button" aria-label="Play video: Eukaryopolis: The City of Animal Cells, College level"><span class="vlv">College</span><span class="vt">Eukaryopolis: The City of Animal Cells</span><span class="vm"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>CrashCourse</span></button><div class="vfoot"><p class="vwhy">Chapter 4: the organelles.</p><a class="vyt" href="https://www.youtube.com/watch?v=cj8dDTHGJBY" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open in YouTube</a></div></div><div class="vcard" data-vid="SA8dRTq3qUA" data-lv="3"><button class="vplay" type="button" aria-label="Play video: Cells, the Simplest Functional Units, Deep dive level"><span class="vlv">Deep dive</span><span class="vt">Cells, the Simplest Functional Units</span><span class="vm"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>MIT OpenCourseWare</span></button><div class="vfoot"><p class="vwhy">A real university lecture on cells.</p><a class="vyt" href="https://www.youtube.com/watch?v=SA8dRTq3qUA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open in YouTube</a></div></div></div>
@@ -1458,10 +1529,10 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
       <li><b>1. Glycolysis</b><div><p>In the <b>cytoplasm</b>. Glucose splits into 2 pyruvate. Makes 2 ATP and NADH. No oxygen needed.</p></div></li>
       <li><b>2. Pyruvate oxidation</b><div><p>Pyruvate enters the mitochondrion, becomes <b>acetyl CoA</b>, releasing CO₂.</p></div></li>
       <li><b>3. Citric acid (Krebs) cycle</b><div><p>In the <b>mitochondrial matrix</b>. Releases the rest of the CO₂ and loads up NADH and FADH₂.</p></div></li>
-      <li><b>4. Electron transport chain</b><div><p>On the <b>inner membrane</b>. NADH and FADH₂ drop off electrons, H⁺ is pumped across, and <b>ATP synthase</b> makes most of the ATP (about 32 to 34). <b>Oxygen</b> is the final electron acceptor and becomes water.</p></div></li>
+      <li><b>4. Electron transport chain</b><div><p>On the <b>inner membrane</b>. NADH and FADH₂ drop off electrons, H⁺ is pumped across, and <b>ATP synthase</b> makes most of the ATP (about 90% of it). <b>Oxygen</b> is the final electron acceptor and becomes water.</p></div></li>
       <li><b>Fermentation</b><div><p>No oxygen: cells only do glycolysis, then recycle NAD⁺. Humans make <b>lactic acid</b>, yeast makes <b>alcohol</b> and CO₂. Only 2 ATP.</p></div></li>
     </ul>
-    <div class="note trick"><span class="lbl">Memory trick</span><p>"<b>Good People Keep Energy</b>": Glycolysis, Pyruvate oxidation, Krebs, Electron transport. Total about <b>36 to 38 ATP</b> per glucose.</p></div>
+    <div class="note trick"><span class="lbl">Memory trick</span><p>"<b>Good People Keep Energy</b>": Glycolysis, Pyruvate oxidation, Krebs, Electron transport. The electron transport chain makes <b>most</b> of the ATP. Fermentation makes only <b>2</b>.</p></div>
   </div>
 
   <div class="sect gut">
@@ -1474,6 +1545,13 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
       <li><b>Pigments</b><div><p><b>Chlorophyll</b> absorbs red and blue light and reflects green, which is why leaves look green.</p></div></li>
     </ul>
     <div class="note trick"><span class="lbl">Memory trick</span><p>Light reactions make the <b>batteries</b> (ATP, NADPH). The Calvin cycle <b>spends</b> them to build sugar. Oxygen comes from <b>water</b>, not CO₂.</p></div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Every syllabus section</div>
+    <h2 class="big">Read unit 2 section by section</h2>
+    <p class="lede">Each section from your syllabus, in the week you had it. Tap one to see the short version, a link to that exact page in your book, and a quick check.</p>
+    <div class="readlist" data-unit="u2"></div>
   </div>
 
   <div class="vids gut">
@@ -1573,6 +1651,13 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
     </ul>
     <div class="note"><span class="lbl">Ties to the final</span><p>Using ampicillin to pick plasmid bacteria in your lab is artificial selection, the same thing as drug resistance in 18.1.</p></div>
     <a href="bio.html#biotech">Full lesson: Biotech</a>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Every syllabus section</div>
+    <h2 class="big">Read unit 3 section by section</h2>
+    <p class="lede">Each section from your syllabus, in the week you had it. Tap one to see the short version, a link to that exact page in your book, and a quick check.</p>
+    <div class="readlist" data-unit="u3"></div>
   </div>
 
   <div class="vids gut">
@@ -1741,7 +1826,7 @@ var QB = [
 {t:"u2",q:"Why does a high fever harm enzymes?",o:["Heat can denature them, changing their shape","Heat adds more substrate","Heat makes more enzymes","Heat lowers activation energy"],a:0,w:"An enzyme's shape is its function. Denatured enzymes can't bind substrate."},
 {t:"u2",q:"Building large molecules from small ones is:",o:["Anabolic","Catabolic","Hydrolysis","Fermentation"],a:0,w:"Anabolic = build. Catabolic = break."},
 {t:"u2",q:"Where does glycolysis happen?",o:["Cytoplasm","Mitochondrial matrix","Inner mitochondrial membrane","Chloroplast"],a:0,w:"Glycolysis happens in the cytoplasm and doesn't need oxygen."},
-{t:"u2",q:"Which stage of respiration makes the most ATP?",o:["Electron transport chain","Glycolysis","Krebs cycle","Fermentation"],a:0,w:"ATP synthase on the inner membrane makes about 32 to 34 ATP."},
+{t:"u2",q:"Which stage of respiration makes the most ATP?",o:["Electron transport chain","Glycolysis","Krebs cycle","Fermentation"],a:0,w:"ATP synthase on the inner membrane makes about 90% of the ATP from glucose."},
 {t:"u2",q:"What is the final electron acceptor in cellular respiration?",o:["Oxygen","Glucose","Carbon dioxide","NAD⁺"],a:0,w:"Oxygen takes the electrons and becomes water."},
 {t:"u2",q:"Without oxygen, your muscle cells make:",o:["Lactic acid","Alcohol","Glucose","Oxygen"],a:0,w:"Lactic acid fermentation lets glycolysis keep going."},
 {t:"u2",q:"Where do the light reactions of photosynthesis happen?",o:["Thylakoid membranes","Stroma","Mitochondria","Cytoplasm"],a:0,w:"Light reactions are in the thylakoids. The Calvin cycle is in the stroma."},
@@ -1785,6 +1870,300 @@ var SHORT = [
 {t:"select",q:"Explain why the sickle cell allele remains common in areas with malaria.",m:["People with two sickle alleles get <b>sickle cell disease</b>.","<b>Heterozygotes</b> (one allele) are <b>resistant to malaria</b> and healthy.","So heterozygotes have the highest fitness: <b>heterozygote advantage</b> keeps the allele in the population."]},
 {t:"u3",q:"Explain how meiosis and mutation provide the raw material for evolution.",m:["<b>Mutation</b> creates <b>new alleles</b>.","Meiosis shuffles them by <b>crossing over</b> and <b>independent assortment</b>; fertilization combines them.","This <b>variation</b> is what natural selection and the other forces act on."]}
 ];
+
+/* Section by section reading, in syllabus order. slug = OpenStax Biology 2e page (each checked against the book's chapter outline, Dec 7).
+   p = plain explanation. pts = extra points for sections with more to cover. q = one quick check (MC: right answer listed first; fill: ty:"fill"). */
+var WEEKS = {
+  1: "Week 1", 2: "Week 2", 3: "Week 3", 4: "Week 4", 5: "Week 5 · Exam 1 week",
+  6: "Week 6", 7: "Week 7", 8: "Week 8", 9: "Week 9", 10: "Week 10 · Exam 2 week",
+  11: "Week 11", 12: "Week 12", 13: "Week 13", 14: "Week 14", 15: "Week 15 · Exam 3 week",
+  16: "Week 16 · Nov 23 to 27, Thanksgiving week", 17: "Week 17 · Nov 30 to Dec 4"
+};
+var READ = [
+/* ================= UNIT 1 ================= */
+{s:"1.1",u:"u1",wk:1,t:"The science of biology",slug:"1-1-the-science-of-biology",
+ p:"Science is a way of asking questions and testing the answers. A <b>hypothesis</b> is a guess you can test, and it has to be possible to prove it wrong. A good experiment has a <b>control group</b> (nothing changed) and an <b>experimental group</b>.",
+ pts:["<b>Independent variable</b>: what you change on purpose. <b>Dependent variable</b>: what you measure.","<b>Inductive</b> reasoning goes from many observations to a general idea. <b>Deductive</b> goes from a general idea to a specific prediction.","<b>Basic science</b> is knowledge for its own sake. <b>Applied science</b> solves a real problem."],
+ q:{q:"In an experiment on fertilizer and plant height, plant height is the:",o:["Dependent variable","Independent variable","Control group","Hypothesis"],a:0,w:"You measure height, so it's the dependent variable. The fertilizer is what you change (independent)."}},
+{s:"1.2",u:"u1",wk:1,t:"Themes and concepts of biology",slug:"1-2-themes-and-concepts-of-biology",
+ p:"All living things share some properties: <b>order</b>, responding to the environment, <b>reproduction</b>, growth, <b>homeostasis</b> (keeping the inside steady), using <b>energy</b>, and <b>evolution</b>.",
+ pts:["Levels of life, small to big: atom, molecule, organelle, <b>cell</b>, tissue, organ, organ system, organism, population, community, ecosystem, biosphere.","Life is sorted into 3 <b>domains</b>: Bacteria, Archaea and Eukarya. A <b>phylogenetic tree</b> shows who is related to whom."],
+ q:{q:"Which list is in the right order, small to big?",o:["Cell, tissue, organ, organ system","Tissue, cell, organ, organ system","Organ, tissue, cell, organism","Cell, organ, tissue, population"],a:0,w:"Cells make tissues, tissues make organs, organs make organ systems."}},
+{s:"2.1",u:"u1",wk:2,t:"Atoms, ions and molecules",slug:"2-1-atoms-isotopes-ions-and-molecules-the-building-blocks",
+ p:"Atoms have <b>protons</b> (+) and <b>neutrons</b> (no charge) in the middle and <b>electrons</b> (−) around them. The number of protons decides which element it is.",
+ pts:["<b>Isotopes</b>: same element, different number of neutrons. Carbon-14 is used to date fossils.","<b>Ions</b>: atoms that gained or lost electrons. Lost = positive (cation), gained = negative (anion).","<b>Ionic bond</b>: electrons are given away. <b>Covalent bond</b>: electrons are shared (equally = nonpolar, unequally = polar). <b>Hydrogen bond</b>: a weak pull between a slightly + hydrogen and a slightly − atom."],
+ q:{q:"Atoms of the same element with different numbers of neutrons are:",o:["Isotopes","Ions","Molecules","Compounds"],a:0,w:"Same protons, different neutrons = isotopes."}},
+{s:"2.2",u:"u1",wk:2,t:"Water",slug:"2-2-water",
+ p:"Water is <b>polar</b>, so water molecules stick together with <b>hydrogen bonds</b>. That one fact explains almost everything special about water.",
+ pts:["<b>Cohesion</b> (water sticks to water) and <b>adhesion</b> (water sticks to other things) move water up plants.","High <b>specific heat</b>: water resists temperature change. Sweating cools you because evaporating water carries heat away.","Ice floats because it's less dense than liquid water.","Water dissolves polar and charged things (<b>hydrophilic</b>), but not oils (<b>hydrophobic</b>).","<b>pH</b>: below 7 is acid (more H⁺), above 7 is base. Each step is 10 times. <b>Buffers</b> keep pH steady, like bicarbonate in blood."],
+ q:{q:"A solution at pH 3 has how many times more H⁺ than one at pH 5?",o:["100 times","2 times","10 times","1,000 times"],a:0,w:"Each pH step is 10 times. Two steps = 10 × 10 = 100."}},
+{s:"2.3",u:"u1",wk:3,t:"Carbon",slug:"2-3-carbon",
+ p:"Carbon can make <b>4 covalent bonds</b>, so it builds long chains and rings. That's why it's the backbone of all life's big molecules.",
+ pts:["<b>Isomers</b>: same formula, different shape (structural, cis/trans, and mirror-image enantiomers).","<b>Functional groups</b> give molecules their behavior: hydroxyl (−OH), carboxyl (−COOH, acidic), amino (−NH₂, basic), phosphate, methyl, sulfhydryl (−SH)."],
+ q:{q:"Carbon is the backbone of life's molecules mainly because it can:",o:["Form 4 covalent bonds","Form ionic bonds only","Dissolve in water","Hold no electrons"],a:0,w:"Four bonds let carbon build chains, branches and rings."}},
+{s:"3.1",u:"u1",wk:4,t:"Building big molecules",slug:"3-1-synthesis-of-biological-macromolecules",
+ p:"Small pieces (<b>monomers</b>) join into big chains (<b>polymers</b>). <b>Dehydration synthesis</b> builds them by removing water. <b>Hydrolysis</b> breaks them by adding water.",
+ pts:["Memory trick: hydro-lysis = water splits it."],
+ q:{q:"Breaking a polymer apart by adding water is called:",o:["Hydrolysis","Dehydration synthesis","Condensation","Denaturation"],a:0,w:"Hydro = water, lysis = split."}},
+{s:"3.2",u:"u1",wk:4,t:"Carbohydrates",slug:"3-2-carbohydrates",
+ p:"Sugars and starches. They give quick energy and build structure. Their formula is about CH₂O.",
+ pts:["<b>Monosaccharides</b>: glucose, fructose, galactose. <b>Disaccharides</b>: sucrose, lactose, maltose (joined by a glycosidic bond).","<b>Starch</b> = plant storage. <b>Glycogen</b> = animal storage (liver and muscle). <b>Cellulose</b> = plant cell walls (we can't digest it). <b>Chitin</b> = insect shells and fungus walls."],
+ q:{q:"Animals store extra glucose as:",o:["Glycogen","Starch","Cellulose","Chitin"],a:0,w:"Glycogen, mostly in liver and muscle. Starch is the plant version."}},
+{s:"3.3",u:"u1",wk:4,t:"Lipids",slug:"3-3-lipids",
+ p:"Fats, oils, phospholipids and steroids. They don't mix with water (<b>hydrophobic</b>) and store a lot of energy.",
+ pts:["A <b>triglyceride</b> = glycerol + 3 fatty acids.","<b>Saturated</b>: no double bonds, straight tails, solid (butter). <b>Unsaturated</b>: double bonds make kinks, liquid (olive oil).","<b>Phospholipids</b>: water-loving head, 2 water-fearing tails. They form the cell membrane.","<b>Steroids</b>: 4 fused rings, like cholesterol and sex hormones."],
+ q:{q:"Which fat has kinks in its tails and is liquid at room temperature?",o:["Unsaturated","Saturated","Steroid","Wax"],a:0,w:"Double bonds make kinks, so the molecules can't pack tight and stay liquid."}},
+{s:"3.4",u:"u1",wk:4,t:"Proteins",slug:"3-4-proteins",
+ p:"Proteins do most of the work in cells: enzymes, transport, structure, hormones and defense. They are chains of <b>amino acids</b> joined by <b>peptide bonds</b>. There are 20 amino acids, each with a different <b>R group</b>.",
+ pts:["4 levels of shape: <b>primary</b> (the order of amino acids), <b>secondary</b> (alpha helix or beta sheet), <b>tertiary</b> (the whole 3D fold), <b>quaternary</b> (more than one chain, like hemoglobin).","Heat or the wrong pH can <b>denature</b> a protein: it loses its shape, so it stops working.","Sickle cell disease comes from one amino acid change, which shows how much shape matters."],
+ q:{q:"The order of amino acids in a protein is its:",o:["Primary structure","Secondary structure","Tertiary structure","Quaternary structure"],a:0,w:"Primary = the sequence. Everything else folds from it."}},
+{s:"3.5",u:"u1",wk:4,t:"Nucleic acids",slug:"3-5-nucleic-acids",
+ p:"DNA and RNA store and use genetic information. They are made of <b>nucleotides</b>: a sugar, a phosphate and a base.",
+ pts:["DNA: deoxyribose sugar, bases A, T, G, C, double helix. A pairs with T, G pairs with C.","RNA: ribose sugar, U instead of T, usually single stranded. Types: mRNA, tRNA, rRNA.","<b>Purines</b> (2 rings): A and G. <b>Pyrimidines</b> (1 ring): C, T, U. Trick: \"Pure As Gold\" and \"CUT the Py\"."],
+ q:{q:"Which base is in RNA but not DNA?",o:["Uracil","Thymine","Adenine","Guanine"],a:0,w:"RNA uses uracil (U) in place of thymine (T)."}},
+{s:"4.1",u:"u1",wk:5,t:"Studying cells and microscopes",slug:"4-1-studying-cells",
+ p:"<b>Cell theory</b>: all living things are made of cells, the cell is the basic unit of life, and new cells come only from existing cells.",
+ pts:["<b>Magnification</b> = how much bigger it looks. <b>Resolution</b> = how clearly you can tell two close points apart.","<b>Light microscopes</b> can show living cells in color, but can't see tiny details.","<b>Electron microscopes</b> show much smaller details but usually need dead samples. <b>SEM</b> shows the surface in 3D. <b>TEM</b> shows the inside of thin slices.","Memory trick: Scanning = Surface, Transmission = Through."],
+ q:{q:"To see the 3D surface of a pollen grain in great detail, use a:",o:["Scanning electron microscope","Transmission electron microscope","Light microscope","Hand lens"],a:0,w:"SEM scans the surface. TEM looks through thin slices."}},
+{s:"4.2",u:"u1",wk:5,t:"Prokaryotic cells",slug:"4-2-prokaryotic-cells",
+ p:"Bacteria and archaea. <b>No nucleus</b> and no membrane-bound organelles. Their DNA sits in a region called the <b>nucleoid</b>.",
+ pts:["They still have a plasma membrane, cytoplasm, ribosomes and DNA, like all cells.","Many have a <b>cell wall</b> (peptidoglycan in bacteria), a <b>capsule</b>, <b>flagella</b> to swim, <b>pili</b> to stick, and <b>plasmids</b> (extra DNA circles).","Small cells have a high <b>surface area to volume ratio</b>, so things move in and out fast."],
+ q:{q:"Which do prokaryotes NOT have?",o:["A nucleus","Ribosomes","A plasma membrane","DNA"],a:0,w:"Pro = before, karyon = nucleus. No nucleus, but they have ribosomes, a membrane and DNA."}},
+{s:"4.3",u:"u1",wk:5,t:"Eukaryotic cells",slug:"4-3-eukaryotic-cells",
+ p:"Plants, animals, fungi and protists. They have a <b>nucleus</b> and organelles wrapped in membranes.",
+ pts:["<b>Nucleus</b>: holds DNA. The <b>nucleolus</b> inside it makes ribosome parts.","<b>Mitochondria</b>: make ATP. They have their own DNA.","<b>Chloroplasts</b> (plants): photosynthesis.","Plants have a <b>cell wall</b>, <b>chloroplasts</b> and a big <b>central vacuole</b>. Animals have <b>centrioles</b> and <b>lysosomes</b>."],
+ q:{q:"Which is found in plant cells but not animal cells?",o:["A cell wall","Mitochondria","Ribosomes","A nucleus"],a:0,w:"Plants have cell walls (and chloroplasts and a central vacuole). Both have mitochondria."}},
+{s:"4.4",u:"u1",wk:5,t:"The endomembrane system",slug:"4-4-the-endomembrane-system-and-proteins",
+ p:"Think of it as the cell's factory and shipping company. These membranes work together to make, change, package and ship proteins and lipids.",
+ pts:["<b>Rough ER</b>: covered in ribosomes. Makes proteins that will be shipped out or put in membranes.","<b>Smooth ER</b>: no ribosomes. Makes lipids, breaks down toxins, stores calcium.","<b>Golgi apparatus</b>: the post office. It modifies, sorts and packages proteins into vesicles.","<b>Vesicles</b>: little bubbles that carry things. <b>Lysosomes</b>: bags of digestive enzymes that break down waste and old parts.","The path of a shipped protein: rough ER → vesicle → Golgi → vesicle → plasma membrane → out (exocytosis)."],
+ q:{q:"A protein made to be secreted goes from the rough ER to the:",o:["Golgi apparatus","Nucleus","Mitochondrion","Lysosome first, then the nucleus"],a:0,w:"Rough ER → Golgi (sorted and packaged) → vesicle → plasma membrane."}},
+{s:"4.5",u:"u1",wk:5,t:"The cytoskeleton",slug:"4-5-the-cytoskeleton",
+ p:"A web of protein fibers that gives the cell its shape, holds organelles in place and moves things around. There are 3 kinds, thin to thick.",
+ pts:["<b>Microfilaments</b> (actin, thinnest): change cell shape, help muscles contract, pinch the cell in two at division.","<b>Intermediate filaments</b> (middle): bear tension and hold the nucleus in place. Keratin is one.","<b>Microtubules</b> (tubulin, thickest, hollow): tracks for vesicles, pull chromosomes apart in division, and build <b>cilia</b> and <b>flagella</b> (9 + 2 pattern) and centrioles.","Memory trick: micro-TUBE-ules are hollow tubes, like train tracks."],
+ q:{q:"Which part of the cytoskeleton pulls chromosomes apart during cell division?",o:["Microtubules","Microfilaments","Intermediate filaments","The cell wall"],a:0,w:"Spindle fibers are microtubules."}},
+{s:"4.6",u:"u1",wk:5,t:"Connections between cells",slug:"4-6-connections-between-cells-and-cellular-activities",
+ p:"Cells in a body have to stick together and talk to each other.",
+ pts:["<b>Extracellular matrix</b> (animals): proteins like collagen outside the cells that hold tissues together.","<b>Plasmodesmata</b> (plants): channels through the cell walls connecting plant cells.","<b>Tight junctions</b>: a watertight seal between cells, like in the stomach lining.","<b>Desmosomes</b>: spot welds that hold cells together under stress, like skin and heart.","<b>Gap junctions</b>: little tunnels that let ions and small molecules pass from cell to cell, like in heart muscle.","Memory trick: Tight = seal. Desmosome = Don't pull apart. Gap = a gap to talk through."],
+ q:{q:"Which junction lets ions pass directly between two animal cells?",o:["Gap junction","Tight junction","Desmosome","Plasmodesma"],a:0,w:"Gap junctions are channels. Plasmodesmata do the same job in plants."}},
+/* ================= UNIT 2 ================= */
+{s:"5.1",u:"u2",wk:6,t:"Membrane structure",slug:"5-1-components-and-structure",
+ p:"The <b>fluid mosaic model</b>: a moving double layer of phospholipids with proteins floating in it like boats.",
+ pts:["<b>Integral proteins</b> go all the way through. <b>Peripheral proteins</b> sit on the surface.","<b>Carbohydrates</b> on the outside (glycoproteins, glycolipids) act as name tags so cells recognize each other.","<b>Cholesterol</b> keeps the membrane from getting too stiff or too runny."],
+ q:{q:"Sugar chains on the outside of the membrane mainly help with:",o:["Cell recognition","Making ATP","Copying DNA","Photosynthesis"],a:0,w:"Glycoproteins and glycolipids act like ID tags."}},
+{s:"5.2",u:"u2",wk:6,t:"Passive transport",slug:"5-2-passive-transport",
+ p:"Movement with no energy: things flow from <b>high to low</b> concentration, down their gradient.",
+ pts:["<b>Diffusion</b>: small things slip straight through. <b>Facilitated diffusion</b>: through a channel or carrier protein.","<b>Osmosis</b>: water moving across a membrane toward the side with more solute. Aquaporins are water channels.","<b>Hypertonic</b> outside: cell shrinks. <b>Hypotonic</b> outside: cell swells (animal cells can burst, plant cells get firm). <b>Isotonic</b>: no change."],
+ q:{q:"A red blood cell put in pure water will:",o:["Swell and may burst","Shrink","Stay the same","Make ATP"],a:0,w:"Pure water is hypotonic to the cell, so water rushes in."}},
+{s:"5.3",u:"u2",wk:6,t:"Active transport",slug:"5-3-active-transport",
+ p:"Moving things <b>uphill</b>, from low to high concentration. This costs energy, usually <b>ATP</b>.",
+ pts:["The <b>sodium-potassium pump</b> sends 3 Na⁺ out and 2 K⁺ in for each ATP. This is primary active transport.","<b>Secondary active transport</b> (cotransport) uses the gradient the pump built to drag something else along.","Carriers: uniporter (one thing), symporter (two things same way), antiporter (two things opposite ways)."],
+ q:{q:"The sodium-potassium pump moves:",o:["3 Na⁺ out and 2 K⁺ in","2 Na⁺ out and 3 K⁺ in","Water only","Glucose by diffusion"],a:0,w:"3 sodium out, 2 potassium in, paid for with ATP."}},
+{s:"5.4",u:"u2",wk:6,t:"Bulk transport",slug:"5-4-bulk-transport",
+ p:"For things too big for a protein door. The membrane wraps around them.",
+ pts:["<b>Endocytosis</b> brings things in: <b>phagocytosis</b> (cell eating big particles), <b>pinocytosis</b> (cell drinking fluid), <b>receptor-mediated</b> (only grabs specific molecules, like cholesterol in LDL).","<b>Exocytosis</b> sends things out, like hormones or neurotransmitters."],
+ q:{q:"A white blood cell swallowing a bacterium is:",o:["Phagocytosis","Pinocytosis","Exocytosis","Osmosis"],a:0,w:"Phago = eating. It's a type of endocytosis."}},
+{s:"6.1",u:"u2",wk:7,t:"Energy and metabolism",slug:"6-1-energy-and-metabolism",
+ p:"<b>Metabolism</b> is every chemical reaction in a cell. Some build things and some break things down.",
+ pts:["<b>Anabolic</b>: building big molecules. Needs energy. Example: making proteins.","<b>Catabolic</b>: breaking big molecules down. Releases energy. Example: breaking down glucose.","Reactions run in chains called <b>metabolic pathways</b>, each step with its own enzyme."],
+ q:{q:"Breaking glucose down to release energy is a ______ pathway.",o:["Catabolic","Anabolic","Endergonic","Photosynthetic"],a:0,w:"Catabolic = cut apart, releases energy."}},
+{s:"6.2",u:"u2",wk:7,t:"Free energy and activation energy",slug:"6-2-potential-kinetic-free-and-activation-energy",
+ p:"Picture a ball on a hill. Rolling down releases energy. Pushing it up takes energy. Even rolling down, it may need a little push over a bump first.",
+ pts:["<b>Kinetic energy</b> = energy of motion. <b>Potential energy</b> = stored energy, like in chemical bonds.","<b>Free energy (G)</b> = energy available to do work.","<b>Exergonic</b>: releases energy (ΔG is negative). Happens on its own, like breaking down glucose.","<b>Endergonic</b>: takes in energy (ΔG is positive), like building molecules.","<b>Activation energy</b>: the push every reaction needs to start (the bump). Enzymes lower it.","Memory trick: EXergonic = energy EXits. ENdergonic = energy ENters."],
+ q:{q:"A reaction with a negative ΔG is:",o:["Exergonic and releases energy","Endergonic and needs energy","Always very fast","Not possible in cells"],a:0,w:"Negative ΔG means energy exits. It can still be slow if the activation energy is high."}},
+{s:"6.3",u:"u2",wk:7,t:"The laws of thermodynamics",slug:"6-3-the-laws-of-thermodynamics",
+ p:"Two rules for energy everywhere, including in your cells.",
+ pts:["<b>First law</b>: energy can't be made or destroyed, only changed from one form to another.","<b>Second law</b>: every energy change loses some as heat, so <b>entropy</b> (disorder) goes up.","Living things stay organized only because they keep taking in energy, like food or sunlight."],
+ q:{q:"Each time energy changes form, some is lost as heat. This is the:",o:["Second law of thermodynamics","First law of thermodynamics","Cell theory","Law of segregation"],a:0,w:"The second law: entropy increases and some energy becomes heat."}},
+{s:"6.4",u:"u2",wk:7,t:"ATP",slug:"6-4-atp-adenosine-triphosphate",
+ p:"<b>ATP</b> is the cell's rechargeable battery. It has adenine, ribose and 3 phosphates.",
+ pts:["Breaking off the last phosphate (ATP → ADP + P) releases energy.","<b>Energy coupling</b>: the cell pairs that energy release with a reaction that needs energy, like the sodium-potassium pump.","Cellular respiration recharges ADP back into ATP."],
+ q:{q:"ATP releases energy when it:",o:["Loses its last phosphate","Gains a phosphate","Gains a sugar","Is made in the Golgi"],a:0,w:"ATP → ADP + phosphate releases energy."}},
+{s:"6.5",u:"u2",wk:7,t:"Enzymes",slug:"6-5-enzymes",
+ p:"Enzymes are proteins that speed up reactions by <b>lowering activation energy</b>. They aren't used up.",
+ pts:["The <b>substrate</b> fits into the <b>active site</b>, and the enzyme shifts to hug it (<b>induced fit</b>).","Too hot or the wrong pH <b>denatures</b> the enzyme.","Helpers: <b>cofactors</b> (metal ions like zinc) and <b>coenzymes</b> (from vitamins).","<b>Competitive inhibitor</b>: blocks the active site. <b>Noncompetitive (allosteric)</b>: binds elsewhere and changes the shape.","<b>Feedback inhibition</b>: the end product of a pathway shuts off an early enzyme, like a thermostat."],
+ q:{q:"An inhibitor that binds somewhere other than the active site and changes the enzyme's shape is:",o:["Noncompetitive (allosteric)","Competitive","A coenzyme","A substrate"],a:0,w:"Competitive inhibitors sit in the active site. Noncompetitive ones bind elsewhere."}},
+{s:"7.1",u:"u2",wk:8,t:"Energy in living systems",slug:"7-1-energy-in-living-systems",
+ p:"Cells move energy around by passing <b>electrons</b>.",
+ pts:["Memory trick <b>OIL RIG</b>: Oxidation Is Loss, Reduction Is Gain (of electrons).","Electron carriers: <b>NAD⁺</b> picks up electrons to become <b>NADH</b>. <b>FAD</b> becomes <b>FADH₂</b>.","ATP is made two ways: <b>substrate-level phosphorylation</b> (an enzyme hands a phosphate over directly) and <b>oxidative phosphorylation</b> (the electron transport chain)."],
+ q:{q:"When NAD⁺ gains electrons and becomes NADH, it is:",o:["Reduced","Oxidized","Denatured","Phosphorylated"],a:0,w:"RIG: Reduction Is Gain."}},
+{s:"7.2",u:"u2",wk:8,t:"Glycolysis",slug:"7-2-glycolysis",
+ p:"Step 1 of breaking down glucose. In the <b>cytoplasm</b>, with <b>no oxygen needed</b>.",
+ pts:["1 glucose (6 carbons) → 2 pyruvate (3 carbons each).","It spends 2 ATP and makes 4, so the <b>net is 2 ATP</b>, plus 2 NADH."],
+ q:{q:"Glycolysis makes a net gain of:",o:["2 ATP","4 ATP","36 ATP","0 ATP"],a:0,w:"It makes 4 but uses 2, so net 2."}},
+{s:"7.3",u:"u2",wk:8,t:"Pyruvate oxidation and the citric acid cycle",slug:"7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle",
+ p:"Pyruvate goes into the <b>mitochondrion</b>. Its carbons are stripped off as <b>CO₂</b>, and the energy is loaded onto electron carriers.",
+ pts:["Pyruvate → <b>acetyl CoA</b>, releasing CO₂ and making NADH.","The <b>citric acid (Krebs) cycle</b> runs twice per glucose in the matrix. Each turn: 2 CO₂, 3 NADH, 1 FADH₂, 1 ATP.","By the end, every carbon from the glucose has left as CO₂. That's the CO₂ you breathe out."],
+ q:{q:"Where does the citric acid cycle happen?",o:["Mitochondrial matrix","Cytoplasm","Thylakoid","Nucleus"],a:0,w:"Glycolysis is in the cytoplasm. Krebs is in the matrix."}},
+{s:"7.4",u:"u2",wk:8,t:"Oxidative phosphorylation",slug:"7-4-oxidative-phosphorylation",
+ p:"The big ATP payoff. NADH and FADH₂ drop their electrons into the <b>electron transport chain</b> on the inner mitochondrial membrane.",
+ pts:["As electrons pass down the chain, H⁺ is pumped across the membrane, building up a gradient.","H⁺ flows back through <b>ATP synthase</b>, which spins and makes ATP. This is <b>chemiosmosis</b>. It makes about 90% of the ATP from glucose.","<b>Oxygen</b> is the final electron acceptor and becomes water. No oxygen, no chain."],
+ q:{q:"What is the final electron acceptor of the electron transport chain?",o:["Oxygen","Carbon dioxide","Glucose","NAD⁺"],a:0,w:"Oxygen takes the electrons and H⁺ and becomes water."}},
+{s:"7.5",u:"u2",wk:8,t:"Metabolism without oxygen",slug:"7-5-metabolism-without-oxygen",
+ p:"With no oxygen, cells only do glycolysis. <b>Fermentation</b> recycles NADH back to NAD⁺ so glycolysis can keep going.",
+ pts:["<b>Lactic acid fermentation</b>: your muscles during hard exercise, and bacteria in yogurt.","<b>Alcohol fermentation</b>: yeast makes ethanol and CO₂ (bread and beer).","Only 2 ATP per glucose, far less than with oxygen."],
+ q:{q:"The main job of fermentation is to:",o:["Regenerate NAD⁺ so glycolysis can continue","Make lots of ATP","Use oxygen","Make glucose"],a:0,w:"Without NAD⁺, glycolysis stops. Fermentation frees it up again."}},
+{s:"7.6",u:"u2",wk:8,t:"Connections to other foods",slug:"7-6-connections-of-carbohydrate-protein-and-lipid-metabolic-pathways",
+ p:"You don't only eat glucose. Other foods feed into the same pathway at different doors.",
+ pts:["Carbohydrates are broken into glucose.","Proteins → amino acids. The amino group is removed (it leaves as urea), and the rest enters as pyruvate, acetyl CoA or Krebs parts.","Fats → glycerol (enters glycolysis) and fatty acids (chopped into acetyl CoA)."],
+ q:{q:"Fatty acids enter cellular respiration mainly as:",o:["Acetyl CoA","Glucose","Oxygen","Urea"],a:0,w:"Fatty acids are cut into 2-carbon pieces that become acetyl CoA."}},
+{s:"7.7",u:"u2",wk:8,t:"Regulation of respiration",slug:"7-7-regulation-of-cellular-respiration",
+ p:"Cells only make ATP as fast as they need it, like a thermostat.",
+ pts:["Lots of ATP slows the pathway down. Lots of ADP speeds it up.","A key control enzyme in glycolysis is <b>phosphofructokinase</b> (PFK). It's an example of feedback inhibition."],
+ q:{q:"When a cell has plenty of ATP, cellular respiration:",o:["Slows down","Speeds up","Stops forever","Switches to photosynthesis"],a:0,w:"High ATP inhibits key enzymes, so the cell doesn't waste fuel."}},
+{s:"8.1",u:"u2",wk:9,t:"Overview of photosynthesis",slug:"8-1-overview-of-photosynthesis",
+ p:"Plants turn light into sugar: <b>6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂</b>. Plants are <b>autotrophs</b> (make their own food). We are <b>heterotrophs</b>.",
+ pts:["It happens in the <b>chloroplast</b>. The <b>thylakoids</b> (stacks are called grana) do the light reactions. The fluid around them, the <b>stroma</b>, does the Calvin cycle.","<b>Stomata</b> are pores in leaves that let CO₂ in and O₂ out."],
+ q:{q:"CO₂ enters a leaf through the:",o:["Stomata","Thylakoids","Mitochondria","Roots"],a:0,w:"Stomata are the leaf's pores."}},
+{s:"8.2",u:"u2",wk:9,t:"The light reactions",slug:"8-2-the-light-dependent-reactions-of-photosynthesis",
+ p:"In the <b>thylakoid membranes</b>. Light energy is caught and turned into ATP and NADPH.",
+ pts:["Pigments like <b>chlorophyll a and b</b> and carotenoids absorb light. Chlorophyll absorbs blue and red and reflects green.","<b>Water is split</b>, which releases the O₂ we breathe.","Electrons pass through photosystem II, an electron transport chain, then photosystem I. ATP synthase makes ATP, and NADP⁺ becomes NADPH."],
+ q:{q:"The oxygen made in photosynthesis comes from:",o:["Splitting water","Carbon dioxide","Glucose","Chlorophyll"],a:0,w:"Water is split in the light reactions."}},
+{s:"8.3",u:"u2",wk:9,t:"The Calvin cycle",slug:"8-3-using-light-energy-to-make-organic-molecules",
+ p:"In the <b>stroma</b>. It spends the ATP and NADPH from the light reactions to turn CO₂ into sugar.",
+ pts:["3 stages: <b>fixation</b> (the enzyme <b>RuBisCO</b> attaches CO₂ to RuBP), <b>reduction</b> (ATP and NADPH make G3P), <b>regeneration</b> (RuBP is rebuilt).","It takes 6 turns to make one glucose."],
+ q:{q:"The enzyme that fixes CO₂ in the Calvin cycle is:",o:["RuBisCO","ATP synthase","Helicase","Amylase"],a:0,w:"RuBisCO attaches CO₂ to RuBP."}},
+/* ================= UNIT 3 ================= */
+{s:"14.2",u:"u3",wk:10,t:"DNA structure and sequencing",slug:"14-2-dna-structure-and-sequencing",
+ p:"DNA is a <b>double helix</b>, like a twisted ladder. The sides are sugar and phosphate. The rungs are base pairs: <b>A with T</b>, <b>G with C</b>.",
+ pts:["Watson and Crick built the model using Rosalind Franklin's X-ray picture.","The two strands run in opposite directions (<b>antiparallel</b>, 5′ to 3′ and 3′ to 5′).","In eukaryotes, DNA wraps around <b>histone</b> proteins like thread on spools (nucleosomes), forming chromatin.","<b>Sanger sequencing</b> reads DNA using special nucleotides that stop the chain."],
+ q:{q:"If one DNA strand reads ATGC, the other reads:",o:["TACG","ATGC","UACG","GCAT"],a:0,w:"A pairs with T, G pairs with C."}},
+{s:"14.3",u:"u3",wk:10,t:"DNA replication basics",slug:"14-3-basics-of-dna-replication",
+ p:"DNA copies itself <b>semiconservatively</b>: each new DNA has one old strand and one new strand. Meselson and Stahl showed this.",
+ q:{q:"Semiconservative replication means each new DNA molecule has:",o:["One old strand and one new strand","Two new strands","Two old strands","Only RNA"],a:0,w:"Each old strand is a template for a new partner."}},
+{s:"14.4",u:"u3",wk:10,t:"Replication in prokaryotes",slug:"14-4-dna-replication-in-prokaryotes",
+ p:"A team of enzymes, each with one job.",
+ pts:["<b>Helicase</b> unzips the DNA. <b>Topoisomerase</b> keeps it from over-twisting. Single-strand binding proteins hold it open.","<b>Primase</b> lays down a short RNA primer to start.","<b>DNA polymerase</b> adds new nucleotides, only in the 5′ to 3′ direction.","The <b>leading strand</b> is made in one piece. The <b>lagging strand</b> is made in short <b>Okazaki fragments</b>.","<b>Ligase</b> glues the pieces together."],
+ q:{q:"Which enzyme joins Okazaki fragments together?",o:["DNA ligase","Helicase","Primase","RNA polymerase"],a:0,w:"Ligase = glue."}},
+{s:"14.5",u:"u3",wk:10,t:"Replication in eukaryotes",slug:"14-5-dna-replication-in-eukaryotes",
+ p:"Same idea, but eukaryotes have long, straight chromosomes with <b>many starting points</b>.",
+ pts:["The ends of chromosomes, <b>telomeres</b>, get a bit shorter each time a cell divides.","<b>Telomerase</b> rebuilds telomeres. It's active in stem cells, sperm and egg cells, and many cancer cells."],
+ q:{q:"Telomerase helps by:",o:["Rebuilding the ends of chromosomes","Unzipping DNA","Making RNA primers","Joining Okazaki fragments"],a:0,w:"Telomerase lengthens telomeres."}},
+{s:"10.1",u:"u3",wk:10,t:"Cell division",slug:"10-1-cell-division",
+ p:"Your body cells are <b>diploid</b> (2 sets, 46 chromosomes in humans). Sperm and eggs are <b>haploid</b> (1 set, 23).",
+ pts:["<b>Homologous chromosomes</b>: a matching pair, one from mom and one from dad.","Before division, each chromosome is copied into 2 <b>sister chromatids</b> joined at the <b>centromere</b>."],
+ q:{q:"A human sperm cell has how many chromosomes?",o:["23","46","92","22"],a:0,w:"Gametes are haploid: 23."}},
+{s:"10.2",u:"u3",wk:10,t:"The cell cycle",slug:"10-2-the-cell-cycle",
+ p:"Most of a cell's life is <b>interphase</b>: G1 (grow), <b>S (copy DNA)</b>, G2 (get ready). Then mitosis and cytokinesis.",
+ pts:["Mitosis in order: <b>prophase</b>, prometaphase, <b>metaphase</b>, <b>anaphase</b>, <b>telophase</b>. Trick: PMAT.","Metaphase = chromosomes line up in the Middle. Anaphase = pulled Apart.","<b>Cytokinesis</b> splits the cytoplasm: a cleavage furrow in animals, a cell plate in plants.","<b>G0</b>: cells that stop dividing, like most nerve cells."],
+ q:{q:"DNA is copied during:",o:["S phase","G1","Metaphase","Cytokinesis"],a:0,w:"S = Synthesis of DNA."}},
+{s:"10.3",u:"u3",wk:10,t:"Control of the cell cycle",slug:"10-3-control-of-the-cell-cycle",
+ p:"<b>Checkpoints</b> are like inspections. The cell only moves on if everything looks right.",
+ pts:["Checkpoints: <b>G1</b> (the main go or no-go), <b>G2</b>, and <b>M</b> (are all chromosomes attached?).","Go signals: <b>cyclins</b> and <b>Cdks</b>. Stop signals: <b>p53</b> and <b>Rb</b>."],
+ q:{q:"Proteins that push the cell cycle forward are:",o:["Cyclins and Cdks","p53 and Rb","Histones","Ligases"],a:0,w:"Cyclins with Cdks are the gas. p53 and Rb are the brakes."}},
+{s:"10.4",u:"u3",wk:10,t:"Cancer and the cell cycle",slug:"10-4-cancer-and-the-cell-cycle",
+ p:"Cancer is cell division out of control. It usually takes several mutations.",
+ pts:["<b>Proto-oncogenes</b> are normal gas pedals. Mutated into <b>oncogenes</b>, the gas pedal gets stuck down.","<b>Tumor suppressor genes</b> (like p53) are the brakes. When both copies break, the brakes fail."],
+ q:{q:"A mutated proto-oncogene that keeps telling the cell to divide is called:",o:["An oncogene","A tumor suppressor","A telomere","A checkpoint"],a:0,w:"Proto-oncogene → oncogene = stuck gas pedal."}},
+{s:"10.5",u:"u3",wk:10,t:"Prokaryotic cell division",slug:"10-5-prokaryotic-cell-division",
+ p:"Bacteria divide by <b>binary fission</b>: copy the one circular chromosome, pull the copies apart, and split in two. A protein called <b>FtsZ</b> forms the ring that pinches the cell.",
+ q:{q:"Bacteria divide by:",o:["Binary fission","Mitosis","Meiosis","Budding only"],a:0,w:"Binary fission. No nucleus, so no mitosis."}},
+{s:"16.7",u:"u3",wk:10,t:"Cancer and gene regulation",slug:"16-7-cancer-and-gene-regulation",
+ p:"Cancer is really a disease of <b>genes turned on or off at the wrong time</b>.",
+ pts:["Mutations can turn up oncogenes or turn off tumor suppressor genes like p53.","Changes in gene control (like extra methylation that silences a tumor suppressor) can do it too, without changing the DNA letters.","Knowing which gene is overactive allows <b>targeted drugs</b>. Example: some breast cancers make too much of a protein called HER2, and the drug Herceptin blocks it."],
+ q:{q:"Silencing a tumor suppressor gene can lead to cancer because:",o:["The cell loses a brake on division","The cell makes too many ribosomes","DNA can no longer be copied","The cell becomes haploid"],a:0,w:"Tumor suppressors are brakes. Turn them off and division runs wild."}},
+{s:"9.1",u:"u3",wk:10,t:"Signaling molecules and receptors",slug:"9-1-signaling-molecules-and-cellular-receptors",
+ p:"Cells talk with chemical messages. A signal molecule (<b>ligand</b>) fits a <b>receptor</b> like a key in a lock. The steps: reception, transduction (passing the message along inside), response.",
+ pts:["<b>Paracrine</b>: to nearby cells (like nerve to nerve across a synapse). <b>Endocrine</b>: hormones through the blood to far cells. <b>Autocrine</b>: a cell signals itself. <b>Direct</b>: through gap junctions.","<b>Internal receptors</b> are inside the cell, for small fat-soluble signals like steroid hormones. They often turn genes on.","<b>Cell-surface receptors</b> are for signals that can't cross the membrane: ion channel receptors, <b>G-protein-linked receptors</b>, and enzyme-linked receptors."],
+ q:{q:"A hormone travels through the blood to reach a distant organ. This is:",o:["Endocrine signaling","Paracrine signaling","Autocrine signaling","A gap junction"],a:0,w:"Endocrine = hormones in the bloodstream to far targets."}},
+{s:"11.1",u:"u3",wk:11,t:"The process of meiosis",slug:"11-1-the-process-of-meiosis",
+ p:"Meiosis makes sperm and eggs. One diploid cell divides <b>twice</b> to make <b>4 haploid cells</b>, all genetically different.",
+ pts:["<b>Meiosis I</b> separates homologous pairs (this is where the number is cut in half). <b>Meiosis II</b> separates sister chromatids.","Prophase I: homologs pair up and swap pieces (<b>crossing over</b>).","Metaphase I: pairs line up in random directions (<b>independent assortment</b>)."],
+ q:{q:"Homologous chromosomes separate during:",o:["Meiosis I","Meiosis II","Mitosis","S phase"],a:0,w:"Meiosis I splits the pairs. Meiosis II splits sister chromatids."}},
+{s:"11.2",u:"u3",wk:11,t:"Sexual reproduction",slug:"11-2-sexual-reproduction",
+ p:"Sex is costly, but it makes <b>variation</b>, which helps a species keep up with a changing world (the <b>Red Queen</b> idea: you have to keep running to stay in place).",
+ pts:["Life cycles: <b>diploid-dominant</b> (animals), <b>haploid-dominant</b> (most fungi), and <b>alternation of generations</b> (plants switch between a sporophyte and a gametophyte)."],
+ q:{q:"The main advantage of sexual reproduction is:",o:["Genetic variation in the offspring","More offspring per parent","No need for a partner","Identical offspring"],a:0,w:"Variation gives natural selection something to work with."}},
+{s:"12.1",u:"u3",wk:12,t:"Mendel and probability",slug:"12-1-mendels-experiments-and-the-laws-of-probability",
+ p:"Mendel crossed pea plants and counted the offspring. Crossing two hybrids gave a <b>3:1</b> ratio in the F2 generation.",
+ pts:["<b>Product rule</b>: chance of A <b>and</b> B = multiply.","<b>Sum rule</b>: chance of A <b>or</b> B = add."],
+ q:{q:"What's the chance of flipping heads twice in a row?",o:["1/4","1/2","1","3/4"],a:0,w:"Product rule: 1/2 × 1/2 = 1/4."}},
+{s:"12.2",u:"u3",wk:12,t:"Characteristics and traits",slug:"12-2-characteristics-and-traits",
+ p:"<b>Genotype</b> = the alleles (Aa). <b>Phenotype</b> = what you see. <b>Homozygous</b> = two of the same (AA or aa). <b>Heterozygous</b> = different (Aa).",
+ pts:["A <b>test cross</b> crosses an unknown with aa to find out its genotype.","<b>Incomplete dominance</b>: a blend (red × white = pink). <b>Codominance</b>: both show (AB blood type).","<b>Multiple alleles</b>: more than 2 versions exist (A, B, O).","<b>X-linked</b> traits (color blindness, hemophilia) show up more in males, who have one X."],
+ q:{q:"A person with type AB blood shows:",o:["Codominance","Incomplete dominance","Epistasis","A recessive trait"],a:0,w:"Both A and B show fully at the same time."}},
+{s:"12.3",u:"u3",wk:12,t:"Laws of inheritance and epistasis",slug:"12-3-laws-of-inheritance",
+ p:"<b>Law of segregation</b>: your 2 alleles split up into different gametes. <b>Law of independent assortment</b>: genes for different traits sort on their own (9:3:3:1 in a dihybrid cross).",
+ pts:["<b>Linked genes</b> sit close on the same chromosome and tend to be inherited together, an exception to independent assortment.","<b>Epistasis</b>: one gene hides or changes the effect of another gene. Example from the book: in mice, one gene decides if any pigment is made. If it's off (cc), the mouse is white no matter what the color gene says."],
+ q:{q:"When one gene masks the effect of a different gene, it's called:",o:["Epistasis","Codominance","Linkage","Segregation"],a:0,w:"Epi = on top of. One gene sits on top of another."}},
+{s:"13.1",u:"u3",wk:12,t:"Chromosomes and linkage",slug:"13-1-chromosomal-theory-and-genetic-linkage",
+ p:"Genes sit on chromosomes (the <b>chromosomal theory of inheritance</b>). Morgan proved it with fruit flies and an X-linked white-eye gene.",
+ pts:["Genes close together are <b>linked</b>. Crossing over can still separate them, making <b>recombinant</b> offspring.","The farther apart two genes are, the more often they recombine. 1% recombination = 1 map unit. That's how gene maps are made."],
+ q:{q:"Two genes with 1% recombination are:",o:["Very close together","Far apart","On different chromosomes","Not genes"],a:0,w:"Low recombination means they're close (1 map unit)."}},
+{s:"13.2",u:"u3",wk:12,t:"Chromosome disorders",slug:"13-2-chromosomal-basis-of-inherited-disorders",
+ p:"A <b>karyotype</b> is a picture of all your chromosomes. It can show extra, missing or broken ones.",
+ pts:["<b>Nondisjunction</b>: chromosomes fail to separate in meiosis, so a gamete gets too many or too few. Results: <b>trisomy 21</b> (Down syndrome), Turner syndrome (XO), Klinefelter (XXY).","In females, one X gets shut down into a <b>Barr body</b> (why calico cats are patchy).","Broken pieces: deletions, duplications, inversions, translocations."],
+ q:{q:"Down syndrome is usually caused by:",o:["Nondisjunction giving an extra chromosome 21","A single base mutation","Crossing over","A missing X chromosome"],a:0,w:"Trisomy 21 comes from nondisjunction."}},
+{s:"15.1",u:"u3",wk:13,t:"The genetic code",slug:"15-1-the-genetic-code",
+ p:"The <b>central dogma</b>: DNA → RNA → protein. The code is read 3 letters at a time (<b>codons</b>).",
+ pts:["64 codons for 20 amino acids, so most amino acids have more than one codon.","<b>AUG</b> = start (methionine). <b>UAA, UAG, UGA</b> = stop.","The code is nearly the same in every living thing."],
+ q:{q:"How many bases make one codon?",o:["3","1","2","4"],a:0,w:"Codons are triplets."}},
+{s:"15.3",u:"u3",wk:13,t:"Eukaryotic transcription",slug:"15-3-eukaryotic-transcription",
+ p:"In the nucleus, <b>RNA polymerase II</b> copies a gene into mRNA. It starts at the <b>promoter</b> (often a TATA box), helped by <b>transcription factors</b>.",
+ q:{q:"Transcription starts at a DNA region called the:",o:["Promoter","Codon","Intron","Ribosome"],a:0,w:"RNA polymerase and transcription factors bind the promoter."}},
+{s:"15.4",u:"u3",wk:13,t:"RNA processing",slug:"15-4-rna-processing-in-eukaryotes",
+ p:"Before mRNA leaves the nucleus it gets edited: a <b>5′ cap</b>, a <b>poly-A tail</b>, and <b>splicing</b> that cuts out introns and joins exons.",
+ pts:["Memory trick: INtrons stay IN, EXons EXit.","<b>Alternative splicing</b> lets one gene make several different proteins."],
+ q:{q:"During splicing, which parts are removed?",o:["Introns","Exons","The cap","Codons for start"],a:0,w:"Introns are cut out. Exons are kept."}},
+{s:"15.5",u:"u3",wk:13,t:"Ribosomes and protein synthesis",slug:"15-5-ribosomes-and-protein-synthesis",
+ p:"<b>Translation</b>: the ribosome reads mRNA codons, and <b>tRNA</b> brings the matching amino acid. Its <b>anticodon</b> pairs with the codon.",
+ pts:["Steps: initiation (at AUG), elongation (peptide bonds join amino acids), termination (at a stop codon).","The ribosome has 3 tRNA spots: A, P and E."],
+ q:{q:"Which molecule carries amino acids to the ribosome?",o:["tRNA","mRNA","rRNA","DNA"],a:0,w:"Transfer RNA transfers amino acids."}},
+{s:"14.6",u:"u3",wk:13,t:"DNA repair and mutations",slug:"14-6-dna-repair",
+ p:"Copying billions of letters causes mistakes. Cells have spell-checkers. Mistakes that slip past all of them become <b>mutations</b>, the source of new alleles for evolution.",
+ pts:["<b>Proofreading</b>: DNA polymerase checks each base as it adds it.","<b>Mismatch repair</b>: enzymes catch wrong pairs right after copying.","<b>Nucleotide excision repair</b>: cuts out a damaged chunk (like UV damage called thymine dimers) and fills it back in. People with xeroderma pigmentosum can't do this and burn easily in sun.","<b>Point mutations</b>: one base swapped. Silent (same amino acid), missense (different amino acid), nonsense (early stop).","<b>Insertions or deletions</b> shift the reading frame (<b>frameshift</b>), which usually ruins the protein.","Mutations in body cells (somatic) aren't passed on. Mutations in sperm or egg cells (germline) are."],
+ q:{q:"A mutation that changes a codon into a stop codon is a:",o:["Nonsense mutation","Silent mutation","Missense mutation","Frameshift"],a:0,w:"Nonsense = stops the protein early."}},
+{s:"16.1",u:"u3",wk:14,t:"Regulation of gene expression",slug:"16-1-regulation-of-gene-expression",
+ p:"Every cell in your body has the same DNA. Cells are different because they <b>turn on different genes</b>.",
+ pts:["Prokaryotes mostly control genes at transcription.","Eukaryotes can control them at every step: epigenetics, transcription, RNA processing, translation, and after the protein is made."],
+ q:{q:"A nerve cell and a skin cell from the same person differ because they:",o:["Express different genes","Have different DNA","Have different numbers of chromosomes","Come from different people"],a:0,w:"Same DNA, different genes switched on."}},
+{s:"16.3",u:"u3",wk:14,t:"Epigenetic regulation",slug:"16-3-eukaryotic-epigenetic-gene-regulation",
+ p:"<b>Epigenetic</b> means changes on top of the DNA, without changing the letters.",
+ pts:["DNA wrapped tightly around histones = genes <b>off</b>. Loosely wrapped = genes <b>on</b>.","<b>Methylation</b> of DNA tends to shut genes off. <b>Acetylation</b> of histones tends to open DNA up and turn genes on."],
+ q:{q:"Adding methyl groups to DNA usually:",o:["Turns genes off","Turns genes on","Changes the DNA sequence","Makes a protein"],a:0,w:"Methylation tightens things up and silences genes."}},
+{s:"16.4",u:"u3",wk:14,t:"Control at transcription",slug:"16-4-eukaryotic-transcription-gene-regulation",
+ p:"<b>Transcription factors</b> bind DNA and decide if a gene is read.",
+ pts:["<b>Enhancers</b> are DNA spots, sometimes far away, where <b>activators</b> bind to boost transcription.","<b>Repressors</b> bind and block it."],
+ q:{q:"Proteins that bind enhancers to increase transcription are:",o:["Activators","Repressors","Ribosomes","Ligases"],a:0,w:"Activators bind enhancers and turn transcription up."}},
+{s:"16.5",u:"u3",wk:14,t:"Control after transcription",slug:"16-5-eukaryotic-post-transcriptional-gene-regulation",
+ p:"Even after mRNA is made, the cell can still control it.",
+ pts:["<b>Alternative splicing</b> picks which exons to keep.","How long the mRNA lasts matters. RNA-binding proteins and <b>microRNAs</b> can mark mRNA to be destroyed before it's used."],
+ q:{q:"Small RNAs that can mark an mRNA for destruction are:",o:["MicroRNAs","tRNAs","rRNAs","Introns"],a:0,w:"microRNAs shut down specific mRNAs."}},
+{s:"16.6",u:"u3",wk:14,t:"Control at translation and after",slug:"16-6-eukaryotic-translational-and-post-translational-gene-regulation",
+ p:"The last chances to control a gene.",
+ pts:["Translation can be blocked at the start (initiation factors like eIF-2).","After a protein is made, adding <b>phosphate</b> can switch it on or off.","A <b>ubiquitin</b> tag marks a protein for destruction in the <b>proteasome</b>."],
+ q:{q:"A protein tagged with ubiquitin will be:",o:["Destroyed in the proteasome","Sent out of the cell","Copied","Turned into DNA"],a:0,w:"Ubiquitin = trash tag."}},
+{s:"17.1",u:"u3",wk:15,t:"Biotechnology",slug:"17-1-biotechnology",
+ p:"Using what we know about DNA to make useful things.",
+ pts:["<b>Gel electrophoresis</b>: DNA is negative, so it moves toward the + end. Small pieces travel farther.","<b>PCR</b>: makes millions of copies of a DNA piece (heat to separate, cool so primers bind, then extend).","<b>Restriction enzymes</b> cut DNA at specific spots. Pasting genes into plasmids makes <b>recombinant DNA</b>.","Also: cloning (Dolly the sheep), <b>GMOs</b> like Bt crops, and gene therapy."],
+ q:{q:"On a gel, the DNA fragments that travel farthest are the:",o:["Smallest","Largest","Most positive","Most methylated"],a:0,w:"Small pieces slip through the gel faster."}},
+{s:"17.2",u:"u3",wk:15,t:"Mapping genomes",slug:"17-2-mapping-genomes",
+ p:"Maps of where genes are on chromosomes.",
+ pts:["<b>Genetic maps</b> use recombination frequency (how often genes get separated) to estimate distance.","<b>Physical maps</b> show the real distance in base pairs."],
+ q:{q:"A map based on how often genes recombine is a:",o:["Genetic map","Physical map","Karyotype","Phylogenetic tree"],a:0,w:"Genetic maps come from recombination. Physical maps measure base pairs."}},
+{s:"17.3",u:"u3",wk:15,t:"Whole-genome sequencing",slug:"17-3-whole-genome-sequencing",
+ p:"Reading every letter of an organism's DNA.",
+ pts:["<b>Shotgun sequencing</b>: chop the DNA into random pieces, read them, and use the overlaps to put it back together, like a puzzle.","<b>Next-generation sequencing</b> is much faster and cheaper.","The <b>Human Genome Project</b> sequenced the human genome."],
+ q:{q:"Shotgun sequencing works by:",o:["Reading random fragments and assembling them by their overlaps","Reading one whole chromosome in one go","Using only RNA","Cutting proteins apart"],a:0,w:"Random pieces + overlaps = the full sequence."}},
+{s:"17.4",u:"u3",wk:15,t:"Applying genomics",slug:"17-4-applying-genomics",
+ p:"What we do with genome information.",
+ pts:["Predicting disease risk from a person's genes.","<b>Pharmacogenomics</b>: choosing medicines that fit a person's genes.","<b>Metagenomics</b>: reading the DNA of a whole community of microbes at once, like from soil or your gut, without growing them in a lab.","Uses in farming and making biofuels."],
+ q:{q:"Choosing a drug based on a patient's genes is:",o:["Pharmacogenomics","Metagenomics","Proteomics","Karyotyping"],a:0,w:"Pharmaco = drugs, genomics = genes."}},
+/* ================= LAST UNIT: reading guides ================= */
+{s:"18.1",u:"evo",wk:16,t:"Understanding evolution",slug:"18-1-understanding-evolution",
+ p:"Read it in this order. Each line says what to get out of that part of the book.",
+ guide:["<b>Charles Darwin and Natural Selection</b>: the 4 conditions for natural selection, and that Wallace had the same idea.","<b>Processes and Patterns of Evolution</b>: what an adaptation is, and divergent vs convergent evolution.","<b>Evidence of Evolution</b>: fossils, anatomy and embryology (homologous and vestigial structures), biogeography, molecular biology.","<b>Misconceptions of Evolution</b>: the 4 myths (just a theory, individuals evolve, explains the origin of life, evolves on purpose)."]},
+{s:"19.1",u:"pop",wk:17,t:"Population evolution",slug:"19-1-population-evolution",
+ p:"Short section, but it has the math.",
+ guide:["<b>Evolution and Flu Vaccines</b> (box at the start): flu viruses evolve every year, so the vaccine changes too.","<b>Population Genetics</b>: gene pool, allele frequency, microevolution, the modern synthesis.","<b>Hardy-Weinberg Principle of Equilibrium</b>: the 5 conditions, p + q = 1, and p² + 2pq + q² = 1. Do the pea plant example with the book."]},
+{s:"19.2",u:"forces",wk:17,t:"Population genetics",slug:"19-2-population-genetics",
+ p:"The forces besides natural selection.",
+ guide:["<b>Genetic Variability</b>: genetic variance and heritability. Selection only works on traits passed down in genes.","<b>Genetic Drift</b>: chance changes, the bottleneck effect and the founder effect.","<b>Gene Flow</b>, <b>Mutation</b> and <b>Nonrandom Mating</b>: what each one does to allele or genotype frequencies.","<b>Environmental Variation</b>: traits shaped by surroundings, like hydrangea color and turtle nest temperature."]},
+{s:"19.3",u:"select",wk:17,t:"Adaptive evolution",slug:"19-3-adaptive-evolution",
+ p:"The shapes of natural selection. Draw the curves as you read.",
+ guide:["<b>Stabilizing</b>, <b>Directional</b> and <b>Diversifying Selection</b>: sketch each bell curve before and after.","<b>Frequency-Dependent Selection</b>: the side-blotched lizard rock-paper-scissors.","<b>Sexual Selection</b>: male competition, female choice, handicap principle, good genes.","<b>No Perfect Organism</b>: why selection can't make a perfect trait."]}
+];
+/* Add each quick check to the question bank so the quizzes cover every section too. */
+READ.forEach(function (r) { if (r.q) { var q = r.q; q.t = r.u; q.sec = r.s; QB.push(q); } });
 
 (function () {
 var root = document.documentElement;
@@ -1881,7 +2260,7 @@ function fillRight(given, accepted) {
 }
 function makeQ(q, num, onDone) {
   var c = el("div", "qc tc-" + q.t);
-  c.appendChild(el("div", "qh", "<span>Question " + num + "</span><span class=\"tp\">" + TNAME[q.t] + "</span>"));
+  c.appendChild(el("div", "qh", "<span>" + (typeof num === "string" ? num : "Question " + num) + "</span><span class=\"tp\">" + TNAME[q.t] + (q.sec ? " · " + q.sec : "") + "</span>"));
   c.appendChild(el("div", "qt", q.q));
   var fb = el("div", "fb"); fb.hidden = true;
   function finish(ok) {
@@ -1921,6 +2300,38 @@ function makeQ(q, num, onDone) {
   c.appendChild(fb);
   return c;
 }
+
+/* ---------- Reading, section by section ---------- */
+var BOOK = "https://openstax.org/books/biology-2e/pages/";
+function readCard(r, lead) {
+  var d = el("details", "rcard tc-" + r.u + (lead ? " lead" : "")); if (lead) d.open = true;
+  d.appendChild(el("summary", "", "<span class=\"rs\">" + r.s + "</span><span class=\"rt\">" + r.t + "</span>"));
+  var b = el("div", "rbody");
+  b.appendChild(el("p", "", r.p));
+  if (r.guide) { var ol = el("ol", "rguide"); r.guide.forEach(function (x) { ol.appendChild(el("li", "", x)); }); b.appendChild(ol); }
+  if (r.pts) { var ul = el("ul", "rpts"); r.pts.forEach(function (x) { ul.appendChild(el("li", "", x)); }); b.appendChild(ul); }
+  var a = el("a", "pill booklink", "Read " + r.s + " in your book"); a.href = BOOK + r.slug; a.target = "_blank"; a.rel = "noopener";
+  b.appendChild(a);
+  d.appendChild(b);
+  if (r.q) {
+    var made = false;
+    d.addEventListener("toggle", function () { if (d.open && !made) { made = true; b.appendChild(makeQ(r.q, "Quick check")); } });
+  }
+  return d;
+}
+$$(".readlist[data-unit]").forEach(function (box) {
+  var wk = 0;
+  READ.filter(function (r) { return r.u === box.dataset.unit; }).forEach(function (r) {
+    if (r.wk !== wk) { wk = r.wk; box.appendChild(el("h3", "rweek", WEEKS[wk])); }
+    box.appendChild(readCard(r));
+  });
+});
+$$(".readlist[data-read]").forEach(function (box) {
+  READ.filter(function (r) { return r.s === box.dataset.read; }).forEach(function (r) {
+    box.appendChild(el("h3", "rweek", WEEKS[r.wk]));
+    box.appendChild(readCard(r, true));
+  });
+});
 
 /* Practice sets on each page */
 function fillPractice(box) {
