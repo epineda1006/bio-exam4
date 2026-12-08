@@ -896,6 +896,48 @@ i.lv3 { box-shadow: inset 0 0 0 1px var(--c-red); background: color-mix(in srgb,
 #mkEnd ul a { color: var(--fg); }
 @media print { .mkbar { display: none !important; } }
 
+/* ===== Results review ===== */
+.rvhost { margin-top: 18px; }
+.rvhost[hidden] { display: none; }
+.rv { display: grid; gap: 12px; max-width: 820px; }
+.rv .rvh { margin: 14px 0 0; font: 700 20px/1.25 var(--display); color: var(--hi); }
+.rvwin { font-size: 17px; color: var(--hi); margin: 0; }
+.rvnote { margin: 0; font-size: 14.5px; color: var(--dim); }
+.rvwork { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rvwork li { padding: 14px 16px; border-radius: 16px; background: color-mix(in srgb, var(--sc) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sc) 40%, transparent); font-size: 15.5px; line-height: 1.45; color: var(--fg); }
+.rvwork li b { color: var(--hi); }
+.rvwork .rvtip { display: block; margin-top: 6px; }
+.rvwork .rvsec { display: block; margin-top: 4px; font-size: 14px; color: var(--dim); }
+.rvwork .rvgo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.rvwork .rvgo a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; font: 650 14px var(--text); text-decoration: none; color: var(--fg); box-shadow: inset 0 0 0 1px var(--rule); }
+.rvwork .rvgo a:last-child { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-red) 70%, transparent); }
+.rvmini { display: grid; gap: 12px; }
+.rvmini:empty { display: none; }
+.rvmini .qend { margin-top: 8px; }
+.rvq { padding: 14px 16px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--rule); display: grid; gap: 8px; font-size: 15px; line-height: 1.45; color: var(--fg); }
+.rvq.no { box-shadow: inset 3px 0 0 var(--c-red), inset 0 0 0 1px var(--rule); }
+.rvq.ok { box-shadow: inset 3px 0 0 var(--c-green), inset 0 0 0 1px var(--rule); }
+.rvtop { display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.rvq.no .rvtop > span:first-child { color: var(--c-red); }
+.rvq.ok .rvtop > span:first-child { color: var(--c-green); }
+.rvtop i.lv { font-style: normal; margin-left: 4px; padding: 1px 6px; border-radius: 999px; font-size: 10px; color: var(--fg); }
+.rvqt { font-weight: 600; color: var(--hi); }
+.rvline { display: grid; gap: 2px; padding: 8px 12px; border-radius: 12px; }
+.rvline span { font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.rvline.no { background: color-mix(in srgb, var(--c-red) 12%, transparent); }
+.rvline.no span { color: var(--c-red); }
+.rvline.ok { background: color-mix(in srgb, var(--c-green) 12%, transparent); }
+.rvline.ok span { color: var(--c-green); }
+.rvwhy b { color: var(--hi); }
+.rvwhere { font-size: 14px; color: var(--dim); }
+.rvwhere a { color: var(--sc); font-weight: 600; }
+details.rvok > summary { cursor: pointer; list-style: none; font: 650 15px var(--text); color: var(--fg); padding: 12px 16px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--rule); }
+details.rvok > summary::-webkit-details-marker { display: none; }
+details.rvok > summary::after { content: " +"; color: var(--dim); }
+details.rvok[open] > summary::after { content: " −"; }
+details.rvok[open] { display: grid; gap: 10px; }
+.missonly[hidden] { display: none !important; }
+
 .fd-dish { fill: color-mix(in srgb, var(--sc, var(--pg)) 8%, var(--bg2)); stroke: var(--rule); stroke-width: 1.5; }
 .fd-b { fill: var(--c-blue); } .fd-r { fill: var(--c-red); }
 .fd-t { fill: var(--fg); font: 600 13px var(--text); }
@@ -1010,6 +1052,7 @@ i.lv3 { box-shadow: inset 0 0 0 1px var(--c-red); background: color-mix(in srgb,
       <span class="ubest" data-best="mock"></span>
     </a>
     <div class="morerow">
+      <a class="pill missonly" href="#retry" hidden>My misses<span class="misscount"></span></a>
       <a class="pill ghost" href="#cards">Flashcards</a>
       <a class="pill ghost" href="#quiz">Mixed quiz</a>
       <a class="pill ghost" href="#cheat">Cheat sheet</a>
@@ -2089,7 +2132,7 @@ i.lv3 { box-shadow: inset 0 0 0 1px var(--c-red); background: color-mix(in srgb,
     <div class="kicker fade"><b>Final quiz</b></div>
     <h1 class="giant fade" style="--d:.08s">Mixed final quiz</h1>
     <p class="lede fade" style="--d:.16s">25 questions, mixed like the real final: mostly the last unit, plus the big ideas. You get new questions every time, and every answer explains why.</p>
-    <div class="wb" style="margin-top:14px"><a class="pill" href="#mock" style="text-decoration:none;display:inline-flex;align-items:center">Mock final, timed</a> <a class="pill ghost" href="#cards" style="text-decoration:none;display:inline-flex;align-items:center">Vocab flashcards first</a></div>
+    <div class="wb" style="margin-top:14px"><a class="pill" href="#mock" style="text-decoration:none;display:inline-flex;align-items:center">Mock final, timed</a> <a class="pill ghost" href="#cards" style="text-decoration:none;display:inline-flex;align-items:center">Vocab flashcards first</a> <a class="pill ghost missonly" href="#retry" style="text-decoration:none;display:inline-flex;align-items:center" hidden>My misses<span class="misscount"></span></a></div>
   </div>
   <div class="sect gut">
     <div class="chips" id="quizMode">
@@ -2175,10 +2218,25 @@ i.lv3 { box-shadow: inset 0 0 0 1px var(--c-red); background: color-mix(in srgb,
     <div class="big" id="mkEndScore"></div>
     <p class="lede" id="mkEndMsg"></p>
     <ul id="mkEndMiss"></ul>
-    <p class="lede" style="margin-top:14px">Scroll down to see every answer and why. Check your short answers against the models too.</p>
+    <p class="lede" style="margin-top:14px">Your review is below, then every question with its answer. Check your short answers against the models too.</p>
     <div class="wb" style="margin-top:14px"><button class="pill ghost" type="button" id="mkAgain">Take a new mock final</button></div>
   </div>
   <div class="endrow gut" style="margin-top:0"><button class="done-btn" type="button" data-done="mock" aria-pressed="false">I took the mock final</button><a class="nextlink" href="#plan">Back to<b>All units</b></a></div>
+</section>
+
+<!-- ================= MY MISSES ================= -->
+<section class="page" id="retry" data-sec="quiz" hidden>
+  <div class="hero gut">
+    <div class="kicker fade"><b>My misses</b></div>
+    <h1 class="giant fade" style="--d:.08s">Retry what you missed</h1>
+    <p class="lede fade" style="--d:.16s" id="rtSay"></p>
+  </div>
+  <div class="sect gut">
+    <div class="qset" id="rtList"></div>
+    <div class="qend" id="rtEnd" hidden></div>
+    <div class="wb" style="margin-top:16px"><button class="pill ghost" type="button" id="rtNew">Another round</button></div>
+  </div>
+  <div class="endrow gut" style="margin-top:0"><a class="nextlink" href="#plan">Back to<b>All units</b></a></div>
 </section>
 
 </main>
@@ -2932,10 +2990,10 @@ themeBtn.addEventListener("click", function () {
 if (LMQ.addEventListener) LMQ.addEventListener("change", function () { paintToggle(); drawAll(); });
 
 /* ---------- Pages and routing ---------- */
-var PAGES = ["plan", "evo", "pop", "forces", "select", "review", "u1", "u2", "u3", "lab", "quiz", "cards", "cheat", "drill", "mock"];
-var SEC = { plan: "home", u1: "review", u2: "review", u3: "review", lab: "review", cards: "quiz", cheat: "home", mock: "quiz" };
+var PAGES = ["plan", "evo", "pop", "forces", "select", "review", "u1", "u2", "u3", "lab", "quiz", "cards", "cheat", "drill", "mock", "retry"];
+var SEC = { plan: "home", u1: "review", u2: "review", u3: "review", lab: "review", cards: "quiz", cheat: "home", mock: "quiz", retry: "quiz" };
 var UCOL = { evo: "evo", pop: "pop", forces: "forces", select: "select", u1: "review", u2: "review", u3: "review", lab: "review" };
-var TAB = { u1: "review", u2: "review", u3: "review", lab: "review", cards: "quiz", cheat: "plan", drill: "plan", mock: "plan" };
+var TAB = { u1: "review", u2: "review", u3: "review", lab: "review", cards: "quiz", cheat: "plan", drill: "plan", mock: "plan", retry: "plan" };
 function vidReset(card) {
   var f = $("iframe", card); if (!f) return;
   card.removeChild(f); card.classList.remove("on"); $(".vplay", card).hidden = false;
@@ -2943,16 +3001,20 @@ function vidReset(card) {
 function route() {
   var h = (location.hash || "#plan").slice(1), anchor = null;
   if (h === "quiz-short") { anchor = h; h = "quiz"; }
+  var secOpen = null, sm = /^sec-(\d+)-(\d+)$/.exec(h);
+  if (sm) { var ss = sm[1] + "." + sm[2], rr = READ.filter(function (r) { return r.s === ss; })[0]; h = rr && PAGES.indexOf(rr.u) >= 0 ? rr.u : "plan"; if (rr) secOpen = ss; }
   var dsec = null, dm = /^drill-(evo|pop|forces|select|u1|u2|u3|lab)-(1|2|3|climb)$/.exec(h);
   if (dm) { h = "drill"; dsec = UCOL[dm[1]]; startDrill(dm[1], dm[2]); }
   if (PAGES.indexOf(h) < 0 || (h === "drill" && !dm)) h = "plan";
   PAGES.forEach(function (p) { $("#" + p).hidden = p !== h; });
   root.dataset.sec = dsec || SEC[h] || h;
-  if (h === "plan") paintBest();
+  if (h === "plan") paintBest(); paintMissCount();
+  if (h === "retry") startRetry();
   var tab = TAB[h] || h;
   $$(".tabbar.fin a").forEach(function (a) { if (a.dataset.p === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $$(".vcard.on").forEach(vidReset);
-  if (anchor) setTimeout(function () { var t = $("#" + anchor); window.scrollTo(0, window.scrollY + t.getBoundingClientRect().top - 70); }, 30);
+  if (secOpen) setTimeout(function () { var c = $("#" + h + " .rcard[data-s=\"" + secOpen + "\"]"); if (!c) return; c.open = true; window.scrollTo(0, window.scrollY + c.getBoundingClientRect().top - 80); }, 30);
+  else if (anchor) setTimeout(function () { var t = $("#" + anchor); window.scrollTo(0, window.scrollY + t.getBoundingClientRect().top - 70); }, 30);
   else window.scrollTo(0, 0);
   drawAll();
 }
@@ -3013,10 +3075,10 @@ function makeQ(q, num, onDone) {
   c.appendChild(el("div", "qh", "<span>" + (typeof num === "string" ? num : "Question " + num) + "</span><span class=\"tp\">" + TNAME[q.t] + (q.sec ? " · " + q.sec : "") + " <i class=\"lv lv" + q.d + "\">" + LVN[q.d] + "</i></span>"));
   c.appendChild(el("div", "qt", q.q));
   var fb = el("div", "fb"); fb.hidden = true;
-  function finish(ok) {
-    SEEN[q.id] = 1; save("susie-final-seen", SEEN);
+  function finish(ok, given) {
+    SEEN[q.id] = 1; save("susie-final-seen", SEEN); noteMiss(q, ok);
     fb.innerHTML = (ok ? "<b class=\"ok\">Right.</b> " : "<b class=\"no\">Not quite.</b> ") + q.w;
-    fb.hidden = false; if (onDone) onDone(ok, q);
+    fb.hidden = false; if (onDone) onDone(ok, q, given);
   }
   if (q.ty === "fill") {
     var row = el("div", "fillrow"), inp = el("input"), btn = el("button", "pill", "Check");
@@ -3026,7 +3088,7 @@ function makeQ(q, num, onDone) {
       if (!inp.value.trim() || btn.disabled) return;
       var ok = fillRight(inp.value, q.a); btn.disabled = true; inp.disabled = true;
       inp.style.boxShadow = "inset 0 0 0 1.5px var(" + (ok ? "--c-green" : "--c-red") + ")";
-      finish(ok);
+      finish(ok, inp.value.trim());
       if (!ok) fb.innerHTML += " <br>Answer: <b>" + q.a[0] + "</b>";
     }
     btn.addEventListener("click", check);
@@ -3041,7 +3103,7 @@ function makeQ(q, num, onDone) {
         var ok = oi === q.a;
         $$(".opt", opts).forEach(function (x) { x.disabled = true; if (+x.dataset.i === q.a) x.classList.add("right"); });
         if (!ok) b.classList.add("wrong");
-        finish(ok);
+        finish(ok, q.o[oi]);
       });
       opts.appendChild(b);
     });
@@ -3051,10 +3113,135 @@ function makeQ(q, num, onDone) {
   return c;
 }
 
+
+/* ---------- Results review + misses mini quiz (every quiz) ---------- */
+var MISS = load("susie-final-misses", []);
+function noteMiss(q, ok) {
+  var i = MISS.indexOf(q.id);
+  if (!ok && i < 0) MISS.push(q.id);
+  else if (ok && i >= 0) MISS.splice(i, 1);
+  save("susie-final-misses", MISS); paintMissCount();
+}
+function paintMissCount() {
+  var n = MISS.length;
+  $$(".misscount").forEach(function (s) { s.textContent = n ? " (" + n + ")" : ""; });
+  $$(".missonly").forEach(function (a) { a.hidden = !n; });
+}
+var TIP = {
+  evo: "Know the 4 parts of natural selection: variation, inheritance, more offspring than can survive, and the best-fit leaving more babies. Drugs don't cause resistance, they select it.",
+  pop: "Always start from the recessive group: aa fraction = q², square root it for q, then p = 1 − q. Then 2pq for carriers. Write every step.",
+  forces: "Match the clue to the force: chance or small population = drift, individuals moving = gene flow, a brand new allele = mutation, picking mates = nonrandom mating.",
+  select: "Picture the curve: the middle wins = stabilizing, one end wins = directional, both ends win = diversifying.",
+  u1: "Go back over water's properties, the 4 big molecules and what each organelle does.",
+  u2: "Go back over passive vs. active transport, how enzymes work, and where each step of respiration and photosynthesis happens.",
+  u3: "Practice Punnett squares, chromosome counts in mitosis vs. meiosis, and DNA → mRNA → protein.",
+  lab: "Reread what you did in each lab and the trick for it, especially the math ones: mitotic index, time in a phase, field of view."
+};
+function whereLink(q) {
+  if (q.sec && /^\d+\.\d+$/.test(q.sec) && READ.some(function (r) { return r.s === q.sec && PAGES.indexOf(r.u) >= 0; }))
+    return "<a href=\"#sec-" + q.sec.replace(".", "-") + "\">" + UNAME[q.t] + ", section " + q.sec + "</a>";
+  return "<a href=\"#" + q.t + "\">" + UNAME[q.t] + (q.sec ? " (" + q.sec + ")" : "") + "</a>";
+}
+function rightText(q) { return q.ty === "fill" ? q.a[0] : q.o[q.a]; }
+function review(host, rows, depth) {
+  host.innerHTML = ""; host.hidden = false; depth = depth || 0;
+  var miss = rows.filter(function (r) { return !r.ok; }), good = rows.filter(function (r) { return r.ok; });
+  var box = el("div", "rv");
+  if (!miss.length) {
+    box.appendChild(el("div", "kicker", "Your review"));
+    box.appendChild(el("p", "rvwin", "You got every one right. 🎉"));
+  } else {
+    /* 1. What to work on */
+    box.appendChild(el("div", "kicker", "Your review"));
+    box.appendChild(el("h3", "rvh", "What to work on"));
+    var by = {}, tot = {};
+    rows.forEach(function (r) { tot[r.q.t] = (tot[r.q.t] || 0) + 1; });
+    miss.forEach(function (r) { (by[r.q.t] = by[r.q.t] || []).push(r.q); });
+    var ul = el("ul", "rvwork");
+    Object.keys(by).sort(function (a, b) { return by[b].length - by[a].length; }).forEach(function (t) {
+      var secs = by[t].map(function (q) { return q.sec; }).filter(Boolean).filter(function (x, i, a) { return a.indexOf(x) === i; });
+      var li = el("li", "tc-" + t,
+        "<b>" + UNAME[t] + "</b>: missed " + by[t].length + " of " + tot[t] + "." +
+        "<span class=\"rvtip\">" + TIP[t] + "</span>" +
+        (secs.length ? "<span class=\"rvsec\">Look at: " + secs.join(", ") + "</span>" : "") +
+        "<span class=\"rvgo\"><a href=\"#" + t + "\">Learn it</a><a href=\"#drill-" + t + "-3\">Practice Hard</a></span>");
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    /* 2. Mini quiz from the misses */
+    var mini = el("div", "rvmini"), go = el("button", "pill", "Mini quiz: retry the " + miss.length + " I missed");
+    go.type = "button";
+    go.addEventListener("click", function () {
+      go.hidden = true; mini.innerHTML = "";
+      mini.appendChild(el("div", "kicker", "Mini quiz"));
+      mini.appendChild(el("h3", "rvh", "Your misses, one more time"));
+      mini.appendChild(el("p", "rvnote", "Same questions, choices in a new order. Read the review below first if you want."));
+      var qs = shuffle(miss.map(function (r) { return r.q; })), res = [], done = 0, end = el("div", "qend");
+      qs.forEach(function (q, i) {
+        mini.appendChild(makeQ(q, "Retry " + (i + 1), function (ok, qq, given) {
+          res[i] = { q: q, ok: ok, given: given }; done++;
+          if (done === qs.length) {
+            var n = res.filter(function (r) { return r.ok; }).length;
+            end.innerHTML = "<div class=\"kicker\">Mini quiz</div><div class=\"big\">" + n + " of " + qs.length + " fixed</div>";
+            var sub = el("div"); end.appendChild(sub); review(sub, res, depth + 1);
+            end.hidden = false;
+          }
+        }));
+      });
+      end.hidden = true; mini.appendChild(end);
+      window.scrollTo(0, window.scrollY + mini.getBoundingClientRect().top - 90);
+    });
+    box.appendChild(go); box.appendChild(mini);
+    /* 3. Question by question */
+    box.appendChild(el("h3", "rvh", "Question by question"));
+    miss.forEach(function (r) { box.appendChild(rvCard(r)); });
+  }
+  if (good.length) {
+    var d = el("details", "rvok");
+    d.appendChild(el("summary", "", "You got these right (" + good.length + ")"));
+    good.forEach(function (r) { d.appendChild(rvCard(r)); });
+    box.appendChild(d);
+  }
+  host.appendChild(box);
+}
+function rvCard(r) {
+  var q = r.q, c = el("div", "rvq " + (r.ok ? "ok" : "no") + " tc-" + q.t);
+  c.appendChild(el("div", "rvtop", "<span>" + (r.ok ? "✓ Right" : r.given ? "✗ Missed" : "✗ Left blank") + "</span><span>" + UNAME[q.t] + " <i class=\"lv lv" + q.d + "\">" + LVN[q.d] + "</i></span>"));
+  c.appendChild(el("div", "rvqt", q.q));
+  if (!r.ok) {
+    c.appendChild(el("div", "rvline no", "<span>You said</span>" + (r.given ? r.given : "Nothing yet")));
+    c.appendChild(el("div", "rvline ok", "<span>Right answer</span>" + rightText(q)));
+  } else c.appendChild(el("div", "rvline ok", "<span>Answer</span>" + rightText(q)));
+  c.appendChild(el("div", "rvwhy", "<b>Why:</b> " + q.w));
+  if (!r.ok) c.appendChild(el("div", "rvwhere", "Find it in: " + whereLink(q)));
+  return c;
+}
+/* Saved misses: a mini quiz she can come back to */
+function startRetry() {
+  var ids = MISS.slice(), qs = shuffle(QB.filter(function (q) { return ids.indexOf(q.id) >= 0; })).slice(0, 15);
+  var list = $("#rtList"), end = $("#rtEnd"), res = [], done = 0;
+  list.innerHTML = ""; end.hidden = true; end.innerHTML = "";
+  $("#rtSay").textContent = MISS.length ? (MISS.length > 15 ? "15 of the " + MISS.length + " questions you've missed, mixed from every quiz." : "The " + qs.length + " questions you've missed so far, from every quiz.") + " Get one right and it leaves this list." : "Nothing here right now. Every question you miss in any quiz lands here, so you can retry it.";
+  qs.forEach(function (q, i) {
+    list.appendChild(makeQ(q, i + 1, function (ok, qq, given) {
+      res[i] = { q: q, ok: ok, given: given }; done++;
+      if (done === qs.length) {
+        var n = res.filter(function (r) { return r.ok; }).length;
+        end.innerHTML = "<div class=\"kicker\">Your score</div><div class=\"big\">" + n + " of " + qs.length + " fixed</div>";
+        var sub = el("div"); end.appendChild(sub); review(sub, res);
+        end.hidden = false;
+        setTimeout(function () { window.scrollTo({ top: window.scrollY + end.getBoundingClientRect().top - 90, behavior: "smooth" }); }, 200);
+      }
+    }));
+  });
+  $("#rtNew").hidden = !MISS.length;
+}
+$("#rtNew").addEventListener("click", function () { startRetry(); window.scrollTo(0, 0); });
+
 /* ---------- Reading, section by section ---------- */
 var BOOK = "https://openstax.org/books/biology-2e/pages/";
 function readCard(r, lead) {
-  var d = el("details", "rcard tc-" + r.u + (lead ? " lead" : "")); if (lead) d.open = true;
+  var d = el("details", "rcard tc-" + r.u + (lead ? " lead" : "")); if (lead) d.open = true; d.dataset.s = r.s;
   d.appendChild(el("summary", "", "<span class=\"rs\">" + r.s + "</span><span class=\"rt\">" + r.t + "</span>"));
   var b = el("div", "rbody");
   b.appendChild(el("p", "", r.p));
@@ -3093,7 +3280,19 @@ function pickLevel(t, l, n) {
 function fillPractice(box) {
   var t = box.dataset.practice, n = +box.dataset.n || 8, l = box.dataset.lvl || "climb";
   box.innerHTML = "";
-  pickLevel(t, l, n).forEach(function (q, i) { box.appendChild(makeQ(q, i + 1)); });
+  var host = box.nextElementSibling && box.nextElementSibling.classList.contains("rvhost") ? box.nextElementSibling : null;
+  if (!host) { host = el("div", "qend rvhost"); box.parentNode.insertBefore(host, box.nextSibling); }
+  host.hidden = true; host.innerHTML = "";
+  var qs = pickLevel(t, l, n), res = [], done = 0;
+  qs.forEach(function (q, i) { box.appendChild(makeQ(q, i + 1, function (ok, qq, given) {
+    res[i] = { q: q, ok: ok, given: given }; done++;
+    if (done === qs.length) {
+      var k = res.filter(function (r) { return r.ok; }).length;
+      host.innerHTML = "<div class=\"kicker\">Your score</div><div class=\"big\">" + k + " out of " + qs.length + "</div>";
+      var sub = el("div"); host.appendChild(sub); review(sub, res); host.hidden = false;
+      setTimeout(function () { window.scrollTo({ top: window.scrollY + host.getBoundingClientRect().top - 90, behavior: "smooth" }); }, 200);
+    }
+  })); });
 }
 $$(".qset[data-practice]").forEach(function (box) {
   var t = box.dataset.practice, row = el("div", "chips lvchips");
@@ -3113,7 +3312,7 @@ $$(".qset[data-practice]").forEach(function (box) {
 $$(".newset").forEach(function (b) { b.addEventListener("click", function () { var box = $(".qset[data-practice=\"" + b.dataset.for + "\"]"); fillPractice(box); window.scrollTo(0, window.scrollY + box.getBoundingClientRect().top - 90); }); });
 
 /* ---------- Mixed final quiz ---------- */
-var LAST = ["evo", "pop", "forces", "select"], REV = ["u1", "u2", "u3", "lab"], QN = 25, mode = "mix", score = 0, answered = 0, missed = [];
+var LAST = ["evo", "pop", "forces", "select"], REV = ["u1", "u2", "u3", "lab"], QN = 25, mode = "mix", score = 0, answered = 0, missed = [], qres = [];
 function fromTopics(ts, n) {
   /* spread evenly across topics, then fill up */
   var per = Math.floor(n / ts.length), out = [];
@@ -3123,11 +3322,11 @@ function fromTopics(ts, n) {
 }
 function newQuiz() {
   var qs = mode === "last" ? fromTopics(LAST, QN) : mode === "rev" ? fromTopics(REV, QN) : fromTopics(LAST, 16).concat(fromTopics(REV, 9));
-  qs = shuffle(qs); score = 0; answered = 0; missed = [];
+  qs = shuffle(qs); score = 0; answered = 0; missed = []; qres = [];
   var list = $("#quizList"); list.innerHTML = "";
   qs.forEach(function (q, i) {
-    list.appendChild(makeQ(q, i + 1, function (ok) {
-      answered++; if (ok) score++; else missed.push(q);
+    list.appendChild(makeQ(q, i + 1, function (ok, qq, given) {
+      answered++; if (ok) score++; else missed.push(q); qres[i] = { q: q, ok: ok, given: given };
       paintBar();
       if (answered === qs.length) endQuiz(qs.length);
     }));
@@ -3146,7 +3345,8 @@ function endQuiz(n) {
   var byT = {}; missed.forEach(function (q) { byT[q.t] = (byT[q.t] || 0) + 1; });
   var ul = $("#quizEndMiss"); ul.innerHTML = "";
   var link = { lab: "#lab", u1: "#u1", u2: "#u2", u3: "#u3", evo: "#evo", pop: "#pop", forces: "#forces", select: "#select" };
-  Object.keys(byT).forEach(function (t) { ul.appendChild(el("li", "", "<a href=\"" + link[t] + "\">" + TNAME[t] + "</a>: missed " + byT[t])); });
+  ul.hidden = true;
+  var host = $("#quizEnd .rvhost") || $("#quizEnd").appendChild(el("div", "rvhost")); review(host, qres);
   $("#quizEnd").hidden = false;
   if (!DONE.quiz) { DONE.quiz = true; save("susie-final-done", DONE); paintDone(); }
   setTimeout(function () { var e = $("#quizEnd"); window.scrollTo({ top: window.scrollY + e.getBoundingClientRect().top - 90, behavior: "smooth" }); }, 200);
@@ -3165,7 +3365,7 @@ newQuiz();
 var UNAME = { evo: "18.1 Evolution", pop: "19.1 Hardy-Weinberg", forces: "19.2 Drift, gene flow, mutation", select: "19.3 Kinds of selection", u1: "Unit 1: chemistry and cells", u2: "Unit 2: membranes and energy", u3: "Unit 3: division, genetics, DNA", lab: "Lab review" };
 var LSAY = { climb: "4 Easy, 4 Medium, then 4 Hard. Each part builds on the one before.", 1: "Warm up with the basics and the key words.", 2: "Two-step questions and the simpler math.", 3: "Exam level: scenarios, data, graphs and multi-step math. Take your time and write things out." };
 var BEST = load("susie-final-best", {});
-var dr = { u: null, l: null, qs: [], score: 0, done: 0 };
+var dr = { u: null, l: null, qs: [], score: 0, done: 0, res: [] };
 function bestTxt(k) { var b = BEST[k]; return b ? b[0] + " of " + b[1] : ""; }
 function paintBest() {
   $$(".ubest[data-best]").forEach(function (s) {
@@ -3177,7 +3377,7 @@ function paintBest() {
   });
 }
 function startDrill(u, l) {
-  dr.u = u; dr.l = l; dr.score = 0; dr.done = 0;
+  dr.u = u; dr.l = l; dr.score = 0; dr.done = 0; dr.res = [];
   var last = ["evo", "pop", "forces", "select"].indexOf(u) >= 0;
   $("#drKick").innerHTML = last ? "<b>Most likely</b> on your final" : "<b>Key ideas</b> on your final";
   $("#drName").textContent = UNAME[u];
@@ -3188,7 +3388,7 @@ function startDrill(u, l) {
   var list = $("#drList"); list.innerHTML = ""; var lastD = 0;
   dr.qs.forEach(function (q, i) {
     if (l === "climb" && q.d !== lastD) { lastD = q.d; list.appendChild(el("h3", "lvhead lv" + q.d, LVN[q.d])); }
-    list.appendChild(makeQ(q, i + 1, function (ok) { dr.done++; if (ok) dr.score++; drBar(); if (dr.done === dr.qs.length) drEnd(); }));
+    list.appendChild(makeQ(q, i + 1, function (ok, qq, given) { dr.res[i] = { q: q, ok: ok, given: given }; dr.done++; if (ok) dr.score++; drBar(); if (dr.done === dr.qs.length) drEnd(); }));
   });
   $("#drEnd").hidden = true; drBar();
 }
@@ -3211,6 +3411,7 @@ function drEnd() {
     else { msg = "Hard questions are supposed to be hard. Read every explanation you missed, then take a new set."; nx.textContent = "Learn this unit"; nx.href = "#" + dr.u; }
   }
   $("#drEndMsg").textContent = msg;
+  var host = $("#drEnd .rvhost") || $("#drEnd").insertBefore(el("div", "rvhost"), $("#drNext").parentNode); review(host, dr.res);
   $("#drEnd").hidden = false;
   setTimeout(function () { var e = $("#drEnd"); window.scrollTo({ top: window.scrollY + e.getBoundingClientRect().top - 90, behavior: "smooth" }); }, 200);
 }
@@ -3302,7 +3503,7 @@ $("#drNew").addEventListener("click", function () { startDrill(dr.u, dr.l); var 
       if (left && !window.confirm(left + " questions are still blank. Turn it in anyway?")) return;
     }
     over = true; clearInterval(tick); $("#mkBar").hidden = true;
-    mcScore = 0; missBy = {};
+    mcScore = 0; missBy = {}; var mres = [];
     $$("#mkList .qc").forEach(function (c, i) {
       var q = qs[i], ok;
       if (q.ty === "fill") { var inp = $("input", c); inp.disabled = true; ok = ans[i] !== null && fillRight(ans[i], q.a); inp.style.boxShadow = "inset 0 0 0 1.5px var(" + (ok ? "--c-green" : "--c-red") + ")"; }
@@ -3311,6 +3512,7 @@ $("#drNew").addEventListener("click", function () { startDrill(dr.u, dr.l); var 
         $$(".opt", c).forEach(function (b) { b.disabled = true; var oi = +b.dataset.i; if (oi === q.a) b.classList.add("right"); else if (oi === ans[i]) b.classList.add("wrong"); });
       }
       if (ok) mcScore++; else missBy[q.t] = (missBy[q.t] || 0) + 1;
+      noteMiss(q, ok); mres[i] = { q: q, ok: ok, given: ans[i] === null ? null : q.ty === "fill" ? ans[i] : q.o[ans[i]] };
       $(".tp", c).innerHTML = TNAME[q.t] + " <i class=\"lv lv" + q.d + "\">" + LVN[q.d] + "</i>";
       var fb = $(".fb", c);
       fb.innerHTML = (ok ? "<b class=\"ok\">Right.</b> " : (ans[i] === null ? "<b class=\"no\">Left blank.</b> " : "<b class=\"no\">Not quite.</b> ")) + q.w + (q.ty === "fill" && !ok ? " <br>Answer: <b>" + q.a[0] + "</b>" : "");
@@ -3319,7 +3521,8 @@ $("#drNew").addEventListener("click", function () { startDrill(dr.u, dr.l); var 
     save("susie-final-seen", SEEN);
     $$("#mkShort .qc").forEach(function (c, i) { $(".tp", c).textContent = TNAME[shorts[i].t]; $(".model", c).hidden = false; $(".selfg", c).hidden = false; $("textarea", c).readOnly = true; });
     $$("#mkTurn, #mkTurn2").forEach(function (b) { b.hidden = true; });
-    var ul = $("#mkEndMiss"); ul.innerHTML = "";
+    var ul = $("#mkEndMiss"); ul.innerHTML = ""; ul.hidden = true;
+    var host = $("#mkEnd .rvhost") || $("#mkEnd").insertBefore(el("div", "rvhost"), $("#mkAgain").parentNode); review(host, mres);
     Object.keys(missBy).sort(function (a, b) { return missBy[b] - missBy[a]; }).forEach(function (t) {
       ul.appendChild(el("li", "", "<a href=\"#drill-" + t + "-3\">" + UNAME[t] + "</a>: missed " + missBy[t] + ". Tap to practice it on Hard."));
     });
