@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Bio Final">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Bio Final</title>
-<script>(function(){var r=document.documentElement;r.classList.add("js");try{var t=JSON.parse(localStorage.getItem("susie-bio-theme"));if(t==="light"||t==="dark")r.dataset.theme=t;}catch(e){}var h=(location.hash||"#plan").slice(1).split("-")[0];var m={plan:"home",u1:"review",u2:"review",u3:"review",lab:"review",cards:"quiz",cheat:"home"};r.dataset.sec=m[h]||h;})();</script>
+<script>(function(){var r=document.documentElement;r.classList.add("js");try{var t=JSON.parse(localStorage.getItem("susie-bio-theme"));if(t==="light"||t==="dark")r.dataset.theme=t;}catch(e){}var h=(location.hash||"#plan").slice(1).split("-")[0];var m={plan:"home",u1:"review",u2:"review",u3:"review",lab:"review",cards:"quiz",cheat:"home",mock:"quiz",drill:"quiz"};r.dataset.sec=m[h]||h;})();</script>
 <style>
 /* ===== Tokens, matched to Susie's Pathology Lab. Dark is the base (true black, white text, caramel accent); light is a soft pink with a cocoa accent. ===== */
 :root {
@@ -842,6 +842,60 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
   #cheat p + p { margin-top: 2pt; }
 }
 
+/* ===== Focused home: unit menu ===== */
+.units { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; max-width: 1100px; }
+.ucard { border-radius: 20px; padding: 16px 16px 12px; background: color-mix(in srgb, var(--sc) 10%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--sc) 45%, transparent); display: grid; gap: 12px; }
+.units.small .ucard { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); }
+.uhead { display: flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none; }
+.uhead .un { flex: none; min-width: 48px; height: 48px; padding: 0 6px; border-radius: 14px; display: grid; place-items: center; font: 700 16px var(--display); color: var(--bg); background: var(--sc); }
+.uhead .ut { flex: 1; min-width: 0; }
+.uhead .ut b { display: block; font: 650 17px/1.2 var(--display); color: var(--hi); }
+.uhead .ut small { display: block; margin-top: 3px; font-size: 13.5px; color: var(--dim); line-height: 1.3; }
+.uhead .tag { flex: none; font-size: 10px; padding: 5px 8px; }
+.ulv { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 6px; }
+.ulv a { display: grid; place-items: center; min-height: 44px; border-radius: 12px; font: 650 14px var(--text); text-decoration: none; color: var(--fg); box-shadow: inset 0 0 0 1px var(--rule); }
+.ulv .ulearn { background: var(--sc); color: var(--bg); box-shadow: none; }
+.lvb.lv1 { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-green) 70%, transparent); }
+.lvb.lv2 { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-amber) 70%, transparent); }
+.lvb.lv3 { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-red) 75%, transparent); background: color-mix(in srgb, var(--c-red) 12%, transparent); }
+.uclimb { font-size: 13.5px; color: var(--dim); text-decoration: none; }
+.uclimb:hover { color: var(--fg); }
+.ubest { color: var(--sc); font-weight: 600; }
+.mockcard { display: grid; gap: 6px; max-width: 1100px; padding: 20px; border-radius: 22px; text-decoration: none; color: var(--fg); background: color-mix(in srgb, var(--c-red) 12%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-red) 60%, transparent); }
+.mockcard b { font: 700 24px var(--display); color: var(--hi); }
+.mockcard > span:not(.kicker):not(.ubest) { font-size: 15px; color: var(--dim); line-height: 1.45; }
+.mockcard::after { content: "Start →"; justify-self: start; margin-top: 6px; font: 650 15px var(--text); color: var(--bg); background: var(--c-red); padding: 10px 18px; border-radius: 999px; }
+.morerow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.morerow .pill { text-decoration: none; display: inline-flex; align-items: center; }
+details.more > summary { cursor: pointer; list-style: none; font: 650 16px var(--text); color: var(--fg); padding: 14px 18px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--rule); max-width: 1100px; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::after { content: " +"; color: var(--dim); }
+details.more[open] > summary::after { content: " −"; }
+details.more .msub { margin-top: clamp(28px, 4vw, 44px); }
+
+/* ===== Levels ===== */
+.qc .qh i.lv { font-style: normal; margin-left: 6px; padding: 2px 7px; border-radius: 999px; font-size: 10px; color: var(--fg); }
+i.lv1 { box-shadow: inset 0 0 0 1px var(--c-green); }
+i.lv2 { box-shadow: inset 0 0 0 1px var(--c-amber); }
+i.lv3 { box-shadow: inset 0 0 0 1px var(--c-red); background: color-mix(in srgb, var(--c-red) 14%, transparent); }
+.lvhead { margin: 26px 0 4px; font: 700 13px var(--text); letter-spacing: .08em; text-transform: uppercase; }
+.lvhead.lv1 { color: var(--c-green); } .lvhead.lv2 { color: var(--c-amber); } .lvhead.lv3 { color: var(--c-red); }
+.lvchips { margin-bottom: 6px; }
+.chip.chiplink { text-decoration: none; color: var(--sc); }
+.qgraph { display: block; width: 100%; max-width: 360px; margin: 12px 0 2px; color: var(--fg); }
+.qgkey { display: block; font-size: 13px; color: var(--dim); }
+
+/* ===== Mock final ===== */
+.qc .opt.pick { background: color-mix(in srgb, var(--sc, var(--pg)) 22%, transparent); box-shadow: inset 0 0 0 2px var(--sc, var(--pg)); color: var(--hi); }
+.mkbar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 66px); z-index: 20; display: flex; align-items: center; gap: 12px; margin: 0 auto; width: fit-content; max-width: calc(100% - 24px); padding: 6px 6px 6px 16px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px var(--rule), 0 6px 20px var(--drop); font-size: 14px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.mkbar .mkt { font: 700 20px var(--display); color: var(--hi); }
+.mkbar.warn .mkt { color: var(--c-red); }
+.mkbar .pill { min-height: 38px; padding: 8px 14px; font-size: 14px; }
+.qc textarea.sa { display: block; width: 100%; margin-top: 12px; font: 500 16px/1.45 var(--text); color: var(--fg); background: transparent; border: 0; border-radius: 12px; padding: 11px 14px; box-shadow: inset 0 0 0 1px var(--rule); resize: vertical; }
+.selfg { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+#mkEnd ul a { color: var(--fg); }
+@media print { .mkbar { display: none !important; } }
+
 .fd-dish { fill: color-mix(in srgb, var(--sc, var(--pg)) 8%, var(--bg2)); stroke: var(--rule); stroke-width: 1.5; }
 .fd-b { fill: var(--c-blue); } .fd-r { fill: var(--c-red); }
 .fd-t { fill: var(--fg); font: 600 13px var(--text); }
@@ -868,24 +922,102 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
 <!-- ================= PLAN ================= -->
 <section class="page" id="plan" data-sec="plan" hidden>
   <div class="hero gut">
-    <div class="kicker fade">BIOL 11A <b>final</b></div>
-    <h1 class="giant fade" style="--d:.08s">Hi mi amor! You've got this final. :)</h1>
-    <p class="lede fade" style="--d:.16s">Your final is <b>Tuesday, Dec 8, 2:00 to 3:50 PM</b>. Most of it is the <b>last unit</b>: evolution and drug resistance (18.1) and how populations evolve (19.1 to 19.3). The rest is the big ideas from the whole semester.</p>
+    <div class="kicker fade">BIOL 11A <b>final</b> · Tue Dec 8, 2:00 PM</div>
+    <h1 class="giant fade" style="--d:.08s">Hi mi amor! Pick a unit. :)</h1>
+    <p class="lede fade" style="--d:.16s">Tap <b>Learn</b> to study it, then practice <b>Easy</b>, <b>Medium</b> and <b>Hard</b>. Your exams are hard, so finish on Hard.</p>
   </div>
   <div class="sect gut">
-    <div class="kicker">What's on it</div>
-    <h2 class="big">Mostly the last unit, plus the big ideas</h2>
-    <ul class="facts">
-      <li><span>Biggest part</span><b>18.1 Evolution and drug resistance</b></li>
-      <li><span>Biggest part</span><b>19.1 to 19.3 Populations evolving</b></li>
-      <li><span>Math to know</span><b>Hardy-Weinberg: p + q = 1</b></li>
-      <li><span>Also on it</span><b>Key ideas from chapters 1 to 17</b></li>
-      <li><span>Question types</span><b>Multiple choice, fill in, short answer</b></li>
+    <div class="kicker">Most likely on your final</div>
+    <h2 class="big">The last unit: start here</h2>
+    <ul class="units">
+      <li class="ucard tc-evo" data-u="evo">
+        <a class="uhead" href="#evo"><span class="un">18.1</span><span class="ut"><b>Evolution and drug resistance</b><small>Natural selection, evidence, antibiotics</small></span><span class="tag hard">Most likely</span></a>
+        <div class="ulv">
+          <a class="ulearn" href="#evo">Learn</a>
+          <a class="lvb lv1" href="#drill-evo-1">Easy</a><a class="lvb lv2" href="#drill-evo-2">Medium</a><a class="lvb lv3" href="#drill-evo-3">Hard</a>
+        </div>
+        <a class="uclimb" href="#drill-evo-climb">Easy to hard in one go <span class="ubest" data-best="evo"></span></a>
+      </li>
+      <li class="ucard tc-pop" data-u="pop">
+        <a class="uhead" href="#pop"><span class="un">19.1</span><span class="ut"><b>Hardy-Weinberg</b><small>p + q = 1 and the math</small></span><span class="tag hard">Most likely</span></a>
+        <div class="ulv">
+          <a class="ulearn" href="#pop">Learn</a>
+          <a class="lvb lv1" href="#drill-pop-1">Easy</a><a class="lvb lv2" href="#drill-pop-2">Medium</a><a class="lvb lv3" href="#drill-pop-3">Hard</a>
+        </div>
+        <a class="uclimb" href="#drill-pop-climb">Easy to hard in one go <span class="ubest" data-best="pop"></span></a>
+      </li>
+      <li class="ucard tc-forces" data-u="forces">
+        <a class="uhead" href="#forces"><span class="un">19.2</span><span class="ut"><b>Drift, gene flow, mutation</b><small>What changes a population</small></span><span class="tag hard">Most likely</span></a>
+        <div class="ulv">
+          <a class="ulearn" href="#forces">Learn</a>
+          <a class="lvb lv1" href="#drill-forces-1">Easy</a><a class="lvb lv2" href="#drill-forces-2">Medium</a><a class="lvb lv3" href="#drill-forces-3">Hard</a>
+        </div>
+        <a class="uclimb" href="#drill-forces-climb">Easy to hard in one go <span class="ubest" data-best="forces"></span></a>
+      </li>
+      <li class="ucard tc-select" data-u="select">
+        <a class="uhead" href="#select"><span class="un">19.3</span><span class="ut"><b>Kinds of selection</b><small>Stabilizing, directional, diversifying</small></span><span class="tag hard">Most likely</span></a>
+        <div class="ulv">
+          <a class="ulearn" href="#select">Learn</a>
+          <a class="lvb lv1" href="#drill-select-1">Easy</a><a class="lvb lv2" href="#drill-select-2">Medium</a><a class="lvb lv3" href="#drill-select-3">Hard</a>
+        </div>
+        <a class="uclimb" href="#drill-select-climb">Easy to hard in one go <span class="ubest" data-best="select"></span></a>
+      </li>
     </ul>
-    <p class="lede">The syllabus says the final "will primarily assess the last unit, while including key principles and concepts covered throughout the semester." So the last unit gets the most space here.</p>
-    <div class="note"><span class="lbl">Checked against your syllabus</span><p><b>Week 16</b> (Nov 23 to 27, Thanksgiving week) was <b>18.1</b>. <b>Week 17</b> (Nov 30 to Dec 4) was <b>19.1 to 19.3</b>. Week 18 is the final. The syllabus also says reading assignments and lab work get tested, so every section has a reading link here.</p><p>The class outline is marked "tentative", so if your professor changed something in class, go with what he said.</p></div>
   </div>
   <div class="sect gut">
+    <div class="kicker">Also on the final</div>
+    <h2 class="big">Key ideas from the semester</h2>
+    <ul class="units small">
+      <li class="ucard tc-u1" data-u="u1">
+        <a class="uhead" href="#u1"><span class="un">Unit 1</span><span class="ut"><b>Chemistry and cells</b><small>Water, molecules, organelles</small></span></a>
+        <div class="ulv">
+          <a class="ulearn" href="#u1">Learn</a>
+          <a class="lvb lv1" href="#drill-u1-1">Easy</a><a class="lvb lv2" href="#drill-u1-2">Medium</a><a class="lvb lv3" href="#drill-u1-3">Hard</a>
+        </div>
+        <a class="uclimb" href="#drill-u1-climb">Easy to hard in one go <span class="ubest" data-best="u1"></span></a>
+      </li>
+      <li class="ucard tc-u2" data-u="u2">
+        <a class="uhead" href="#u2"><span class="un">Unit 2</span><span class="ut"><b>Membranes and energy</b><small>Transport, enzymes, respiration, photosynthesis</small></span></a>
+        <div class="ulv">
+          <a class="ulearn" href="#u2">Learn</a>
+          <a class="lvb lv1" href="#drill-u2-1">Easy</a><a class="lvb lv2" href="#drill-u2-2">Medium</a><a class="lvb lv3" href="#drill-u2-3">Hard</a>
+        </div>
+        <a class="uclimb" href="#drill-u2-climb">Easy to hard in one go <span class="ubest" data-best="u2"></span></a>
+      </li>
+      <li class="ucard tc-u3" data-u="u3">
+        <a class="uhead" href="#u3"><span class="un">Unit 3</span><span class="ut"><b>Division, genetics, DNA</b><small>Mitosis, meiosis, Mendel, protein, biotech</small></span></a>
+        <div class="ulv">
+          <a class="ulearn" href="#u3">Learn</a>
+          <a class="lvb lv1" href="#drill-u3-1">Easy</a><a class="lvb lv2" href="#drill-u3-2">Medium</a><a class="lvb lv3" href="#drill-u3-3">Hard</a>
+        </div>
+        <a class="uclimb" href="#drill-u3-climb">Easy to hard in one go <span class="ubest" data-best="u3"></span></a>
+      </li>
+      <li class="ucard tc-lab" data-u="lab">
+        <a class="uhead" href="#lab"><span class="un">Labs</span><span class="ut"><b>Lab review</b><small>Microscope, food tests, osmosis, gels</small></span></a>
+        <div class="ulv">
+          <a class="ulearn" href="#lab">Learn</a>
+          <a class="lvb lv1" href="#drill-lab-1">Easy</a><a class="lvb lv2" href="#drill-lab-2">Medium</a><a class="lvb lv3" href="#drill-lab-3">Hard</a>
+        </div>
+        <a class="uclimb" href="#drill-lab-climb">Easy to hard in one go <span class="ubest" data-best="lab"></span></a>
+      </li>
+    </ul>
+  </div>
+  <div class="sect gut">
+    <a class="mockcard" href="#mock">
+      <span class="kicker">When you're ready</span>
+      <b>Mock final</b>
+      <span>Hard, timed 1 hr 50 min like the real one. 40 multiple choice and 4 short answers. Answers show when you turn it in.</span>
+      <span class="ubest" data-best="mock"></span>
+    </a>
+    <div class="morerow">
+      <a class="pill ghost" href="#cards">Flashcards</a>
+      <a class="pill ghost" href="#quiz">Mixed quiz</a>
+      <a class="pill ghost" href="#cheat">Cheat sheet</a>
+    </div>
+  </div>
+  <details class="sect gut more">
+    <summary>Tonight's plan and what's on the final</summary>
+<div class="msub">
     <div class="kicker">Tonight's plan</div>
     <h2 class="big">Go in this order. Tap a row when it's done.</h2>
     <ol class="plan" id="planList">
@@ -898,10 +1030,24 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
       <li data-k="cards"><div><b>Flashcards for 18 and 19</b><span>About 15 min. Say each word out loud.</span></div><a href="#cards">Open</a></li>
       <li data-k="quiz"><div><b>Mixed final quiz, twice</b><span>About 30 min. New questions each time.</span></div><a href="#quiz">Open</a></li>
       <li data-k="short"><div><b>Short answers, tomorrow morning</b><span>About 20 min. Say each answer out loud first.</span></div><a href="#quiz-short">Open</a></li>
+      <li data-k="mock"><div><b>Mock final, timed</b><span>1 hr 50 min, tomorrow morning. Hard on purpose. Then reread what you missed.</span></div><a href="#mock">Open</a></li>
       <li data-k="cheat"><div><b>Cheat sheet, morning of</b><span>About 10 min. Print it or read it on your phone.</span></div><a href="#cheat">Open</a></li>
     </ol>
   </div>
-  <div class="sect gut">
+  <div class="msub">
+    <div class="kicker">What's on it</div>
+    <h2 class="big">Mostly the last unit, plus the big ideas</h2>
+    <ul class="facts">
+      <li><span>Biggest part</span><b>18.1 Evolution and drug resistance</b></li>
+      <li><span>Biggest part</span><b>19.1 to 19.3 Populations evolving</b></li>
+      <li><span>Math to know</span><b>Hardy-Weinberg: p + q = 1</b></li>
+      <li><span>Also on it</span><b>Key ideas from chapters 1 to 17</b></li>
+      <li><span>Question types</span><b>Multiple choice, fill in, short answer</b></li>
+    </ul>
+    <p class="lede">The syllabus says the final "will primarily assess the last unit, while including key principles and concepts covered throughout the semester." So the last unit gets the most space here.</p>
+    <div class="note"><span class="lbl">Checked against your syllabus</span><p><b>Week 16</b> (Nov 23 to 27, Thanksgiving week) was <b>18.1</b>. <b>Week 17</b> (Nov 30 to Dec 4) was <b>19.1 to 19.3</b>. Week 18 is the final. The syllabus also says reading assignments and lab work get tested, so every section has a reading link here.</p><p>The class outline is marked "tentative", so if your professor changed something in class, go with what he said.</p></div>
+  </div>
+  <div class="msub">
     <div class="kicker">If you only remember 6 things</div>
     <h2 class="big">The final in one screen</h2>
     <ul class="rows">
@@ -913,6 +1059,7 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
       <li><b>Evidence for evolution</b><div><p>Fossils, anatomy (homologous and vestigial structures), embryos, where species live (biogeography), and DNA.</p></div></li>
     </ul>
   </div>
+  </details>
 </section>
 
 <!-- ================= 18.1 EVOLUTION ================= -->
@@ -1942,7 +2089,7 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
     <div class="kicker fade"><b>Final quiz</b></div>
     <h1 class="giant fade" style="--d:.08s">Mixed final quiz</h1>
     <p class="lede fade" style="--d:.16s">25 questions, mixed like the real final: mostly the last unit, plus the big ideas. You get new questions every time, and every answer explains why.</p>
-    <div class="wb" style="margin-top:14px"><a class="pill ghost" href="#cards" style="text-decoration:none;display:inline-flex;align-items:center">Vocab flashcards first</a></div>
+    <div class="wb" style="margin-top:14px"><a class="pill" href="#mock" style="text-decoration:none;display:inline-flex;align-items:center">Mock final, timed</a> <a class="pill ghost" href="#cards" style="text-decoration:none;display:inline-flex;align-items:center">Vocab flashcards first</a></div>
   </div>
   <div class="sect gut">
     <div class="chips" id="quizMode">
@@ -1970,11 +2117,75 @@ details.rcard .rin a { display: inline-block; margin-top: 10px; font-weight: 600
   <div class="endrow gut" style="margin-top:0"><button class="done-btn" type="button" data-done="quiz" aria-pressed="false">I took the quiz</button><a class="nextlink" href="#plan">Back to<b>Tonight's plan</b></a></div>
 </section>
 
+<!-- ================= LEVELED PRACTICE ================= -->
+<section class="page" id="drill" data-sec="quiz" hidden>
+  <div class="hero gut">
+    <div class="kicker fade" id="drKick">Practice</div>
+    <h1 class="giant fade" style="--d:.08s" id="drName">Practice</h1>
+    <p class="lede fade" style="--d:.16s" id="drSay"></p>
+  </div>
+  <div class="sect gut">
+    <div class="chips" id="drLvl">
+      <button class="chip" type="button" data-l="climb" aria-pressed="false">Easy to hard</button>
+      <button class="chip" type="button" data-l="1" aria-pressed="false">Easy</button>
+      <button class="chip" type="button" data-l="2" aria-pressed="false">Medium</button>
+      <button class="chip" type="button" data-l="3" aria-pressed="false">Hard</button>
+    </div>
+    <div class="qbar"><span><b id="drScore">0</b>right</span><span id="drCount"></span><div class="prog"><i id="drProg"></i></div></div>
+    <div class="qset" id="drList"></div>
+    <div class="qend" id="drEnd" hidden>
+      <div class="kicker">Your score</div>
+      <div class="big" id="drEndScore"></div>
+      <p class="lede" id="drEndMsg"></p>
+      <div class="wb" style="margin-top:14px"><a class="pill" id="drNext" href="#plan">Next</a></div>
+    </div>
+    <div class="wb" style="margin-top:16px"><button class="pill ghost" type="button" id="drNew">New set, same level</button><a class="pill ghost" id="drLearn" href="#plan">Learn this unit</a></div>
+  </div>
+  <div class="endrow gut" style="margin-top:0"><a class="nextlink" href="#plan">Back to<b>All units</b></a></div>
+</section>
+
+<!-- ================= MOCK FINAL ================= -->
+<section class="page" id="mock" data-sec="quiz" hidden>
+  <div class="hero gut">
+    <div class="kicker fade"><b>Mock final</b> · hard</div>
+    <h1 class="giant fade" style="--d:.08s">Practice the real thing</h1>
+    <p class="lede fade" style="--d:.16s">40 multiple choice and 4 short answers, timed <b>1 hr 50 min</b> like your 2:00 to 3:50 slot. About two thirds is the last unit. It's harder than the practice on purpose. You won't see answers until you turn it in.</p>
+  </div>
+  <div class="sect gut" id="mkStartBox">
+    <ul class="rows">
+      <li><b>Find a quiet spot</b><div><p>No notes, no phone except this page. Have paper for the math.</p></div></li>
+      <li><b>Go in order, skip if stuck</b><div><p>You can change any answer until you turn it in.</p></div></li>
+      <li><b>Write the short answers</b><div><p>Type them, or write on paper. After you turn it in, check yours against the model answer.</p></div></li>
+    </ul>
+    <div class="wb" style="margin-top:18px"><button class="pill" type="button" id="mkStart">Start the mock final</button></div>
+  </div>
+  <div class="mkbar" id="mkBar" hidden><span class="mkt" id="mkTime">1:50:00</span><span id="mkCount">0 of 44</span><button class="pill" type="button" id="mkTurn">Turn it in</button></div>
+  <div class="sect gut" id="mkBody" hidden>
+    <div class="kicker">Part 1</div>
+    <h2 class="big">Multiple choice and fill in</h2>
+    <div class="qset" id="mkList"></div>
+    <div class="kicker" style="margin-top:40px">Part 2</div>
+    <h2 class="big">Short answers</h2>
+    <p class="lede">Answer in full sentences. Use the bold vocab words.</p>
+    <div class="qset" id="mkShort"></div>
+    <div class="wb" style="margin-top:18px"><button class="pill" type="button" id="mkTurn2">Turn it in</button></div>
+  </div>
+  <div class="sect gut qend" id="mkEnd" hidden>
+    <div class="kicker">Your mock final</div>
+    <div class="big" id="mkEndScore"></div>
+    <p class="lede" id="mkEndMsg"></p>
+    <ul id="mkEndMiss"></ul>
+    <p class="lede" style="margin-top:14px">Scroll down to see every answer and why. Check your short answers against the models too.</p>
+    <div class="wb" style="margin-top:14px"><button class="pill ghost" type="button" id="mkAgain">Take a new mock final</button></div>
+  </div>
+  <div class="endrow gut" style="margin-top:0"><button class="done-btn" type="button" data-done="mock" aria-pressed="false">I took the mock final</button><a class="nextlink" href="#plan">Back to<b>All units</b></a></div>
+</section>
+
 </main>
 <footer class="foot gut"><span>BIOL 11A final study guide &middot; Book: OpenStax Biology 2e</span><span>Your progress saves on this device.</span></footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dim)"/></marker></defs></svg>
 <nav class="tabbar fglass fin show" aria-label="Final sections">
-  <a href="#plan" data-p="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="tl">Plan</span></a>
+  <a href="#plan" data-p="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span class="tl">Units</span></a>
   <a href="#evo" data-p="evo" class="tc-evo"><span class="n">18.1</span><span class="tl">Evolve</span></a>
   <a href="#pop" data-p="pop" class="tc-pop"><span class="n">19.1</span><span class="tl">H-W</span></a>
   <a href="#forces" data-p="forces" class="tc-forces"><span class="n">19.2</span><span class="tl">Forces</span></a>
@@ -2513,6 +2724,192 @@ var CARDS = [
 {t:"select",f:"No perfect organism",b:"Selection only works on variation that exists, and every trait has tradeoffs."}
 ];
 
+/* Levels. d: 1 = Easy, 2 = Medium, 3 = Hard. Every question above without d is Easy.
+   Hard questions read like a tough college exam: multi-step, applied, data and graphs. */
+(function () {
+  /* Tiny before/after curve for selection graph questions. Dashed = before, solid = after. */
+  function bell(m, s) { return function (x) { return Math.exp(-Math.pow(x - m, 2) / (2 * s * s)); }; }
+  function path(f) { var p = []; for (var x = 0; x <= 200; x += 4) p.push((x + 10) + "," + (88 - f(x) * 72).toFixed(1)); return "M" + p.join(" L"); }
+  function graph(after) {
+    return "<svg class=\"qgraph\" viewBox=\"0 0 220 100\" role=\"img\" aria-label=\"Graph of a trait before and after selection\">" +
+      "<line x1=\"10\" y1=\"88\" x2=\"210\" y2=\"88\" stroke=\"currentColor\" stroke-opacity=\".4\"/>" +
+      "<path d=\"" + path(bell(100, 32)) + "\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".55\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>" +
+      "<path d=\"" + path(after) + "\" fill=\"none\" stroke=\"var(--sc)\" stroke-width=\"3\"/>" +
+      "<text x=\"10\" y=\"99\" font-size=\"8\" fill=\"currentColor\" opacity=\".7\">small</text><text x=\"190\" y=\"99\" font-size=\"8\" fill=\"currentColor\" opacity=\".7\">large</text></svg>" +
+      "<span class=\"qgkey\">Dashed = before. Solid = after.</span>";
+  }
+  var G = {
+    stab: graph(bell(100, 15)),
+    dir: graph(bell(140, 28)),
+    div: graph(function (x) { return Math.max(bell(52, 17)(x), bell(148, 17)(x)); })
+  };
+  var Gq = "The dashed curve shows a trait before selection. The solid curve shows the population a few generations later. Which kind of selection is this?";
+
+  var L = [
+  /* ================= 18.1 Evolution ================= */
+  {d:2,t:"evo",q:"A giraffe stretches its neck all its life, and its babies are born with longer necks. Whose idea is this, and is it right?",o:["Lamarck's, and it's wrong: traits gained during life aren't passed to offspring","Darwin's, and it's right: that is natural selection","Darwin's, and it's wrong","Lamarck's, and it's right: muscles that are used get passed on"],a:0,w:"Lamarck thought use and disuse changed what was inherited. Traits you gain during life (strong muscles, a stretched neck) don't change your DNA, so they aren't passed on."},
+  {d:2,t:"evo",q:"Dolphin flippers and shark fins look alike. Dolphins are mammals and sharks are fish. The fins are best called:",o:["Analogous, from convergent evolution","Homologous, from a common ancestor","Vestigial","Proof that dolphins came from sharks"],a:0,w:"Same job, different origin = analogous. Living in water favored the same fin shape in two unrelated groups."},
+  {d:2,t:"evo",q:"Which would be the strongest evidence that two species share a recent common ancestor?",o:["Nearly identical DNA sequences in many genes","They live in the same habitat","They eat the same food","They are about the same size"],a:0,w:"DNA is inherited, so very similar sequences across many genes point to a recent shared ancestor. Habitat, food and size can match by chance or convergence."},
+  {d:2,t:"evo",q:"Why can't natural selection make a 'perfect' organism?",o:["It can only work with variation that already exists, and environments keep changing","Organisms stop mutating once they're adapted","Natural selection only works on plants","It always picks the strongest individual"],a:0,w:"Selection sorts what's already there. It can't create the ideal trait on demand, and a trait that's good today may be bad when the environment changes."},
+  {d:2,t:"evo",q:"Dog breeds were made by artificial selection. Why is it called artificial?",o:["Humans choose which individuals breed","The dogs were made in a lab","No genes are involved","It happens without variation"],a:0,w:"Darwin used breeding as a model. Same process as natural selection, but people do the choosing instead of the environment."},
+  {d:2,t:"evo",q:"Human embryos briefly have a tail and pouches in the throat like fish embryos. This is evidence from:",o:["Embryology","Biogeography","The fossil record","Analogous structures"],a:0,w:"Similar early development shows shared ancestry, even when the adults look very different."},
+  {d:2,t:"evo",ty:"fill",q:"Fill in: Unrelated species that look alike because they live similar lives show ______ evolution.",a:["convergent"],w:"Convergent evolution makes analogous structures, like wings in birds and insects."},
+  {d:3,t:"evo",q:"A hospital used drug X for 5 years and resistant bacteria rose from 2% to 60%. It stopped using drug X, and over the next years resistance slowly fell to 20%. What best explains the fall?",o:["Without the drug, resistance has a cost, so non-resistant bacteria out-reproduce resistant ones","Bacteria remove their mutations on purpose when they no longer need them","The drug had been causing the mutations","All resistant bacteria died the moment the drug stopped"],a:0,w:"The environment changed again. Resistance often costs energy, so once the drug is gone the non-resistant bacteria have higher fitness and slowly become more common. Selection works in both directions."},
+  {d:3,t:"evo",q:"Which statement about mutation and natural selection is correct?",o:["Mutations are random. Selection is not: it consistently favors what works in that environment","Mutations happen because the organism needs them","Natural selection creates new alleles","Both mutation and natural selection are completely random"],a:0,w:"This is the most tested idea in 18.1. Mutation supplies random variation. Selection sorts it in a non-random way."},
+  {d:3,t:"evo",q:"A single bacterium cannot evolve, but its population can. Why?",o:["Evolution is a change in allele frequencies over generations, which only a population has","Single cells can't mutate","Only populations have DNA","Bacteria only evolve in groups of 1,000 or more"],a:0,w:"An individual's genes are fixed for its life. Evolution is measured as allele frequencies changing in a population from one generation to the next."},
+  {d:3,t:"evo",q:"After a drought, finch beak depth averaged 9.2 mm before and 9.7 mm in the offspring of the survivors. For natural selection to explain this, what else must be true?",o:["Beak depth is heritable","The finches' beaks grew during the drought","The finches chose to have deeper beaks","Every finch survived the drought"],a:0,w:"The change showed up in the offspring, so the trait has to be passed on. If beak depth weren't heritable, the next generation would look like the old average."},
+  {d:3,t:"evo",q:"A peacock's huge tail makes it easier for predators to catch him. How can this trait still spread?",o:["It raises his reproductive success more than it lowers his survival","Peacocks don't have predators","Natural selection only acts on females","Traits that lower survival always disappear"],a:0,w:"Fitness is about offspring, not survival alone. If females strongly prefer big tails, the extra matings outweigh the risk (sexual selection)."},
+  {d:3,t:"evo",q:"Which finding would NOT fit the idea of common descent?",o:["Rabbit fossils found in rock layers older than the first fish","All living things use the same genetic code","Whales have tiny leftover hip bones","Human arms and bat wings share the same bones"],a:0,w:"Common descent predicts an order in the fossil record. Mammals showing up before fish would break that order. The other three are classic evidence for evolution."},
+  {d:3,t:"evo",q:"Penguins use their wings to swim and bats use theirs to fly, yet both wings contain the same arm bones. Best description?",o:["Homologous structures from divergent evolution","Analogous structures from convergent evolution","Vestigial structures","Proof that bats and penguins are close relatives"],a:0,w:"Same bones = shared ancestry (homologous). Different jobs = the lines diverged as they adapted to different lives."},
+  {d:3,t:"evo",q:"Why does taking antibiotics for a viral cold speed up antibiotic resistance?",o:["The drug doesn't touch the virus but kills susceptible bacteria in your body, leaving resistant ones to multiply","The virus turns into resistant bacteria","Antibiotics make viruses resistant","It doesn't; resistance only comes from bacterial infections"],a:0,w:"You carry trillions of harmless bacteria. Every antibiotic course is a selective pressure on them, even when the illness is viral."},
+
+  /* ================= 19.1 Hardy-Weinberg ================= */
+  {d:2,t:"pop",ty:"fill",q:"Fill in: In a population of 500, 20 are aa. What is q? (decimal)",a:["0.2",".2","0.20"],w:"q² = 20 ÷ 500 = 0.04. q = √0.04 = 0.2."},
+  {d:2,t:"pop",q:"In a population of 500, 45 are aa. How many are carriers (Aa)?",o:["210","245","45","42"],a:0,w:"q² = 45 ÷ 500 = 0.09, q = 0.3, p = 0.7. 2pq = 2 × 0.7 × 0.3 = 0.42. 0.42 × 500 = 210."},
+  {d:2,t:"pop",q:"p = 0.8. What percent of the population shows the dominant phenotype?",o:["96%","64%","80%","32%"],a:0,w:"Dominant phenotype = AA + Aa = p² + 2pq. Faster: q = 0.2, q² = 0.04, so 1 − 0.04 = 0.96 = 96%."},
+  {d:2,t:"pop",q:"Counts: 36 AA, 48 Aa, 16 aa. What is q?",o:["0.4","0.16","0.48","0.6"],a:0,w:"Count a alleles: 48 (one per Aa) + 32 (two per aa) = 80. Total alleles = 2 × 100 = 200. q = 80 ÷ 200 = 0.4."},
+  {d:2,t:"pop",q:"Same population (36 AA, 48 Aa, 16 aa). Is it in Hardy-Weinberg equilibrium?",o:["Yes: p = 0.6 predicts 36, 48 and 16 exactly","No: there are too many heterozygotes","No: p + q doesn't equal 1","You can't tell without a second generation"],a:0,w:"p = 0.6, q = 0.4. Expected: p² = 0.36 (36), 2pq = 0.48 (48), q² = 0.16 (16). Observed matches expected."},
+  {d:2,t:"pop",q:"1 in 100 people has a recessive disease. What is q?",o:["0.1","0.01","0.9","0.18"],a:0,w:"q² = 1 ÷ 100 = 0.01. q = √0.01 = 0.1."},
+  {d:2,t:"pop",q:"q = 0.1. About what fraction of people are carriers?",o:["0.18","0.1","0.01","0.81"],a:0,w:"p = 0.9. 2pq = 2 × 0.9 × 0.1 = 0.18. Almost 1 in 5 people carry it, though only 1 in 100 have the disease."},
+  {d:3,t:"pop",q:"Cystic fibrosis (recessive) affects about 1 in 2,500 newborns. About how many people are carriers?",o:["About 1 in 25","About 1 in 50","About 1 in 2,500","About 1 in 1,250"],a:0,w:"q² = 1 ÷ 2500 = 0.0004, so q = 0.02 and p = 0.98. 2pq = 2 × 0.98 × 0.02 ≈ 0.039, about 1 in 25. Carriers are far more common than affected people."},
+  {d:3,t:"pop",q:"100 individuals: 50 AA, 20 Aa, 30 aa. Is the population in Hardy-Weinberg equilibrium?",o:["No. p = 0.6 predicts 48 Aa, but only 20 are Aa","Yes, because p + q = 1","Yes, because all three genotypes are present","No. There are too many heterozygotes"],a:0,w:"A alleles = 100 + 20 = 120 of 200, so p = 0.6, q = 0.4. Expected: 36 AA, 48 Aa, 16 aa. Observed has far too few heterozygotes, so it's not in equilibrium."},
+  {d:3,t:"pop",q:"A population has many fewer heterozygotes than Hardy-Weinberg predicts. Which is the most likely cause?",o:["Nonrandom mating, such as inbreeding","Gene flow from a nearby population","A very large population size","Random mating"],a:0,w:"Inbreeding pairs similar genotypes, which makes more homozygotes and fewer heterozygotes. It changes genotype frequencies even if allele frequencies stay the same."},
+  {d:3,t:"pop",q:"84% of a moth population is dark (dominant). The next generation, 75% are dark. What happened to q?",o:["q rose from 0.4 to 0.5","q fell from 0.84 to 0.75","q rose from 0.16 to 0.25","q didn't change"],a:0,w:"Before: light = 0.16 = q², q = 0.4. After: light = 0.25 = q², q = 0.5. The recessive allele became more common, so the population is evolving. 0.16 and 0.25 are q², not q."},
+  {d:3,t:"pop",q:"A sample of 1,000: 360 AA, 480 Aa, 160 aa. If every aa individual is removed before breeding, what is q among the breeders?",o:["About 0.29","0.4","0.16","0"],a:0,w:"Breeders: 360 AA + 480 Aa = 840 individuals = 1,680 alleles. a alleles = 480. q = 480 ÷ 1,680 ≈ 0.29. Removing every aa does not remove the allele, because carriers hide it."},
+  {d:3,t:"pop",q:"Why can't natural selection quickly get rid of a harmful recessive allele once it's rare?",o:["Most copies hide in heterozygous carriers, who show no trait","Recessive alleles can't be selected at all","Rare alleles mutate back to dominant","Carriers always have more offspring"],a:0,w:"When q is small, q² (the people selection can 'see') is tiny compared with 2pq. Most copies sit in healthy carriers."},
+  {d:3,t:"pop",ty:"fill",q:"Fill in: In a population of 2,000, 320 show the recessive trait. How many are homozygous dominant?",a:["720"],w:"q² = 320 ÷ 2000 = 0.16, q = 0.4, p = 0.6, p² = 0.36. 0.36 × 2000 = 720."},
+  {d:3,t:"pop",q:"Which data would show a population is NOT in Hardy-Weinberg equilibrium?",o:["p changes from 0.7 to 0.6 in one generation","p + q = 1","p² + 2pq + q² = 1","The recessive allele is rarer than the dominant one"],a:0,w:"Equilibrium means allele frequencies stay the same. A change in p between generations means evolution is happening. The equations always add to 1."},
+  {d:3,t:"pop",q:"Albinism (recessive) shows up in about 1 of 10,000 people. About what fraction carry the allele without showing it?",o:["About 2%","About 1%","About 0.01%","About 99%"],a:0,w:"q² = 0.0001, q = 0.01, p = 0.99. 2pq = 2 × 0.99 × 0.01 ≈ 0.02 = 2%, about 1 in 50."},
+  {d:3,t:"pop",q:"MN blood type is codominant. In 200 people: 98 MM, 84 MN, 18 NN. What is the frequency of N?",o:["0.3","0.09","0.42","0.7"],a:0,w:"With codominance you can count alleles directly. N alleles = 84 + (2 × 18) = 120. Total = 400. 120 ÷ 400 = 0.3. (0.09 is the NN fraction, not the allele.)"},
+
+  /* ================= 19.2 Population genetics ================= */
+  {d:2,t:"forces",q:"Pollen blown from one field of wildflowers to another is an example of:",o:["Gene flow","Genetic drift","Mutation","Sexual selection"],a:0,w:"Gene flow is any movement of alleles between populations: animals migrating, pollen or seeds traveling."},
+  {d:2,t:"forces",q:"Which population would be most affected by genetic drift?",o:["20 lizards on a small island","20,000 lizards on the mainland","A population with lots of gene flow","A population under strong natural selection"],a:0,w:"Drift is random chance, and chance matters most when the population is small."},
+  {d:2,t:"forces",q:"Northern elephant seals were hunted down to about 20 animals. Today there are over 100,000, with very little genetic variation. This shows the:",o:["Bottleneck effect","Founder effect","Gene flow","Heterozygote advantage"],a:0,w:"A huge population crashed to a few survivors by chance (hunting), so most variation was lost. The population grew back, but the variation didn't."},
+  {d:2,t:"forces",q:"Which is the only force that creates brand new alleles?",o:["Mutation","Gene flow","Genetic drift","Natural selection"],a:0,w:"The others change how common existing alleles are. Gene flow can bring in alleles that are new to that population, but mutation is where every allele first comes from."},
+  {d:2,t:"forces",q:"Gene flow tends to make two populations:",o:["More similar to each other","More different from each other","Smaller","Unable to interbreed"],a:0,w:"Swapping alleles back and forth evens out their gene pools."},
+  {d:2,t:"forces",q:"An Amish community founded by a few families has a high rate of a rare extra-finger syndrome. This is an example of:",o:["The founder effect","The bottleneck effect","Gene flow","Directional selection"],a:0,w:"A few founders happened to carry the allele. In the small new population it became much more common than in the larger population they came from."},
+  {d:2,t:"forces",q:"Peahens choosing males with the biggest, brightest tails is an example of:",o:["Sexual selection (nonrandom mating)","Gene flow","Genetic drift","Mutation"],a:0,w:"Mates are chosen for a trait, so that trait is favored even if it's costly for survival."},
+  {d:3,t:"forces",q:"Two plant populations start with p = 0.5: A has 10,000 plants and B has 20. After 50 generations with no selection, what is most likely?",o:["B's p has wandered far and may reach 0 or 1; A's stays near 0.5","Both stay at exactly 0.5","A changes more than B because it has more plants","Both reach p = 1"],a:0,w:"With no selection, only drift is acting. Drift's random swings are big in small populations and can lose or fix an allele. In large ones they nearly cancel out."},
+  {d:3,t:"forces",q:"Which force can change allele frequencies without making the population better suited to its environment?",o:["Genetic drift","Natural selection","Directional selection","Stabilizing selection"],a:0,w:"Drift is random, so it can even make a harmful allele more common. Natural selection is the only force that consistently produces adaptation."},
+  {d:3,t:"forces",q:"Genetic drift and natural selection both change allele frequencies. What is the key difference?",o:["Drift is random; selection favors alleles that raise reproductive success","Drift only happens in large populations","Selection is random; drift isn't","Drift creates new alleles; selection doesn't"],a:0,w:"Drift is luck. Selection is the environment consistently rewarding certain traits."},
+  {d:3,t:"forces",q:"Inbreeding mostly changes genotype frequencies, not allele frequencies. What does it do?",o:["Raises the share of homozygotes and lowers heterozygotes","Raises heterozygotes","Creates new alleles","Moves alleles into other populations"],a:0,w:"Relatives share alleles, so their offspring are more often AA or aa. That's why inbreeding exposes recessive diseases."},
+  {d:3,t:"forces",q:"An island lizard population has q = 0.1. Every generation, many lizards arrive from the mainland, where q = 0.6. What will happen to q on the island?",o:["It will rise toward 0.6","It will fall to 0","It will stay at 0.1","It will rise above 0.6"],a:0,w:"Gene flow pulls the island's allele frequencies toward the source population's."},
+  {d:3,t:"forces",q:"A storm kills 90% of a beetle population at random. Afterward green beetles are more common than before. Best explanation?",o:["Bottleneck (drift): the survivors happened to be mostly green","Natural selection for green color","Gene flow from green beetles","Mutation to green"],a:0,w:"The deaths had nothing to do with color, so it isn't selection. The change is chance in who survived, which is a bottleneck."},
+  {d:3,t:"forces",q:"Why does Hardy-Weinberg need a very large population?",o:["In small populations, chance alone (drift) changes allele frequencies","Large populations mutate less","Large populations can't mate randomly","Small populations always have gene flow"],a:0,w:"In a big population, random luck in who breeds averages out. In a small one it doesn't, so frequencies drift."},
+  {d:3,t:"forces",q:"A neutral mutation (no effect on fitness) appears in one bird in a small population. What mostly decides whether it becomes common?",o:["Genetic drift","Natural selection","Directional selection","Sexual selection"],a:0,w:"Selection can't act on a neutral allele, so its fate is left to chance."},
+  {d:3,t:"forces",q:"Male and female peacocks look very different (sexual dimorphism). This is mostly the result of:",o:["Sexual selection","Gene flow","The founder effect","Stabilizing selection"],a:0,w:"Females choosing showy males pushes male traits in one direction while female traits stay the same."},
+
+  /* ================= 19.3 Adaptive evolution ================= */
+  {d:2,t:"select",q:"Babies of middle birth weight survive best; very small and very large babies have more problems. Which kind of selection?",o:["Stabilizing","Directional","Diversifying","Frequency-dependent"],a:0,w:"The middle wins and the extremes lose, so variation shrinks."},
+  {d:2,t:"select",q:"Peppered moths became darker when soot blackened tree trunks. Which kind of selection?",o:["Directional","Stabilizing","Diversifying","Heterozygote advantage"],a:0,w:"One extreme (dark) was favored, so the whole curve shifted that way."},
+  {d:2,t:"select",q:"In one finch, birds with very large or very small beaks eat well, but medium beaks crack neither seed well. Which kind of selection?",o:["Diversifying (disruptive)","Stabilizing","Directional","Sexual"],a:0,w:"Both extremes win and the middle loses, which splits the curve in two."},
+  {d:2,t:"select",q:"Which is the textbook example of heterozygote advantage?",o:["Sickle cell allele and malaria","Peppered moths and soot","Finch beaks and drought","Peacock tails"],a:0,w:"Heterozygotes are protected from malaria without having sickle cell disease, so they have the highest fitness."},
+  {d:2,t:"select",q:"In frequency-dependent selection, a trait's fitness depends on:",o:["How common or rare it is","The size of the organism","The temperature","Whether it's dominant"],a:0,w:"In negative frequency-dependent selection, the rarer type does better, which keeps several types around."},
+  {d:2,t:"select",q:"Which kind of selection reduces variation the most?",o:["Stabilizing","Directional","Diversifying","None of them change variation"],a:0,w:"Removing both extremes squeezes the curve narrow around the average."},
+  {d:2,t:"select",q:"Which kind of selection could eventually split one population into two species?",o:["Diversifying","Stabilizing","Directional","Heterozygote advantage"],a:0,w:"Favoring two different extremes can create two groups that may stop interbreeding."},
+  {d:3,t:"select",q:Gq + G.stab,o:["Stabilizing","Directional","Diversifying","Genetic drift"],a:0,w:"Same center, narrower curve: the average was favored and the extremes were removed."},
+  {d:3,t:"select",q:Gq + G.dir,o:["Directional","Stabilizing","Diversifying","Gene flow"],a:0,w:"The whole curve moved toward one end: one extreme was favored."},
+  {d:3,t:"select",q:Gq + G.div,o:["Diversifying","Stabilizing","Directional","Founder effect"],a:0,w:"Two peaks with a dip in the middle: both extremes won and the average lost."},
+  {d:3,t:"select",q:"Male side-blotched lizards come in orange, blue and yellow. Each type beats one of the others, and whichever type is rarest does best. This is:",o:["Negative frequency-dependent selection","Directional selection","Stabilizing selection","Genetic drift"],a:0,w:"Like rock-paper-scissors: as one type gets common, the type that beats it gains. Being rare is an advantage, so all three stay."},
+  {d:3,t:"select",q:"Why is the sickle cell allele rare in places with no malaria?",o:["Without malaria, carriers have no advantage, and two copies cause disease, so selection lowers the allele","Mutation never makes the allele there","Malaria-free areas have more gene flow","The allele is dominant there"],a:0,w:"Heterozygote advantage only exists where malaria does. Take malaria away and the allele is just harmful in homozygotes."},
+  {d:3,t:"select",q:"Guppies in streams with predators are dull; in streams without predators males are brightly colored. Which two forces are pulling against each other?",o:["Natural selection by predators vs. sexual selection by females","Gene flow vs. mutation","Genetic drift vs. the founder effect","Stabilizing vs. heterozygote advantage"],a:0,w:"Bright colors attract mates but also predators. Which wins depends on whether predators are there."},
+  {d:3,t:"select",q:"Antibiotic resistance spreading through a bacteria population over many years is best described as:",o:["Directional selection","Stabilizing selection","Diversifying selection","Genetic drift"],a:0,w:"One extreme (resistant) keeps being favored, so the population shifts that way. This links 18.1 and 19.3."},
+  {d:3,t:"select",q:"An adaptation is best defined as:",o:["A heritable trait that raises fitness in a particular environment","Any change an organism makes during its life","A trait that is perfect in every environment","A mutation that happens because it is needed"],a:0,w:"Adaptations are inherited, and they only help in a given environment. Change the environment and the same trait can hurt."},
+  {d:3,t:"select",q:"Light-colored mice thrive on light sand. If they are moved to dark lava rock, their fitness will most likely:",o:["Drop, because fitness depends on the environment","Stay the same, because fitness is in the genes","Rise, because they stand out to mates","Change their fur color within their lifetime"],a:0,w:"Predators would now spot them easily. The same genes give different fitness in different places."},
+  {d:3,t:"select",q:"Lizard leg length averaged 40 mm. After a hurricane, the survivors averaged 44 mm, and their offspring averaged 43 mm. Which is the best conclusion?",o:["Directional selection, and leg length is at least partly heritable","Stabilizing selection, and leg length isn't heritable","Genetic drift only","Diversifying selection"],a:0,w:"The average moved one way (directional). The offspring kept most of that shift (43 mm), which shows leg length is largely inherited."},
+
+  /* ================= Unit 1 ================= */
+  {d:2,t:"u1",q:"Which is the right order from smallest to largest?",o:["Molecule, organelle, cell, tissue, organ, organism, population","Cell, molecule, tissue, organ, organelle, organism","Organelle, molecule, cell, organ, tissue, population","Molecule, cell, organelle, tissue, organism, organ"],a:0,w:"Atoms make molecules, molecules make organelles, organelles work inside cells, and cells build tissues, organs, organisms and then populations."},
+  {d:2,t:"u1",q:"Water's cohesion, high heat capacity and power to dissolve ions all come from:",o:["Its polarity and hydrogen bonds","Its covalent bonds to carbon","Its ionic bonds","Being nonpolar"],a:0,w:"Oxygen pulls electrons and is slightly negative, the hydrogens are slightly positive, and hydrogen bonds form between molecules."},
+  {d:2,t:"u1",q:"Which molecule has a phosphate head and two fatty acid tails?",o:["Phospholipid","Triglyceride","Steroid","Polysaccharide"],a:0,w:"The water-loving head and water-fearing tails are why phospholipids form the bilayer of membranes."},
+  {d:2,t:"u1",q:"Which bond joins amino acids?",o:["Peptide bond","Glycosidic bond","Ester bond","Hydrogen bond"],a:0,w:"Dehydration synthesis joins amino acids with peptide bonds. Glycosidic bonds join sugars."},
+  {d:2,t:"u1",q:"A cell that secretes lots of protein (like a pancreas cell) will have lots of:",o:["Rough ER","Smooth ER","Lysosomes","Chloroplasts"],a:0,w:"Ribosomes on the rough ER make proteins that will be secreted or put in membranes."},
+  {d:2,t:"u1",q:"Prokaryotic cells differ from eukaryotic cells because they:",o:["Lack a nucleus and membrane-bound organelles","Lack DNA","Lack ribosomes","Have no cell membrane"],a:0,w:"Both have DNA, ribosomes, cytoplasm and a membrane. Only eukaryotes have a nucleus and organelles like mitochondria."},
+  {d:2,t:"u1",q:"A good scientific hypothesis must be:",o:["Testable and falsifiable","Already proven","Based on opinion","Impossible to disprove"],a:0,w:"If no result could ever show it's wrong, it isn't scientific."},
+  {d:3,t:"u1",q:"Testing whether fertilizer increases plant growth: which is the dependent variable?",o:["Plant height","Amount of fertilizer","Sunlight each plant gets","Type of plant"],a:0,w:"The dependent variable is what you measure. Fertilizer is what you change (independent). Sunlight and plant type are kept the same (controlled)."},
+  {d:3,t:"u1",q:"An enzyme is heated and stops working, but its amino acid sequence is unchanged. What happened?",o:["It denatured: its 3D shape changed","Its peptide bonds broke","Its primary structure changed","It gained new amino acids"],a:0,w:"Heat breaks the weak bonds holding secondary and tertiary structure. Shape determines function, so the protein stops working."},
+  {d:3,t:"u1",q:"Saturated fats like butter are solid at room temperature because:",o:["Their straight tails pack tightly together","Their tails have many double bonds that kink them","They are polar","They contain phosphate"],a:0,w:"No double bonds = straight chains = tight packing = solid. Unsaturated fats (oils) have kinks and stay liquid."},
+  {d:3,t:"u1",q:"Trace a protein that will be secreted out of the cell:",o:["Rough ER → Golgi → vesicle → plasma membrane","Golgi → rough ER → lysosome → nucleus","Nucleus → smooth ER → mitochondria → membrane","Ribosome → lysosome → Golgi → vacuole"],a:0,w:"Made on the rough ER, modified and shipped by the Golgi, carried in a vesicle that fuses with the membrane (exocytosis)."},
+  {d:3,t:"u1",q:"Why are most cells so small? As a cell grows bigger, its:",o:["Surface area to volume ratio shrinks, so it can't exchange materials fast enough","DNA runs out","Membrane becomes thicker","Ribosomes stop working"],a:0,w:"Volume grows faster than surface area. A big cell needs more food and makes more waste than its membrane can handle."},
+  {d:3,t:"u1",q:"Which cell junction is matched to its job correctly?",o:["Gap junctions let ions pass directly between animal cells","Tight junctions let water flow freely between cells","Desmosomes connect plant cells through the cell wall","Plasmodesmata seal cells into a watertight sheet"],a:0,w:"Gap junctions = channels (animals). Plasmodesmata = channels (plants). Tight junctions = watertight seal. Desmosomes = spot welds."},
+  {d:3,t:"u1",q:"An unknown macromolecule contains C, H, O, N and P, and its monomers each have a sugar, a phosphate and a base. It is a:",o:["Nucleic acid","Protein","Carbohydrate","Lipid"],a:0,w:"Sugar + phosphate + base = nucleotide, the monomer of DNA and RNA."},
+  {d:3,t:"u1",q:"Ice floats on water because:",o:["Hydrogen bonds hold the molecules farther apart in ice, so it's less dense","Ice has more molecules per cup","Ice is nonpolar","Cold water is lighter than warm water"],a:0,w:"In ice, hydrogen bonds lock molecules into an open lattice. Floating ice insulates lakes so life survives winter."},
+  {d:3,t:"u1",q:"A student sees 4 of 5 sick plants growing in shade and concludes that shade causes the disease. What is the biggest problem?",o:["Tiny sample and no controlled experiment: correlation isn't cause","She should have used more shade","She needed a hypothesis that can't be tested","Nothing, the data proves it"],a:0,w:"Five plants is too few, and shade might be linked to something else (wet soil, fungus). Test it with groups that differ only in shade."},
+
+  /* ================= Unit 2 ================= */
+  {d:2,t:"u2",q:"A red blood cell placed in distilled water will:",o:["Swell and may burst","Shrink","Stay the same","Make more salt"],a:0,w:"Distilled water is hypotonic to the cell, so water rushes in."},
+  {d:2,t:"u2",q:"Which moves molecules against their concentration gradient?",o:["Active transport, like the sodium-potassium pump","Simple diffusion","Facilitated diffusion","Osmosis"],a:0,w:"Going from low to high concentration takes energy, usually ATP."},
+  {d:2,t:"u2",q:"Facilitated diffusion differs from simple diffusion because it:",o:["Uses a channel or carrier protein, still with no ATP","Uses ATP","Moves molecules from low to high","Only moves water"],a:0,w:"Both go down the gradient with no energy. Facilitated diffusion just needs a protein door for things that can't cross the lipid bilayer."},
+  {d:2,t:"u2",q:"Enzymes speed up reactions by:",o:["Lowering the activation energy","Raising the temperature","Adding energy to the products","Changing ΔG"],a:0,w:"Enzymes make it easier to start the reaction. They don't change how much energy is released overall."},
+  {d:2,t:"u2",q:"Where does glycolysis happen?",o:["Cytoplasm","Mitochondrial matrix","Inner mitochondrial membrane","Chloroplast"],a:0,w:"Glycolysis splits glucose into 2 pyruvate in the cytoplasm, with no oxygen needed."},
+  {d:2,t:"u2",q:"The final electron acceptor in the electron transport chain is:",o:["Oxygen","Glucose","NAD+","Carbon dioxide"],a:0,w:"Oxygen takes the electrons at the end and picks up H+ to form water."},
+  {d:2,t:"u2",q:"The light reactions make ______ that the Calvin cycle uses.",o:["ATP and NADPH","Glucose and O₂","CO₂ and water","Pyruvate"],a:0,w:"Light reactions capture energy in ATP and NADPH. The Calvin cycle spends them to turn CO₂ into sugar."},
+  {d:3,t:"u2",q:"A cell is 1% salt inside and is placed in 5% salt solution. What happens?",o:["The solution is hypertonic, so water leaves and the cell shrinks","The solution is hypotonic, so water enters","Salt rushes in until the cell bursts","Nothing, the membrane blocks water"],a:0,w:"Water moves toward the higher solute concentration (the 5% outside). That outside solution is hypertonic."},
+  {d:3,t:"u2",q:"A competitive inhibitor:",o:["Blocks the active site, and adding lots more substrate can overcome it","Binds an allosteric site and can't be overcome","Raises the activation energy permanently","Destroys the enzyme"],a:0,w:"It competes with the substrate for the same spot. Flood the enzyme with substrate and the substrate wins more often."},
+  {d:3,t:"u2",q:"A human enzyme works best at 37°C. At 70°C its rate drops to almost zero. Why?",o:["It denatured, so the active site lost its shape","Molecules move too slowly at 70°C","The substrate was used up","Heat lowered the activation energy too much"],a:0,w:"Some heat speeds reactions, but too much breaks the bonds that hold the enzyme's shape. No shape, no fit."},
+  {d:3,t:"u2",q:"Cyanide blocks the electron transport chain. What happens to the cell's ATP?",o:["It crashes, because oxidative phosphorylation, which makes most of the ATP, stops","Nothing, glycolysis makes most of the ATP","It rises, because glucose builds up","Only photosynthesis stops"],a:0,w:"About 90% of ATP from glucose comes from the ETC and ATP synthase. Block it and cells quickly run out of energy."},
+  {d:3,t:"u2",q:"Without oxygen, muscle cells keep doing glycolysis because fermentation:",o:["Regenerates NAD+ so glycolysis can continue","Makes lots of extra ATP","Makes oxygen","Turns lactate into glucose"],a:0,w:"Glycolysis needs NAD+. Fermentation recycles NADH back to NAD+ (making lactate), so glycolysis can keep making its 2 ATP."},
+  {d:3,t:"u2",q:"A reaction has a negative ΔG. This means it:",o:["Releases free energy (exergonic) and can happen on its own, though it may be slow","Needs energy put in (endergonic)","Will always happen instantly","Has no activation energy"],a:0,w:"Negative ΔG = exergonic = spontaneous. Spontaneous doesn't mean fast: it may still need an enzyme to get over the activation energy."},
+  {d:3,t:"u2",q:"In photosynthesis, the oxygen released comes from:",o:["Water, split in the light reactions","Carbon dioxide, in the Calvin cycle","Glucose","RuBP"],a:0,w:"Splitting water replaces the electrons that light knocks out of chlorophyll. O₂ is the leftover."},
+  {d:3,t:"u2",q:"ATP synthase in mitochondria makes ATP when H+ ions:",o:["Flow down their gradient from the intermembrane space into the matrix","Are pumped from the matrix outward","Combine with glucose","Leave through the outer membrane"],a:0,w:"The ETC pumps H+ out into the intermembrane space. They rush back through ATP synthase, which spins and makes ATP (chemiosmosis)."},
+  {d:3,t:"u2",q:"Which enzyme in the Calvin cycle attaches CO₂ to RuBP?",o:["RuBisCO","ATP synthase","Catalase","Helicase"],a:0,w:"RuBisCO fixes carbon. It's the most common protein on Earth."},
+  {d:3,t:"u2",q:"In feedback inhibition, the end product of a pathway:",o:["Binds an earlier enzyme at an allosteric site and slows the pathway","Speeds up the first enzyme","Becomes a substrate again","Destroys the enzymes"],a:0,w:"When enough product is made, it shuts off its own production. Example: high ATP slows phosphofructokinase in glycolysis."},
+
+  /* ================= Unit 3 ================= */
+  {d:2,t:"u3",q:"A human cell with 46 chromosomes goes through meiosis. Each gamete has:",o:["23 chromosomes","46 chromosomes","92 chromosomes","12 chromosomes"],a:0,w:"Meiosis halves the number: diploid 46 → haploid 23."},
+  {d:2,t:"u3",q:"At the end of mitosis, the two daughter cells are:",o:["Diploid and genetically identical","Haploid and different","Diploid and different","Haploid and identical"],a:0,w:"Mitosis copies the cell exactly. Meiosis is the one that makes different haploid cells."},
+  {d:2,t:"u3",q:"Aa × aa. What ratio of offspring do you expect?",o:["1 Aa : 1 aa","3 : 1","1 : 2 : 1","All Aa"],a:0,w:"The aa parent only gives a. Half get A from the other parent (Aa), half get a (aa). This is a test cross."},
+  {d:2,t:"u3",q:"A color-blind man (XᵇY) has children with a woman with two normal X's (XᴮXᴮ). Their sons will be:",o:["All normal vision","All color-blind","Half color-blind","Carriers"],a:0,w:"Sons get their X from their mother and their Y from their father. Mom has only normal X's, so sons have normal vision. Daughters will be carriers."},
+  {d:2,t:"u3",q:"The codon AUG codes for:",o:["Methionine, the start signal","A stop signal","Any amino acid","Uracil"],a:0,w:"AUG starts every protein. UAA, UAG and UGA are stops."},
+  {d:2,t:"u3",q:"Introns are:",o:["Removed from the RNA before it leaves the nucleus","The parts that code for protein","Added to the 5′ end as a cap","Found only in bacteria"],a:0,w:"Introns are cut out by splicing. Exons are kept and expressed."},
+  {d:2,t:"u3",q:"PCR uses a heat-stable DNA polymerase (Taq) because:",o:["Each cycle heats the DNA to separate its strands","DNA only copies in the cold","It makes RNA","It cuts DNA"],a:0,w:"Each cycle reaches about 95°C. A normal polymerase would denature, but Taq comes from heat-loving bacteria."},
+  {d:3,t:"u3",q:"AaBb × AaBb. What fraction of offspring are aabb?",o:["1/16","1/4","9/16","3/16"],a:0,w:"Do one gene at a time: chance of aa = 1/4, chance of bb = 1/4. Multiply: 1/4 × 1/4 = 1/16."},
+  {d:3,t:"u3",q:"AaBb × aabb. What fraction show both dominant traits?",o:["1/4","9/16","1/2","1/16"],a:0,w:"Aa × aa gives 1/2 with A. Bb × bb gives 1/2 with B. 1/2 × 1/2 = 1/4."},
+  {d:3,t:"u3",q:"A woman who carries hemophilia (XᴴXʰ) has children with a man without it (XᴴY). What is the chance that a son has hemophilia?",o:["1/2","1/4","0","1"],a:0,w:"Every son gets Y from dad and one of mom's two X's. Half the time it's Xʰ. (Out of all children it's 1/4, but the question asks about sons.)"},
+  {d:3,t:"u3",q:"The DNA template strand reads 3′-TAC GGA TTC-5′. What is the mRNA?",o:["5′-AUG CCU AAG-3′","5′-ATG CCT AAG-3′","5′-UAC GGA UUC-3′","3′-AUG CCU AAG-5′"],a:0,w:"Pair each base (A→U, T→A, G→C, C→G) and run antiparallel. T-A-C becomes A-U-G (start codon). DNA's T is never in mRNA."},
+  {d:3,t:"u3",q:"Deleting one base near the start of a gene is usually worse than swapping one base because:",o:["It shifts the reading frame, so every codon after it changes","Deletions can't be repaired","Swaps never change an amino acid","Deletions only happen in introns"],a:0,w:"Codons are read in threes. Losing one base changes every group of three after it (frameshift). A swap changes one codon at most."},
+  {d:3,t:"u3",q:"Homologous chromosomes fail to separate in meiosis I. How many of the 4 gametes end up with the wrong number of chromosomes?",o:["All 4","2","1","None"],a:0,w:"One cell gets both homologs and the other gets none, so every gamete after meiosis II is off. Nondisjunction in meiosis II only ruins 2 of 4."},
+  {d:3,t:"u3",q:"A cell has 12 chromosomes in G1. How many chromatids does it have at metaphase of mitosis?",o:["24","12","6","48"],a:0,w:"S phase copies each chromosome into 2 sister chromatids. Still 12 chromosomes, but 24 chromatids until anaphase pulls them apart."},
+  {d:3,t:"u3",q:"Mutations in the p53 gene often lead to cancer because p53:",o:["Normally stops damaged cells at checkpoints or makes them self-destruct","Normally speeds up cell division","Builds the spindle","Copies DNA"],a:0,w:"p53 is a tumor suppressor (the brakes). Lose it and cells with damaged DNA keep dividing."},
+  {d:3,t:"u3",q:"In Labradors, B (black) beats b (brown), but a dog must have at least one E to put pigment in its fur; ee dogs are yellow. BbEe × BbEe gives which ratio?",o:["9 black : 3 brown : 4 yellow","9 : 3 : 3 : 1","3 black : 1 yellow","1 : 2 : 1"],a:0,w:"This is epistasis. Of 16, 9 are B_E_ (black), 3 are bbE_ (brown), and all 4 ee dogs are yellow no matter what B says. 9:3:3:1 becomes 9:3:4."},
+  {d:3,t:"u3",q:"Adding methyl groups to a gene's promoter most likely:",o:["Silences the gene","Turns the gene on","Changes the DNA sequence","Copies the gene"],a:0,w:"Methylation packs DNA tightly so transcription factors can't get in. It's epigenetic: the sequence stays the same."},
+  {d:3,t:"u3",q:"Two genes sit very close together on the same chromosome. In a cross, they will:",o:["Usually be inherited together, with few recombinant offspring","Always sort independently (9:3:3:1)","Never be inherited together","Only be inherited by males"],a:0,w:"Linked genes break Mendel's law of independent assortment. Crossing over rarely happens between genes that are very close."},
+
+  /* ================= Lab review ================= */
+  {d:2,t:"lab",sec:"Food tests",q:"Benedict's solution turns orange-red when heated with:",o:["Reducing sugars like glucose","Starch","Protein","Lipids"],a:0,w:"Benedict's = sugar (needs heat). Iodine = starch. Biuret = protein. Sudan or paper test = lipid."},
+  {d:2,t:"lab",sec:"Food tests",q:"Biuret reagent turns purple with:",o:["Protein","Glucose","Starch","Oil"],a:0,w:"Biuret reacts with peptide bonds. Blue means no protein, purple means protein."},
+  {d:2,t:"lab",sec:"Food tests",q:"Iodine turns blue-black with:",o:["Starch","Glucose","Protein","Lipid"],a:0,w:"Iodine stays brown/amber without starch."},
+  {d:2,t:"lab",sec:"Mitosis",q:"In an onion root tip slide, most cells are in:",o:["Interphase","Prophase","Metaphase","Anaphase"],a:0,w:"Cells spend most of the cycle in interphase, so most cells you see are there."},
+  {d:2,t:"lab",sec:"DNA and gels",q:"In gel electrophoresis, DNA moves toward:",o:["The positive end, because DNA is negative","The negative end","Both ends equally","Nowhere until stained"],a:0,w:"Phosphates give DNA a negative charge, so it runs to red (positive). Memory trick: Run to Red."},
+  {d:3,t:"lab",sec:"Mitosis",q:"Of 200 root tip cells: 160 interphase, 20 prophase, 10 metaphase, 6 anaphase, 4 telophase. The cycle takes 24 hours. About how long is prophase?",o:["2.4 hours","20 hours","1.2 hours","10 hours"],a:0,w:"Time in a phase = (cells in phase ÷ total) × cycle time = (20 ÷ 200) × 24 = 0.1 × 24 = 2.4 hours."},
+  {d:3,t:"lab",sec:"Mitosis",q:"Same slide (200 cells, 160 in interphase). What percent of cells are dividing (mitotic index)?",o:["20%","80%","40%","10%"],a:0,w:"Dividing = 200 − 160 = 40. 40 ÷ 200 = 0.2 = 20%."},
+  {d:3,t:"lab",sec:"Osmosis",q:"Potato cores were soaked in sucrose: 0 M gained 20% mass, 0.4 M changed 0%, 0.6 M lost 8%. The potato's inside concentration is closest to:",o:["0.4 M","0 M","0.6 M","1.0 M"],a:0,w:"No net water movement means inside and outside are equal (isotonic). That happened at 0.4 M."},
+  {d:3,t:"lab",sec:"Osmosis",q:"A dialysis bag holds glucose and starch and sits in water with iodine. After 30 min the bag turns blue-black and the outside water tests positive for glucose. Conclusion?",o:["Iodine and glucose crossed the membrane; starch is too big to leave","Starch left the bag","Nothing crossed the membrane","Glucose turned into starch"],a:0,w:"Blue-black inside means iodine got in. Glucose outside means glucose got out. Starch stayed in: the membrane is selectively permeable by size."},
+  {d:3,t:"lab",sec:"Enzymes",q:"Catalase + hydrogen peroxide at pH 2, 7 and 12: most bubbles at pH 7. What is the independent variable?",o:["pH","Amount of bubbles","Amount of catalase","Temperature"],a:0,w:"pH is what you changed on purpose. Bubbles (O₂) is what you measured, the dependent variable."},
+  {d:3,t:"lab",sec:"DNA and gels",q:"A gel has fragments of 500, 1,500 and 3,000 base pairs. Which ends up closest to the wells?",o:["3,000 bp","500 bp","1,500 bp","They all travel the same distance"],a:0,w:"Big pieces get tangled in the gel and move slowest, so they stay near the wells."},
+  {d:3,t:"lab",sec:"Microscope",q:"At 40× total (4× objective) the field of view is 4 mm across. About how wide is it at 400×?",o:["0.4 mm","40 mm","4 mm","0.04 mm"],a:0,w:"10 times more magnification shows about 1/10 the width. 4 mm ÷ 10 = 0.4 mm."},
+  {d:3,t:"lab",sec:"Food tests",q:"Why run a tube with just water plus the reagent?",o:["It's a negative control: it shows what a negative result looks like","To make the reaction faster","To measure the protein","It's the independent variable"],a:0,w:"Comparing each sample to the negative control tells you if a color change really means the molecule is there."}
+  ];
+  L.forEach(function (q) { QB.push(q); });
+
+  /* Some existing questions are really Medium. */
+  ["In a population of 400", "75% of a population shows", "A population has 60 AA"].forEach(function (s) {
+    QB.forEach(function (q) { if (q.q.indexOf(s) === 0) q.d = 2; });
+  });
+  QB.forEach(function (q) { if (!q.d) q.d = 1; });
+
+  /* Hard short answers for the mock final (also shown on the quiz page). */
+  [
+  {t:"evo",h:1,q:"A new antibiotic comes out and doctors overuse it. Predict what happens to resistance over 10 years, explain it with the conditions of natural selection, and give two ways to slow it down.",m:["Resistance will <b>rise</b>.","<b>Variation</b>: by random mutation a few bacteria already resist the drug. It's <b>heritable</b>.","The drug kills the <b>susceptible</b> ones, so the resistant ones <b>survive and reproduce more</b>.","Each generation has a higher <b>frequency</b> of the resistance allele (directional selection). Bacteria have huge populations and short generations, so it's fast.","Slow it: only use antibiotics for <b>bacterial</b> infections, <b>finish the full course</b>, use combinations, prevent infections (hand washing, vaccines)."]},
+  {t:"pop",h:1,q:"800 frogs: 72 are aa. (a) Find q and p. (b) How many AA, Aa and aa does Hardy-Weinberg predict? (c) Next year you count 300 AA, 400 Aa, 100 aa. Is the population evolving? Show your work.",m:["(a) q² = 72 ÷ 800 = <b>0.09</b>, q = <b>0.3</b>, p = <b>0.7</b>.","(b) AA = 0.49 × 800 = <b>392</b>. Aa = 0.42 × 800 = <b>336</b>. aa = 0.09 × 800 = <b>72</b>.","(c) New p = (2 × 300 + 400) ÷ 1600 = <b>0.625</b>, q = <b>0.375</b>.","p changed from 0.7 to 0.625, so allele frequencies changed: the population <b>is evolving</b>."]},
+  {t:"forces",h:1,q:"15 birds are blown from the mainland to an empty island. Explain two ways the island gene pool will end up different from the mainland's, naming the force behind each.",m:["<b>Founder effect</b>: the 15 birds carry only a random sample of the mainland's alleles, so some are lost and some become more common by chance.","<b>Genetic drift</b> keeps acting because the population is <b>small</b>, so frequencies keep changing randomly.","<b>Natural selection</b>: the island environment (food, predators) favors different traits than the mainland.","Little <b>gene flow</b> with the mainland, and new <b>mutations</b> arise separately, so the two keep drifting apart."]},
+  {t:"select",h:1,q:"Mice live on a mix of light sand and dark rock. Medium-colored mice are caught most. Name the selection, describe the color curve over generations, and explain the possible long-term result.",m:["This is <b>diversifying (disruptive) selection</b>.","Light mice on sand and dark mice on rock are hidden, so both <b>extremes</b> have higher fitness.","The curve goes from one hump to <b>two peaks</b> with a dip in the middle; variation <b>increases</b>.","Over a long time, if light and dark mice mostly mate with their own kind, the population could split into <b>two species</b>."]},
+  {t:"u2",h:1,q:"Follow one glucose through cellular respiration. Name each stage, where it happens and what it makes. Which stage makes the most ATP and why does it need oxygen?",m:["<b>Glycolysis</b> (cytoplasm): glucose → 2 pyruvate, 2 ATP, 2 NADH.","<b>Pyruvate oxidation</b> (matrix): pyruvate → acetyl CoA + CO₂ + NADH.","<b>Citric acid cycle</b> (matrix): CO₂, 2 ATP, lots of NADH and FADH₂.","<b>Oxidative phosphorylation</b> (inner membrane): ETC pumps H+, ATP synthase makes most of the ATP (about 90%).","<b>Oxygen</b> is the final electron acceptor; without it the chain backs up and stops."]},
+  {t:"u3",h:1,q:"A woman who carries color blindness has children with a man with normal vision. Use a Punnett square to find the chance that a son is color-blind and that a daughter is color-blind. Explain why the answers differ.",m:["Mom = <b>XᴮXᵇ</b>, Dad = <b>XᴮY</b>.","Daughters: XᴮXᴮ or XᴮXᵇ, so <b>0%</b> color-blind (half are carriers).","Sons: XᴮY or XᵇY, so <b>50%</b> color-blind.","Sons have <b>one X</b>, from mom, and no second X to cover the recessive allele. Daughters get dad's normal Xᴮ."]}
+  ].forEach(function (s) { SHORT.push(s); });
+})();
+
 (function () {
 var root = document.documentElement;
 function $(s, c) { return (c || document).querySelector(s); }
@@ -2535,9 +2932,10 @@ themeBtn.addEventListener("click", function () {
 if (LMQ.addEventListener) LMQ.addEventListener("change", function () { paintToggle(); drawAll(); });
 
 /* ---------- Pages and routing ---------- */
-var PAGES = ["plan", "evo", "pop", "forces", "select", "review", "u1", "u2", "u3", "lab", "quiz", "cards", "cheat"];
-var SEC = { plan: "home", u1: "review", u2: "review", u3: "review", lab: "review", cards: "quiz", cheat: "home" };
-var TAB = { u1: "review", u2: "review", u3: "review", lab: "review", cards: "quiz", cheat: "plan" };
+var PAGES = ["plan", "evo", "pop", "forces", "select", "review", "u1", "u2", "u3", "lab", "quiz", "cards", "cheat", "drill", "mock"];
+var SEC = { plan: "home", u1: "review", u2: "review", u3: "review", lab: "review", cards: "quiz", cheat: "home", mock: "quiz" };
+var UCOL = { evo: "evo", pop: "pop", forces: "forces", select: "select", u1: "review", u2: "review", u3: "review", lab: "review" };
+var TAB = { u1: "review", u2: "review", u3: "review", lab: "review", cards: "quiz", cheat: "plan", drill: "plan", mock: "plan" };
 function vidReset(card) {
   var f = $("iframe", card); if (!f) return;
   card.removeChild(f); card.classList.remove("on"); $(".vplay", card).hidden = false;
@@ -2545,9 +2943,12 @@ function vidReset(card) {
 function route() {
   var h = (location.hash || "#plan").slice(1), anchor = null;
   if (h === "quiz-short") { anchor = h; h = "quiz"; }
-  if (PAGES.indexOf(h) < 0) h = "plan";
+  var dsec = null, dm = /^drill-(evo|pop|forces|select|u1|u2|u3|lab)-(1|2|3|climb)$/.exec(h);
+  if (dm) { h = "drill"; dsec = UCOL[dm[1]]; startDrill(dm[1], dm[2]); }
+  if (PAGES.indexOf(h) < 0 || (h === "drill" && !dm)) h = "plan";
   PAGES.forEach(function (p) { $("#" + p).hidden = p !== h; });
-  root.dataset.sec = SEC[h] || h;
+  root.dataset.sec = dsec || SEC[h] || h;
+  if (h === "plan") paintBest();
   var tab = TAB[h] || h;
   $$(".tabbar.fin a").forEach(function (a) { if (a.dataset.p === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $$(".vcard.on").forEach(vidReset);
@@ -2589,6 +2990,7 @@ $$(".wp").forEach(function (wp) {
 });
 
 /* ---------- Questions ---------- */
+var LVN = { 1: "Easy", 2: "Medium", 3: "Hard" };
 var TNAME = { evo: "18.1 Evolution", pop: "19.1 Hardy-Weinberg", forces: "19.2 Population genetics", select: "19.3 Selection", u1: "Unit 1 review", u2: "Unit 2 review", u3: "Unit 3 review", lab: "Lab review" };
 QB.forEach(function (q, i) { q.id = i; });
 var SEEN = load("susie-final-seen", {});
@@ -2608,7 +3010,7 @@ function fillRight(given, accepted) {
 }
 function makeQ(q, num, onDone) {
   var c = el("div", "qc tc-" + q.t);
-  c.appendChild(el("div", "qh", "<span>" + (typeof num === "string" ? num : "Question " + num) + "</span><span class=\"tp\">" + TNAME[q.t] + (q.sec ? " · " + q.sec : "") + "</span>"));
+  c.appendChild(el("div", "qh", "<span>" + (typeof num === "string" ? num : "Question " + num) + "</span><span class=\"tp\">" + TNAME[q.t] + (q.sec ? " · " + q.sec : "") + " <i class=\"lv lv" + q.d + "\">" + LVN[q.d] + "</i></span>"));
   c.appendChild(el("div", "qt", q.q));
   var fb = el("div", "fb"); fb.hidden = true;
   function finish(ok) {
@@ -2681,13 +3083,33 @@ $$(".readlist[data-read]").forEach(function (box) {
   });
 });
 
-/* Practice sets on each page */
-function fillPractice(box) {
-  var t = box.dataset.practice, n = +box.dataset.n || 8;
-  box.innerHTML = "";
-  pick(QB.filter(function (q) { return q.t === t; }), n).forEach(function (q, i) { box.appendChild(makeQ(q, i + 1)); });
+/* Practice sets on each page, with levels */
+function pool(t, d) { return QB.filter(function (q) { return q.t === t && q.d === d; }); }
+function pickLevel(t, l, n) {
+  if (l !== "climb") return pick(pool(t, +l), n);
+  var a = Math.ceil(n / 3), b = Math.ceil((n - a) / 2), c = n - a - b;
+  return pick(pool(t, 1), a).concat(pick(pool(t, 2), b), pick(pool(t, 3), c));
 }
-$$(".qset[data-practice]").forEach(fillPractice);
+function fillPractice(box) {
+  var t = box.dataset.practice, n = +box.dataset.n || 8, l = box.dataset.lvl || "climb";
+  box.innerHTML = "";
+  pickLevel(t, l, n).forEach(function (q, i) { box.appendChild(makeQ(q, i + 1)); });
+}
+$$(".qset[data-practice]").forEach(function (box) {
+  var t = box.dataset.practice, row = el("div", "chips lvchips");
+  [["climb", "Easy to hard"], ["1", "Easy"], ["2", "Medium"], ["3", "Hard"]].forEach(function (x) {
+    var b = el("button", "chip", x[1]); b.type = "button"; b.setAttribute("aria-pressed", x[0] === "climb" ? "true" : "false");
+    b.addEventListener("click", function () {
+      box.dataset.lvl = x[0];
+      $$(".chip", row).forEach(function (y) { y.setAttribute("aria-pressed", y === b ? "true" : "false"); });
+      fillPractice(box);
+    });
+    row.appendChild(b);
+  });
+  var full = el("a", "chip chiplink", "Full " + "practice →"); full.href = "#drill-" + t + "-climb"; row.appendChild(full);
+  box.parentNode.insertBefore(row, box);
+  fillPractice(box);
+});
 $$(".newset").forEach(function (b) { b.addEventListener("click", function () { var box = $(".qset[data-practice=\"" + b.dataset.for + "\"]"); fillPractice(box); window.scrollTo(0, window.scrollY + box.getBoundingClientRect().top - 90); }); });
 
 /* ---------- Mixed final quiz ---------- */
@@ -2738,6 +3160,181 @@ $$("#quizMode .chip").forEach(function (b) {
 });
 $("#quizNew").addEventListener("click", function () { newQuiz(); var l = $("#quizMode"); window.scrollTo(0, window.scrollY + l.getBoundingClientRect().top - 90); });
 newQuiz();
+
+/* ---------- Leveled practice page ---------- */
+var UNAME = { evo: "18.1 Evolution", pop: "19.1 Hardy-Weinberg", forces: "19.2 Drift, gene flow, mutation", select: "19.3 Kinds of selection", u1: "Unit 1: chemistry and cells", u2: "Unit 2: membranes and energy", u3: "Unit 3: division, genetics, DNA", lab: "Lab review" };
+var LSAY = { climb: "4 Easy, 4 Medium, then 4 Hard. Each part builds on the one before.", 1: "Warm up with the basics and the key words.", 2: "Two-step questions and the simpler math.", 3: "Exam level: scenarios, data, graphs and multi-step math. Take your time and write things out." };
+var BEST = load("susie-final-best", {});
+var dr = { u: null, l: null, qs: [], score: 0, done: 0 };
+function bestTxt(k) { var b = BEST[k]; return b ? b[0] + " of " + b[1] : ""; }
+function paintBest() {
+  $$(".ubest[data-best]").forEach(function (s) {
+    var u = s.dataset.best, t = "";
+    if (u === "mock") t = BEST.mock ? "Best: " + bestTxt("mock") : "";
+    else if (BEST[u + "-3"]) t = "· Hard best " + bestTxt(u + "-3");
+    else if (BEST[u + "-climb"]) t = "· best " + bestTxt(u + "-climb");
+    s.textContent = t;
+  });
+}
+function startDrill(u, l) {
+  dr.u = u; dr.l = l; dr.score = 0; dr.done = 0;
+  var last = ["evo", "pop", "forces", "select"].indexOf(u) >= 0;
+  $("#drKick").innerHTML = last ? "<b>Most likely</b> on your final" : "<b>Key ideas</b> on your final";
+  $("#drName").textContent = UNAME[u];
+  $("#drSay").textContent = LSAY[l];
+  $("#drLearn").href = "#" + u;
+  $$("#drLvl .chip").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l ? "true" : "false"); });
+  dr.qs = pickLevel(u, l, l === "climb" ? 12 : 10);
+  var list = $("#drList"); list.innerHTML = ""; var lastD = 0;
+  dr.qs.forEach(function (q, i) {
+    if (l === "climb" && q.d !== lastD) { lastD = q.d; list.appendChild(el("h3", "lvhead lv" + q.d, LVN[q.d])); }
+    list.appendChild(makeQ(q, i + 1, function (ok) { dr.done++; if (ok) dr.score++; drBar(); if (dr.done === dr.qs.length) drEnd(); }));
+  });
+  $("#drEnd").hidden = true; drBar();
+}
+function drBar() {
+  var n = dr.qs.length;
+  $("#drScore").textContent = dr.score;
+  $("#drCount").textContent = dr.done + " of " + n + " answered";
+  $("#drProg").style.width = (n ? dr.done / n * 100 : 0) + "%";
+}
+function drEnd() {
+  var n = dr.qs.length, pct = Math.round(dr.score / n * 100), k = dr.u + "-" + dr.l, nx = $("#drNext"), msg;
+  if (!BEST[k] || dr.score / n > BEST[k][0] / BEST[k][1]) { BEST[k] = [dr.score, n]; save("susie-final-best", BEST); }
+  $("#drEndScore").textContent = dr.score + " out of " + n + " (" + pct + "%)";
+  if (dr.l === "1" || dr.l === "2") {
+    var up = String(+dr.l + 1);
+    if (pct >= 70) { msg = "Nice. You're ready for " + LVN[up] + "."; nx.textContent = "Try " + LVN[up]; nx.href = "#drill-" + dr.u + "-" + up; }
+    else { msg = "Read the explanations on the ones you missed, then try a new set."; nx.textContent = "Learn this unit"; nx.href = "#" + dr.u; }
+  } else {
+    if (pct >= 80) { msg = "That's exam level. You've got this unit, mi amor."; nx.textContent = "Back to all units"; nx.href = "#plan"; }
+    else { msg = "Hard questions are supposed to be hard. Read every explanation you missed, then take a new set."; nx.textContent = "Learn this unit"; nx.href = "#" + dr.u; }
+  }
+  $("#drEndMsg").textContent = msg;
+  $("#drEnd").hidden = false;
+  setTimeout(function () { var e = $("#drEnd"); window.scrollTo({ top: window.scrollY + e.getBoundingClientRect().top - 90, behavior: "smooth" }); }, 200);
+}
+$$("#drLvl .chip").forEach(function (b) { b.addEventListener("click", function () { location.hash = "#drill-" + dr.u + "-" + b.dataset.l; }); });
+$("#drNew").addEventListener("click", function () { startDrill(dr.u, dr.l); var l = $("#drLvl"); window.scrollTo(0, window.scrollY + l.getBoundingClientRect().top - 90); });
+
+/* ---------- Mock final: exam mode, answers at the end ---------- */
+(function () {
+  var PLAN = { evo: 6, pop: 7, forces: 5, select: 6, u1: 4, u2: 4, u3: 5, lab: 3 }, MIN = 110;
+  var qs = [], ans = [], shorts = [], selfg = [], endAt = 0, tick = null, over = false;
+  function build() {
+    qs = [];
+    Object.keys(PLAN).forEach(function (t) {
+      var n = PLAN[t], h = Math.round(n * 0.7), got = pick(pool(t, 3), h);
+      got = got.concat(pick(pool(t, 2), n - got.length));
+      if (got.length < n) got = got.concat(pick(pool(t, 1), n - got.length));
+      qs = qs.concat(got);
+    });
+    qs = shuffle(qs); ans = qs.map(function () { return null; });
+    var hs = SHORT.filter(function (s) { return s.h; });
+    function one(ts) { return shuffle(hs.filter(function (s) { return ts.indexOf(s.t) >= 0; }))[0]; }
+    shorts = [one(["pop"])].concat(shuffle(hs.filter(function (s) { return ["evo", "forces", "select"].indexOf(s.t) >= 0; })).slice(0, 2), [one(["u2", "u3"])]).filter(Boolean);
+    selfg = shorts.map(function () { return null; });
+    var list = $("#mkList"); list.innerHTML = "";
+    qs.forEach(function (q, i) {
+      var c = el("div", "qc tc-" + q.t);
+      c.appendChild(el("div", "qh", "<span>Question " + (i + 1) + "</span><span class=\"tp\"></span>"));
+      c.appendChild(el("div", "qt", q.q));
+      if (q.ty === "fill") {
+        var inp = el("input"); inp.type = "text"; inp.autocomplete = "off"; inp.setAttribute("autocapitalize", "off"); inp.setAttribute("aria-label", "Your answer");
+        inp.addEventListener("input", function () { ans[i] = inp.value.trim() || null; count(); });
+        var row = el("div", "fillrow"); row.appendChild(inp); c.appendChild(row);
+      } else {
+        var opts = el("div", "opts");
+        shuffle(q.o.map(function (t, k) { return k; })).forEach(function (oi, k) {
+          var b = el("button", "opt", "<span class=\"l\">" + "ABCD"[k] + "</span><span>" + q.o[oi] + "</span>"); b.type = "button"; b.dataset.i = oi;
+          b.addEventListener("click", function () { if (over) return; ans[i] = oi; $$(".opt", opts).forEach(function (x) { x.classList.toggle("pick", x === b); }); count(); });
+          opts.appendChild(b);
+        });
+        c.appendChild(opts);
+      }
+      var fb = el("div", "fb"); fb.hidden = true; c.appendChild(fb);
+      list.appendChild(c);
+    });
+    var sl = $("#mkShort"); sl.innerHTML = "";
+    shorts.forEach(function (s, i) {
+      var c = el("div", "qc tc-" + s.t);
+      c.appendChild(el("div", "qh", "<span>Short answer " + (i + 1) + "</span><span class=\"tp\"></span>"));
+      c.appendChild(el("div", "qt", s.q));
+      var ta = el("textarea", "sa"); ta.rows = 5; ta.setAttribute("aria-label", "Your answer"); ta.placeholder = "Your answer";
+      c.appendChild(ta);
+      var m = el("div", "model", "<span class=\"lbl\">A full-credit answer</span><ul>" + s.m.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"); m.hidden = true;
+      var g = el("div", "wb selfg"); g.hidden = true;
+      [[1, "I hit the main points"], [0, "I missed some"]].forEach(function (x) {
+        var b = el("button", "chip", x[1]); b.type = "button"; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () { selfg[i] = x[0]; $$(".chip", g).forEach(function (y) { y.setAttribute("aria-pressed", y === b ? "true" : "false"); }); endText(); });
+        g.appendChild(b);
+      });
+      c.appendChild(m); c.appendChild(g); sl.appendChild(c);
+    });
+    count();
+  }
+  function count() { var n = ans.filter(function (a) { return a !== null; }).length; $("#mkCount").textContent = n + " of " + qs.length + " answered"; }
+  function fmt(ms) { var s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); s = s % 60; return h + ":" + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s; }
+  function paintTime() {
+    var left = endAt - Date.now();
+    $("#mkTime").textContent = fmt(left);
+    $("#mkBar").classList.toggle("warn", left < 10 * 60000);
+    if (left <= 0) turnIn(true);
+  }
+  function start() {
+    over = false; build();
+    $("#mkStartBox").hidden = true; $("#mkEnd").hidden = true; $("#mkBody").hidden = false; $("#mkBar").hidden = false;
+    $$("#mkTurn, #mkTurn2").forEach(function (b) { b.hidden = false; });
+    endAt = Date.now() + MIN * 60000; clearInterval(tick); tick = setInterval(paintTime, 1000); paintTime();
+    window.scrollTo(0, window.scrollY + $("#mkBody").getBoundingClientRect().top - 120);
+  }
+  var mcScore = 0, missBy = {};
+  function endText() {
+    var n = qs.length, pct = Math.round(mcScore / n * 100), sg = selfg.filter(function (x) { return x === 1; }).length;
+    $("#mkEndScore").textContent = mcScore + " out of " + n + " (" + pct + "%)";
+    $("#mkEndMsg").textContent = (pct >= 80 ? "That's a great score on a hard test. You're ready, mi amor." : pct >= 65 ? "Solid. Fix the units below and you'll be in great shape." : "This one is meant to be tough. Go over every miss, then practice the units below on Hard.") +
+      " Short answers: " + (selfg.some(function (x) { return x !== null; }) ? sg + " of " + shorts.length + " hit the main points." : "check yours against the models below.");
+  }
+  function turnIn(timeUp) {
+    if (over) return;
+    if (!timeUp) {
+      var left = ans.filter(function (a) { return a === null; }).length;
+      if (left && !window.confirm(left + " questions are still blank. Turn it in anyway?")) return;
+    }
+    over = true; clearInterval(tick); $("#mkBar").hidden = true;
+    mcScore = 0; missBy = {};
+    $$("#mkList .qc").forEach(function (c, i) {
+      var q = qs[i], ok;
+      if (q.ty === "fill") { var inp = $("input", c); inp.disabled = true; ok = ans[i] !== null && fillRight(ans[i], q.a); inp.style.boxShadow = "inset 0 0 0 1.5px var(" + (ok ? "--c-green" : "--c-red") + ")"; }
+      else {
+        ok = ans[i] === q.a;
+        $$(".opt", c).forEach(function (b) { b.disabled = true; var oi = +b.dataset.i; if (oi === q.a) b.classList.add("right"); else if (oi === ans[i]) b.classList.add("wrong"); });
+      }
+      if (ok) mcScore++; else missBy[q.t] = (missBy[q.t] || 0) + 1;
+      $(".tp", c).innerHTML = TNAME[q.t] + " <i class=\"lv lv" + q.d + "\">" + LVN[q.d] + "</i>";
+      var fb = $(".fb", c);
+      fb.innerHTML = (ok ? "<b class=\"ok\">Right.</b> " : (ans[i] === null ? "<b class=\"no\">Left blank.</b> " : "<b class=\"no\">Not quite.</b> ")) + q.w + (q.ty === "fill" && !ok ? " <br>Answer: <b>" + q.a[0] + "</b>" : "");
+      fb.hidden = false; SEEN[q.id] = 1;
+    });
+    save("susie-final-seen", SEEN);
+    $$("#mkShort .qc").forEach(function (c, i) { $(".tp", c).textContent = TNAME[shorts[i].t]; $(".model", c).hidden = false; $(".selfg", c).hidden = false; $("textarea", c).readOnly = true; });
+    $$("#mkTurn, #mkTurn2").forEach(function (b) { b.hidden = true; });
+    var ul = $("#mkEndMiss"); ul.innerHTML = "";
+    Object.keys(missBy).sort(function (a, b) { return missBy[b] - missBy[a]; }).forEach(function (t) {
+      ul.appendChild(el("li", "", "<a href=\"#drill-" + t + "-3\">" + UNAME[t] + "</a>: missed " + missBy[t] + ". Tap to practice it on Hard."));
+    });
+    endText();
+    if (!BEST.mock || mcScore / qs.length > BEST.mock[0] / BEST.mock[1]) { BEST.mock = [mcScore, qs.length]; save("susie-final-best", BEST); }
+    DONE.mock = true; save("susie-final-done", DONE); paintDone();
+    var end = $("#mkEnd"); end.hidden = false; $("#mkBody").parentNode.insertBefore(end, $("#mkBody"));
+    if (timeUp) $("#mkEndMsg").textContent = "Time's up. " + $("#mkEndMsg").textContent;
+    window.scrollTo(0, window.scrollY + end.getBoundingClientRect().top - 90);
+  }
+  $("#mkStart").addEventListener("click", start);
+  $("#mkTurn").addEventListener("click", function () { turnIn(false); });
+  $("#mkTurn2").addEventListener("click", function () { turnIn(false); });
+  $("#mkAgain").addEventListener("click", function () { $("#mkEnd").hidden = true; $("#mkBody").hidden = true; $("#mkStartBox").hidden = false; window.scrollTo(0, 0); });
+})();
 
 /* ---------- Microscope zoom ---------- */
 (function () {
