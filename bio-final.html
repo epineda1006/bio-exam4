@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Bio Final">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Bio Final</title>
-<script>(function(){var r=document.documentElement;r.classList.add("js");try{var t=JSON.parse(localStorage.getItem("susie-bio-theme"));if(t==="light"||t==="dark")r.dataset.theme=t;}catch(e){}var h=(location.hash||"#plan").slice(1).split("-")[0];var m={plan:"home",u1:"review",u2:"review",u3:"review",lab:"review",cards:"quiz",cheat:"home",mock:"quiz",drill:"quiz"};r.dataset.sec=m[h]||h;})();</script>
+<script>(function(){var r=document.documentElement;r.classList.add("js");try{var t=JSON.parse(localStorage.getItem("susie-bio-theme"));if(t==="light"||t==="dark")r.dataset.theme=t;}catch(e){}var h=(location.hash||"#plan").slice(1).split("-")[0];var m={plan:"home",u1:"review",u2:"review",u3:"review",lab:"review",bt:"review",cards:"quiz",cheat:"home",mock:"quiz",drill:"quiz"};r.dataset.sec=m[h]||h;})();</script>
 <style>
 /* ===== Tokens, matched to Susie's Pathology Lab. Dark is the base (true black, white text, caramel accent); light is a soft pink with a cocoa accent. ===== */
 :root {
@@ -970,7 +970,7 @@ details.rvok[open] { display: grid; gap: 10px; }
   </div>
   <div class="sect gut">
     <div class="kicker">Most likely on your final</div>
-    <h2 class="big">The last unit: start here</h2>
+    <h2 class="big">The last unit plus chapter 17: start here</h2>
     <ul class="units">
       <li class="ucard tc-evo" data-u="evo">
         <a class="uhead" href="#evo"><span class="un">18.1</span><span class="ut"><b>Evolution and drug resistance</b><small>Natural selection, evidence, antibiotics</small></span><span class="tag hard">Most likely</span></a>
@@ -1004,7 +1004,23 @@ details.rvok[open] { display: grid; gap: 10px; }
         </div>
         <a class="uclimb" href="#drill-select-climb">Easy to hard in one go <span class="ubest" data-best="select"></span></a>
       </li>
+      <li class="ucard tc-bt" data-u="bt">
+        <a class="uhead" href="#bt"><span class="un">Ch. 17</span><span class="ut"><b>Biotech and genomics</b><small>PCR, gels, cloning, maps, sequencing</small></span><span class="tag hard">Key chapter</span></a>
+        <div class="ulv">
+          <a class="ulearn" href="#bt">Learn</a>
+          <a class="lvb lv1" href="#drill-bt-1">Easy</a><a class="lvb lv2" href="#drill-bt-2">Medium</a><a class="lvb lv3" href="#drill-bt-3">Hard</a>
+        </div>
+        <a class="uclimb" href="#drill-bt-climb">Easy to hard in one go <span class="ubest" data-best="bt"></span></a>
+      </li>
     </ul>
+    <div class="kicker" style="margin-top:22px">Chapters the last unit builds on</div>
+    <p class="lede" style="font-size:15px;margin-top:4px">Evolution runs on these. Skim each one if you have time.</p>
+    <div class="morerow">
+      <a class="pill ghost" href="#sec-11-1">11.1 Meiosis</a>
+      <a class="pill ghost" href="#sec-12-3">12.3 Laws of inheritance</a>
+      <a class="pill ghost" href="#sec-13-1">13.1 Linkage</a>
+      <a class="pill ghost" href="#sec-14-6">14.6 Mutations</a>
+    </div>
   </div>
   <div class="sect gut">
     <div class="kicker">Also on the final</div>
@@ -1048,7 +1064,7 @@ details.rvok[open] { display: grid; gap: 10px; }
     <a class="mockcard" href="#mock">
       <span class="kicker">When you're ready</span>
       <b>Mock final</b>
-      <span>Hard, timed 1 hr 50 min like the real one. 40 multiple choice and 4 short answers. Answers show when you turn it in.</span>
+      <span>Hard, timed 1 hr 50 min like the real one. 40 multiple choice and 5 short answers. Answers show when you turn it in.</span>
       <span class="ubest" data-best="mock"></span>
     </a>
     <div class="morerow">
@@ -1068,6 +1084,7 @@ details.rvok[open] { display: grid; gap: 10px; }
       <li data-k="pop"><div><b>19.1 Hardy-Weinberg math</b><span>About 45 min. Reading guide, then every worked problem.</span></div><a href="#pop">Open</a></li>
       <li data-k="forces"><div><b>19.2 Drift, gene flow, mutation, mating</b><span>About 30 min. Play with the drift simulator.</span></div><a href="#forces">Open</a></li>
       <li data-k="select"><div><b>19.3 Types of selection</b><span>About 30 min. Learn the 3 curve shapes.</span></div><a href="#select">Open</a></li>
+      <li data-k="bt"><div><b>Chapter 17 biotech and genomics</b><span>About 40 min. PCR, gels, cloning, maps, sequencing.</span></div><a href="#bt">Open</a></li>
       <li data-k="review"><div><b>Semester review, units 1 to 3</b><span>About 75 min. Skim every section card, then practice.</span></div><a href="#review">Open</a></li>
       <li data-k="lab"><div><b>Lab review</b><span>About 30 min. Labs are on the final too.</span></div><a href="#lab">Open</a></li>
       <li data-k="cards"><div><b>Flashcards for 18 and 19</b><span>About 15 min. Say each word out loud.</span></div><a href="#cards">Open</a></li>
@@ -1639,6 +1656,7 @@ details.rvok[open] { display: grid; gap: 10px; }
       <li><div><b>Unit 1: Life, chemistry, molecules, cells</b><span>Chapters 1 to 4. Water, the 4 macromolecules, organelles.</span></div><a href="#u1">Open</a></li>
       <li><div><b>Unit 2: Membranes and energy</b><span>Chapters 5 to 8. Transport, enzymes, respiration, photosynthesis.</span></div><a href="#u2">Open</a></li>
       <li><div><b>Unit 3: Division, genetics, DNA, biotech</b><span>Chapters 9 to 17. Mitosis, meiosis, Mendel, DNA to protein, PCR.</span></div><a href="#u3">Open</a></li>
+      <li><div><b>Chapter 17: biotech and genomics</b><span>Its own full lesson. PCR, gels, cloning, mapping, sequencing.</span></div><a href="#bt">Open</a></li>
       <li><div><b>Lab review</b><span>Every lab from the syllabus. Microscopes, food tests, osmosis, enzymes, mitosis, gels.</span></div><a href="#lab">Open</a></li>
     </ol>
     <div class="note trick"><span class="lbl">How the semester connects to evolution</span><p>DNA (unit 3) mutates, making new <b>alleles</b>. Meiosis shuffles them into <b>variation</b>. Proteins built from them change how cells use <b>energy</b> and build <b>molecules</b> (units 1 and 2). Natural selection then picks which alleles get passed on. That's the whole course in one chain.</p></div>
@@ -1890,7 +1908,7 @@ details.rvok[open] { display: grid; gap: 10px; }
       <li><b>CRISPR</b><div><p>Guide RNA leads Cas9 to cut a chosen spot in DNA to edit a gene.</p></div></li>
     </ul>
     <div class="note"><span class="lbl">Ties to the final</span><p>Using ampicillin to pick plasmid bacteria in your lab is artificial selection, the same thing as drug resistance in 18.1.</p></div>
-    <a href="bio.html#biotech">Full lesson: Biotech</a>
+    <a href="#bt">Full lesson: chapter 17</a>
   </div>
 
   <div class="sect gut">
@@ -1912,6 +1930,247 @@ details.rvok[open] { display: grid; gap: 10px; }
     <div class="wb" style="margin-top:14px"><button class="pill ghost newset" type="button" data-for="u3">Give me a new set</button></div>
   </div>
   <div class="endrow gut" style="margin-top:0"><button class="done-btn" type="button" data-done="u3" aria-pressed="false">I've got unit 3</button><a class="nextlink" href="#lab">Next<b>Lab review</b></a></div>
+</section>
+
+<!-- ================= CHAPTER 17: BIOTECH AND GENOMICS ================= -->
+<section class="page" id="bt" data-sec="review" hidden>
+  <div class="hero gut">
+    <div class="kicker fade"><b>Chapter 17</b> Biotechnology and genomics</div>
+    <h1 class="giant fade" style="--d:.08s">Biotech: copy, cut, sort and read DNA</h1>
+    <p class="lede fade" style="--d:.16s">Scientists have a small toolkit for DNA. Learn what each tool does, then how they're used together: PCR, gels, cloning, genome maps, sequencing and what genomics is good for.</p>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Read it</div>
+    <h2 class="big">Your reading for chapter 17</h2>
+    <p class="lede">Four sections from week 15. Tap one for the short version, the exact page in your book and a quick check.</p>
+    <div class="readlist" data-unit="bt"></div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Part 1 <span class="tag hard">Key idea</span></div>
+    <h2 class="big">The toolkit</h2>
+    <div class="start"><span class="lbl">Start here</span><p><b>In everyday words:</b> Biotech is using cells' own DNA tools in a test tube. Every method in this chapter is a few of these tools used in a row.</p><p><b>Picture it:</b> A craft table with scissors, glue, a copy machine and a sorting sieve. You cut a paper strip, glue it into a booklet, copy it a thousand times and sort the scraps by size.</p><p><b>Book word:</b> <b>Biotechnology</b>, using living things or their parts to make useful products.</p></div>
+    <ul class="rows">
+      <li><b>Restriction enzyme = scissors</b><div><p>Cuts DNA at one exact short sequence, usually a <b>palindrome</b> (reads the same backward on the other strand), like <b>EcoRI</b> at GAATTC. Many leave single-stranded <b>sticky ends</b>. Bacteria use them to chop up virus DNA.</p></div></li>
+      <li><b>DNA ligase = glue</b><div><p>Seals pieces of DNA together by bonding the sugar-phosphate backbone.</p></div></li>
+      <li><b>Plasmid = delivery truck</b><div><p>A small circle of extra DNA in bacteria. It copies itself in the cell, so a gene put in it gets copied too.</p></div></li>
+      <li><b>DNA polymerase = copier</b><div><p>Builds a new strand matching a template. PCR uses <b>Taq</b>, a heat-proof one from a hot-spring bacterium.</p></div></li>
+      <li><b>Primer = start flag</b><div><p>A short piece of DNA that pairs with the template and tells polymerase where to start.</p></div></li>
+      <li><b>Probe = search tool</b><div><p>A labeled single strand that sticks to its matching sequence, so you can find one gene among many.</p></div></li>
+      <li><b>Gel = sorting sieve</b><div><p>Sorts DNA pieces by <b>size</b>.</p></div></li>
+      <li><b>Reverse transcriptase</b><div><p>Copies RNA back into DNA. The copy is <b>cDNA</b> (complementary DNA).</p></div></li>
+    </ul>
+    <div class="note trick"><span class="lbl">Memory trick</span><p>Scissors, glue, truck, copier: <b>restriction enzyme, ligase, plasmid, polymerase</b>. If a question asks "which tool", picture the craft table.</p></div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Part 2 <span class="tag hard">On the test</span></div>
+    <h2 class="big">Getting DNA out and sorting it on a gel</h2>
+    <ul class="rows">
+      <li><b>Getting DNA out</b><div><p>Break the cells open with <b>detergent</b>, remove the proteins (enzymes) and RNA, then add <b>cold alcohol</b> so the DNA clumps into white strands.</p></div></li>
+      <li><b>Gel electrophoresis</b><div><p>Load DNA into wells, turn on the electricity. DNA is <b>negative</b> because of its <b>phosphate</b> backbone, so it moves toward the <b>positive</b> end. The gel is a mesh, so <b>small pieces travel farthest</b>.</p></div></li>
+      <li><b>The ladder</b><div><p>A lane of pieces with known sizes. Compare a band's position to the ladder to read its size in base pairs (bp).</p></div></li>
+      <li><b>Blots and probes</b><div><p>Move the bands onto a sheet, then use a probe to find one sequence. <b>Southern</b> blot finds DNA, <b>Northern</b> finds RNA, <b>Western</b> finds protein.</p></div></li>
+    </ul>
+    <figure class="fig narrow">
+      <svg class="gel" viewBox="0 0 340 230" role="img" aria-label="Gel with a ladder and two samples. Small pieces travel farthest toward the positive end.">
+        <rect x="40" y="14" width="250" height="200" rx="10" class="gel-bg"/>
+        <text x="20" y="34" class="gel-t">−</text><text x="18" y="208" class="gel-t">+</text>
+        <g class="gel-well"><rect x="62" y="22" width="44" height="8" rx="2"/><rect x="143" y="22" width="44" height="8" rx="2"/><rect x="224" y="22" width="44" height="8" rx="2"/></g>
+        <g class="gel-band"><rect x="62" y="58" width="44" height="5" rx="2"/><rect x="62" y="88" width="44" height="5" rx="2"/><rect x="62" y="120" width="44" height="5" rx="2"/><rect x="62" y="152" width="44" height="5" rx="2"/><rect x="62" y="186" width="44" height="5" rx="2"/>
+          <rect x="143" y="74" width="44" height="5" rx="2"/><rect x="143" y="170" width="44" height="5" rx="2"/><rect x="224" y="104" width="44" height="5" rx="2"/></g>
+        <text x="84" y="226" class="gel-s" text-anchor="middle">Ladder</text><text x="165" y="226" class="gel-s" text-anchor="middle">Sample 1</text><text x="246" y="226" class="gel-s" text-anchor="middle">Sample 2</text>
+        <path d="M312 40 V190" class="gel-arrow"/><path d="M306 182 L312 192 L318 182" class="gel-arrow"/>
+        <text x="324" y="120" class="gel-s" transform="rotate(90 324 120)" text-anchor="middle">DNA moves</text>
+      </svg>
+      <figcaption>Wells at the top (negative). Bands near the bottom are the smallest pieces. Sample 1 was cut into 2 pieces, sample 2 into 1.</figcaption>
+    </figure>
+    <div class="note trick"><span class="lbl">Memory trick</span><p>"<b>Run to red</b>": DNA runs to the red (+) end. <b>SNoW DRoP</b>: Southern DNA, Northern RNA, Western Protein.</p></div>
+    <div class="wp">
+      <div class="wq"><small>Worked problem 1 &middot; reading a gel</small>Crime scene DNA is cut with one restriction enzyme and gives bands at 900 and 300 bp. Suspect A gives 900 and 300. Suspect B gives 1,200. Which suspect matches, and why does B have only one band?</div>
+      <ol>
+        <li><span class="s">Compare the bands lane by lane.</span><span class="w">A match means every band lines up at the same size.</span></li>
+        <li><span class="s">Suspect A: 900 and 300 = the crime scene.</span><span class="w">Same pieces from the same enzyme means the same sequence at those cut sites.</span></li>
+        <li><span class="s">Suspect B: one 1,200 piece.</span><span class="w">900 + 300 = 1,200. B's DNA is the same length but is missing the cut site in the middle, so the enzyme never cut it.</span></li>
+        <li><span class="s">The 300 band ran farthest.</span><span class="w">Smaller pieces slip through the gel faster.</span></li>
+      </ol>
+      <div class="ans" hidden>Suspect A matches. B lacks the cut site, so its DNA stays as one 1,200 bp piece.</div>
+      <div class="wb"><button class="pill wnext" type="button">Next step</button><button class="pill ghost wall" type="button">Show all</button></div>
+    </div>
+    <div class="note warn"><span class="lbl">Careful on the test</span><p>Distance on a gel is about <b>size</b>, not charge. All DNA has the same charge per base, so size is the only thing that decides how far it goes.</p></div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Part 3 <span class="tag hard">On the test</span></div>
+    <h2 class="big">PCR: a copy machine for DNA</h2>
+    <div class="start"><span class="lbl">Start here</span><p><b>In everyday words:</b> PCR takes one tiny piece of DNA and makes billions of copies in a couple of hours, so you have enough to study.</p><p><b>Picture it:</b> A copy machine where every copy also becomes an original. 1 page, then 2, 4, 8, 16. It doubles each round.</p><p><b>Book word:</b> <b>Polymerase chain reaction</b>. One round of heating and cooling is a <b>cycle</b>.</p></div>
+    <ul class="rows">
+      <li><b>1. Denature, about 95°C</b><div><p>Heat breaks the hydrogen bonds, so the two strands come apart.</p></div></li>
+      <li><b>2. Anneal, about 50 to 65°C</b><div><p>Cool it down so the two <b>primers</b> stick to their matching spots on each strand. The primers choose which piece gets copied.</p></div></li>
+      <li><b>3. Extend, about 72°C</b><div><p><b>Taq polymerase</b> adds nucleotides (dNTPs) after each primer to build the new strands.</p></div></li>
+      <li><b>What goes in the tube</b><div><p>The template DNA, two primers, the four DNA nucleotides, Taq polymerase and a buffer.</p></div></li>
+      <li><b>What it's used for</b><div><p>Crime scenes, testing for an infection, paternity tests, studying old or tiny samples, and getting a gene ready to clone.</p></div></li>
+    </ul>
+    <div class="note trick"><span class="lbl">Memory trick</span><p>"<b>Melt, Mate, Make</b>": melt the strands, primers mate on, Taq makes the copy. Temperatures go <b>Hot, Cool, Warm</b>.</p></div>
+    <div class="note"><span class="lbl">PCR math</span><p>Copies double every cycle: <b>copies = start × 2<sup>cycles</sup></b>. 10 cycles is about 1,000 times more. 20 cycles is about 1 million times. 30 cycles is about 1 billion times.</p></div>
+    <div class="wp">
+      <div class="wq"><small>Worked problem 2 &middot; PCR math</small>You start with 3 copies of a gene and run 6 cycles. How many copies do you have?</div>
+      <ol>
+        <li><span class="s">copies = start × 2<sup>cycles</sup></span><span class="w">Each cycle every copy is used as a template, so the number doubles.</span></li>
+        <li><span class="s">2<sup>6</sup> = 2 × 2 × 2 × 2 × 2 × 2 = 64</span><span class="w">One 2 for each cycle.</span></li>
+        <li><span class="s">3 × 64 = 192 copies</span><span class="w">Multiply by how many you started with.</span></li>
+      </ol>
+      <div class="ans" hidden>192 copies.</div>
+      <div class="wb"><button class="pill wnext" type="button">Next step</button><button class="pill ghost wall" type="button">Show all</button></div>
+    </div>
+    <div class="tool tc-review">
+      <span class="lbl">Try it</span>
+      <div class="tt">PCR copy counter</div>
+      <p class="ts">Type how many copies you start with and how many cycles you run. It shows the math and every doubling.</p>
+      <div class="hwin">
+        <label>Start copies<input id="pcrStart" type="number" inputmode="numeric" min="1" value="1"></label>
+        <label>Cycles<input id="pcrCyc" type="number" inputmode="numeric" min="0" max="40" value="10"></label>
+      </div>
+      <ol class="hwout" id="pcrOut"></ol>
+    </div>
+    <div class="note warn"><span class="lbl">Careful on the test</span><p>Normal DNA polymerase would be destroyed at 95°C every cycle. That's the whole reason PCR uses <b>Taq</b>.</p></div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Part 4 <span class="tag hard">On the test</span></div>
+    <h2 class="big">Cloning a gene into bacteria</h2>
+    <div class="start"><span class="lbl">Start here</span><p><b>In everyday words:</b> Put a human gene into bacteria, and the bacteria copy it, and can even make its protein, every time they divide.</p><p><b>Picture it:</b> Cut a gene out like a sticker, paste it into a plasmid, slip the plasmid into bacteria, then keep only the bacteria that took it.</p><p><b>Book word:</b> <b>Molecular cloning</b>. The gene plus plasmid is <b>recombinant DNA</b>.</p></div>
+    <ul class="rows">
+      <li><b>1. Cut</b><div><p>Cut the gene and the plasmid with the <b>same restriction enzyme</b>, so they have matching sticky ends.</p></div></li>
+      <li><b>2. Paste</b><div><p>Mix them. The sticky ends pair up, and <b>DNA ligase</b> seals them. Now it's recombinant DNA.</p></div></li>
+      <li><b>3. Put in</b><div><p>Bacteria take up the plasmid. This is <b>transformation</b>.</p></div></li>
+      <li><b>4. Pick, part 1</b><div><p>Grow them on an <b>antibiotic</b> like ampicillin. The plasmid carries a resistance gene, so only bacteria that took a plasmid survive.</p></div></li>
+      <li><b>5. Pick, part 2: blue-white</b><div><p>The gene is pasted into the middle of the plasmid's <b>lacZ</b> gene. Colonies with an empty plasmid make working lacZ and turn <b>blue</b>. Colonies with your gene have a broken lacZ and stay <b>white</b>. Pick the white ones.</p></div></li>
+    </ul>
+    <div class="note warn"><span class="lbl">Careful on the test</span><p>To clone a human gene so bacteria make its protein, start from its <b>mRNA</b> and use <b>reverse transcriptase</b> to make <b>cDNA</b>. Bacteria can't cut out introns, and cDNA has none.</p></div>
+    <div class="note trick"><span class="lbl">Memory trick</span><p><b>Cut, Paste, Put in, Pick.</b> Blue = "<b>B</b>oring, <b>B</b>lank plasmid". White = "<b>W</b>inner, <b>W</b>ith the gene".</p></div>
+    <ul class="rows" style="margin-top:18px">
+      <li><b>Reproductive cloning</b><div><p>Making a whole new animal with the same DNA. <b>Dolly the sheep</b> was made by <b>somatic cell nuclear transfer</b>: take the nucleus from a body cell, put it in an egg whose nucleus was removed, let it grow into an embryo, and put that into a surrogate mother.</p></div></li>
+    </ul>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Part 5</div>
+    <h2 class="big">Genetic engineering and what it's used for</h2>
+    <ul class="rows">
+      <li><b>GMO</b><div><p>A genetically modified organism: its DNA was changed on purpose. <b>Transgenic</b> means it has a gene from a <b>different species</b>.</p></div></li>
+      <li><b>Medicine from bacteria</b><div><p>Bacteria with the human gene make human <b>insulin</b> and other proteins (like growth hormone), and biotech is used to make vaccines and antibiotics.</p></div></li>
+      <li><b>Transgenic plants</b><div><p>Many are made with <b>Agrobacterium tumefaciens</b>, a bacterium whose <b>Ti plasmid</b> naturally moves DNA into plant cells. <b>Bt crops</b> carry a bacterial gene for a toxin that kills insect pests. The <b>Flavr Savr</b> tomato was made to ripen without going soft as fast.</p></div></li>
+      <li><b>Transgenic animals</b><div><p>Animals given a foreign gene, for example to make a human protein in their milk, or mice used to study a human disease.</p></div></li>
+      <li><b>Gene therapy</b><div><p>Delivering a working gene into a patient's cells to treat a genetic disease, often using a harmless <b>virus</b> as the carrier.</p></div></li>
+      <li><b>Forward vs. reverse genetics</b><div><p><b>Forward</b>: start with a trait, find the gene. <b>Reverse</b>: start with a gene, change or knock it out, and see what happens to the trait. A <b>knockout</b> mouse has one gene turned off on purpose.</p></div></li>
+      <li><b>CRISPR</b><div><p>A newer editing tool. A guide RNA leads the Cas9 enzyme to cut one chosen spot so the gene can be changed.</p></div></li>
+    </ul>
+    <div class="note trick"><span class="lbl">Memory trick</span><p><b>TRANS</b>genic = a gene that <b>TRANS</b>ferred from another species. <b>Ti</b> plasmid = "<b>T</b>umor <b>i</b>nducing", the bacterium's way into plants.</p></div>
+    <div class="note"><span class="lbl">Ties to the final</span><p>Growing bacteria on ampicillin so only plasmid carriers survive is <b>selection</b>, the same idea as antibiotic resistance in 18.1.</p></div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Part 6 <span class="tag hard">Has math</span></div>
+    <h2 class="big">Mapping genomes (17.2)</h2>
+    <div class="start"><span class="lbl">Start here</span><p><b>In everyday words:</b> A genome map shows where genes are on a chromosome, like a road map shows where towns are.</p><p><b>Picture it:</b> Two kinds of map. One measures how often two towns end up on different trips (genetic map). The other uses a ruler (physical map).</p><p><b>Book word:</b> <b>Genetic (linkage) map</b> and <b>physical map</b>.</p></div>
+    <ul class="rows">
+      <li><b>Genetic (linkage) map</b><div><p>Built from <b>recombination frequency</b>: how often crossing over separates two genes. Genes far apart get separated more often. <b>1% recombination = 1 map unit</b> (1 centimorgan, cM). It uses <b>genetic markers</b>, DNA spots that differ between people.</p></div></li>
+      <li><b>Physical map</b><div><p>The real distance in <b>base pairs</b>. Three kinds, from least to most detail: <b>cytogenetic</b> (stained chromosome bands under a microscope), <b>radiation hybrid</b>, and the <b>sequence map</b> (every letter).</p></div></li>
+      <li><b>Why the two don't match exactly</b><div><p>Crossing over happens more in some places than others. Gene <b>order</b> is the same on both maps, but the <b>spacing</b> can differ.</p></div></li>
+    </ul>
+    <div class="note trick"><span class="lbl">Memory trick</span><p>Genetic map = how often genes <b>split up</b>. Physical map = a <b>ruler</b>.</p></div>
+    <div class="wp">
+      <div class="wq"><small>Worked problem 3 &middot; map units</small>Genes A and B: 1,000 offspring, 120 are recombinant. Genes B and C: 50 recombinant out of 1,000. Genes A and C: 70 out of 1,000. How far apart are A and B, and what is the gene order?</div>
+      <ol>
+        <li><span class="s">A to B = 120 ÷ 1,000 = 12% = 12 map units</span><span class="w">Recombination frequency = recombinants ÷ total. 1% = 1 map unit.</span></li>
+        <li><span class="s">B to C = 5 map units. A to C = 7 map units.</span><span class="w">Same formula for each pair.</span></li>
+        <li><span class="s">7 + 5 = 12, so C is between A and B.</span><span class="w">The two biggest-apart genes go on the ends. The two short distances add up to the long one.</span></li>
+        <li><span class="s">Order: A — C — B</span><span class="w">A to C is 7, C to B is 5, A to B is 12.</span></li>
+      </ol>
+      <div class="ans" hidden>A and B are 12 map units apart. The order is A, C, B.</div>
+      <div class="wb"><button class="pill wnext" type="button">Next step</button><button class="pill ghost wall" type="button">Show all</button></div>
+    </div>
+    <div class="tool tc-review">
+      <span class="lbl">Try it</span>
+      <div class="tt">Map distance calculator</div>
+      <p class="ts">Type the recombinant offspring and the total. It turns it into map units, with the why.</p>
+      <div class="hwin">
+        <label>Recombinant<input id="mapRec" type="number" inputmode="numeric" min="0" value="120"></label>
+        <label>Total offspring<input id="mapTot" type="number" inputmode="numeric" min="1" value="1000"></label>
+      </div>
+      <ol class="hwout" id="mapOut"></ol>
+    </div>
+    <div class="note warn"><span class="lbl">Careful on the test</span><p>Recombination can never go above <b>50%</b>. Two genes at 50% act like they're on different chromosomes (unlinked).</p></div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Part 7 <span class="tag hard">On the test</span></div>
+    <h2 class="big">Sequencing: reading every letter (17.3)</h2>
+    <div class="start"><span class="lbl">Start here</span><p><b>In everyday words:</b> Sequencing reads the exact order of A, T, C and G in DNA.</p><p><b>Picture it:</b> Copy a sentence many times, but stop each copy at a random letter and color that last letter. Line the copies up from shortest to longest and read the colors.</p><p><b>Book word:</b> <b>Sanger sequencing</b>, also called <b>chain termination</b>.</p></div>
+    <ul class="rows">
+      <li><b>Sanger sequencing</b><div><p>Copy the DNA with normal nucleotides plus a few <b>ddNTPs</b> (dideoxynucleotides). A ddNTP has <b>no 3' OH</b>, so nothing can attach after it and the copy stops. Each of the 4 ddNTPs has its own <b>fluorescent color</b>.</p></div></li>
+      <li><b>Reading it</b><div><p>Sort the stopped pieces by <b>size</b> (a gel or a thin tube). Read the color at the end of each, <b>shortest to longest</b>. That's the sequence of the new strand, 5' to 3'.</p></div></li>
+      <li><b>Whole-genome shotgun</b><div><p>Chop the genome into random <b>overlapping</b> pieces, sequence them all, then let computers line up the overlaps, like a puzzle.</p></div></li>
+      <li><b>Next-generation sequencing</b><div><p>Machines read <b>millions</b> of pieces at the same time. Much faster and cheaper than Sanger.</p></div></li>
+      <li><b>Human Genome Project</b><div><p>Sequenced the whole human genome, finished in 2003. <b>Model organisms</b> (like E. coli, yeast, fruit flies, mice) were sequenced too, because they're easy to study and share many genes with us.</p></div></li>
+    </ul>
+    <div class="note trick"><span class="lbl">Memory trick</span><p><b>DI</b>deoxy = <b>DI</b>e: the chain dies there. No 3' OH, no next letter.</p></div>
+    <div class="wp">
+      <div class="wq"><small>Worked problem 4 &middot; reading Sanger</small>The stopped pieces and their last letters are: 4 bases ends in T, 1 base ends in A, 3 bases ends in C, 2 bases ends in G, 5 bases ends in A. What is the sequence?</div>
+      <ol>
+        <li><span class="s">Sort by length: 1, 2, 3, 4, 5</span><span class="w">The shortest piece stopped at the first letter after the primer.</span></li>
+        <li><span class="s">Read the last letter of each: A, G, C, T, A</span><span class="w">Each piece's last letter is the ddNTP that stopped it.</span></li>
+        <li><span class="s">Sequence: 5' AGCTA 3'</span><span class="w">Shortest to longest reads the new strand from 5' to 3'.</span></li>
+      </ol>
+      <div class="ans" hidden>AGCTA</div>
+      <div class="wb"><button class="pill wnext" type="button">Next step</button><button class="pill ghost wall" type="button">Show all</button></div>
+    </div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Part 8</div>
+    <h2 class="big">Applying genomics (17.4)</h2>
+    <ul class="rows">
+      <li><b>Genomics</b><div><p>Studying a whole genome at once, not one gene at a time.</p></div></li>
+      <li><b>Predicting disease risk</b><div><p>Testing genes like <b>BRCA1 and BRCA2</b> shows a higher risk of breast and ovarian cancer, so a person can get checked earlier. A risk is not a diagnosis.</p></div></li>
+      <li><b>Pharmacogenomics</b><div><p>Choosing a drug or dose that fits a person's genes, to make it work better with fewer side effects. (Also called toxicogenomics when it's about how genes affect drug toxicity.)</p></div></li>
+      <li><b>Metagenomics</b><div><p>Sequencing the DNA of a <b>whole community</b> of microbes at once, from soil, ocean water or your gut, without growing each one in a lab.</p></div></li>
+      <li><b>Microbial genomics and biofuels</b><div><p>Studying microbes' genes to find ones that break down plant material, to help make fuels like ethanol.</p></div></li>
+      <li><b>Mitochondrial genomics</b><div><p>Mitochondrial DNA comes only from <b>mom</b>, and there are many copies per cell. It's used to trace ancestry and in forensics.</p></div></li>
+      <li><b>Agriculture</b><div><p>Finding genes for traits like drought resistance to breed or engineer better crops.</p></div></li>
+      <li><b>Concerns</b><div><p>Genetic privacy: who gets to see your results, like an insurer or employer. Some people worry about GMOs and about cloning.</p></div></li>
+    </ul>
+    <div class="note trick"><span class="lbl">Memory trick</span><p><b>PHARM</b>acogenomics = your genes at the <b>PHARM</b>acy. <b>META</b>genomics = the whole crowd's DNA at once.</p></div>
+    <div class="note"><span class="lbl">Ties to the final</span><p>Comparing DNA sequences between species is the <b>molecular evidence</b> for evolution in 18.1. Sequencing whole genomes is what makes that possible.</p></div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Before the test</div>
+    <h2 class="big">Which tool for which job?</h2>
+    <ul class="rows">
+      <li><b>Need more copies of a DNA piece</b><div><p>PCR.</p></div></li>
+      <li><b>Need to know the sizes of DNA pieces</b><div><p>Gel electrophoresis with a ladder.</p></div></li>
+      <li><b>Need bacteria to make a human protein</b><div><p>Make cDNA, clone it into a plasmid, transform bacteria, select.</p></div></li>
+      <li><b>Need the exact letters</b><div><p>Sequencing (Sanger for one piece, shotgun or next-gen for a genome).</p></div></li>
+      <li><b>Need to know where genes sit</b><div><p>Genome mapping: genetic map from recombination, physical map in base pairs.</p></div></li>
+      <li><b>Need to know if one gene or protein is there</b><div><p>A probe: Southern (DNA), Northern (RNA), Western (protein).</p></div></li>
+    </ul>
+  </div>
+
+  <div class="vids gut">
+    <p class="vh"><b>Videos</b><span>Start with Basics, then College, then Deep dive. Tap a video to play it here, or tap Open in YouTube.</span></p>
+    <div class="vgrid"><div class="vcard" data-vid="CDw4WPng2iE" data-lv="1"><button class="vplay" type="button" aria-label="Play video: Genetic Engineering, Basics level"><span class="vlv">Basics</span><span class="vt">Genetic Engineering</span><span class="vm"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>Amoeba Sisters</span></button><div class="vfoot"><p class="vwhy">Putting a gene into bacteria, step by step. Goes with parts 1 and 4.</p><a class="vyt" href="https://www.youtube.com/watch?v=CDw4WPng2iE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open in YouTube</a></div></div><div class="vcard" data-vid="ZDZUAleWX78" data-lv="1"><button class="vplay" type="button" aria-label="Play video: Gel Electrophoresis, Basics level"><span class="vlv">Basics</span><span class="vt">Gel Electrophoresis</span><span class="vm"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>Amoeba Sisters</span></button><div class="vfoot"><p class="vwhy">Why small DNA pieces run farthest. Goes with part 2.</p><a class="vyt" href="https://www.youtube.com/watch?v=ZDZUAleWX78" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open in YouTube</a></div></div><div class="vcard" data-vid="a5jmdh9AnS4" data-lv="1"><button class="vplay" type="button" aria-label="Play video: PCR (Polymerase Chain Reaction), Basics level"><span class="vlv">Basics</span><span class="vt">PCR (Polymerase Chain Reaction)</span><span class="vm"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>Amoeba Sisters</span></button><div class="vfoot"><p class="vwhy">The 3 PCR steps, short and clear. Goes with part 3.</p><a class="vyt" href="https://www.youtube.com/watch?v=a5jmdh9AnS4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open in YouTube</a></div></div><div class="vcard" data-vid="nHi-3jP6Mvc" data-lv="2"><button class="vplay" type="button" aria-label="Play video: Polymerase Chain Reaction (PCR), College level"><span class="vlv">College</span><span class="vt">Polymerase Chain Reaction (PCR)</span><span class="vm"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>Khan Academy</span></button><div class="vfoot"><p class="vwhy">PCR at a college pace, with the temperatures.</p><a class="vyt" href="https://www.youtube.com/watch?v=nHi-3jP6Mvc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open in YouTube</a></div></div><div class="vcard" data-vid="FY_ZUEKWhBc" data-lv="2"><button class="vplay" type="button" aria-label="Play video: Changing the Blueprints of Life: Genetic Engineering, College level"><span class="vlv">College</span><span class="vt">Changing the Blueprints of Life: Genetic Engineering</span><span class="vm"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>CrashCourse</span></button><div class="vfoot"><p class="vwhy">Cloning, GMOs and CRISPR in one go. Goes with parts 4 and 5.</p><a class="vyt" href="https://www.youtube.com/watch?v=FY_ZUEKWhBc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open in YouTube</a></div></div><div class="vcard" data-vid="kVu37T6sB_E" data-lv="3"><button class="vplay" type="button" aria-label="Play video: Recombinant DNA, Cloning, and Editing, Deep dive level"><span class="vlv">Deep dive</span><span class="vt">Recombinant DNA, Cloning, and Editing</span><span class="vm"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>MIT OpenCourseWare</span></button><div class="vfoot"><p class="vwhy">A real university lecture on chapter 17.</p><a class="vyt" href="https://www.youtube.com/watch?v=kVu37T6sB_E" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>Open in YouTube</a></div></div></div>
+  </div>
+
+  <div class="sect gut">
+    <div class="kicker">Practice</div>
+    <h2 class="big">Chapter 17 practice</h2>
+    <div class="qset" data-practice="bt" data-n="10"></div>
+    <div class="wb" style="margin-top:14px"><button class="pill ghost newset" type="button" data-for="bt">Give me a new set</button><a class="pill ghost" href="#drill-bt-climb">Full practice →</a></div>
+  </div>
+  <div class="endrow gut" style="margin-top:0"><button class="done-btn" type="button" data-done="bt" aria-pressed="false">I've got chapter 17</button><a class="nextlink" href="#lab">Next<b>Lab review</b></a></div>
 </section>
 
 <!-- ================= LAB REVIEW ================= -->
@@ -2192,7 +2451,7 @@ details.rvok[open] { display: grid; gap: 10px; }
   <div class="hero gut">
     <div class="kicker fade"><b>Mock final</b> · hard</div>
     <h1 class="giant fade" style="--d:.08s">Practice the real thing</h1>
-    <p class="lede fade" style="--d:.16s">40 multiple choice and 4 short answers, timed <b>1 hr 50 min</b> like your 2:00 to 3:50 slot. About two thirds is the last unit. It's harder than the practice on purpose. You won't see answers until you turn it in.</p>
+    <p class="lede fade" style="--d:.16s">40 multiple choice and 5 short answers, timed <b>1 hr 50 min</b> like your 2:00 to 3:50 slot. Most of it is the last unit and chapter 17. It's harder than the practice on purpose. You won't see answers until you turn it in.</p>
   </div>
   <div class="sect gut" id="mkStartBox">
     <ul class="rows">
@@ -2664,19 +2923,19 @@ var READ = [
  p:"The last chances to control a gene.",
  pts:["Translation can be blocked at the start (initiation factors like eIF-2).","After a protein is made, adding <b>phosphate</b> can switch it on or off.","A <b>ubiquitin</b> tag marks a protein for destruction in the <b>proteasome</b>."],
  q:{q:"A protein tagged with ubiquitin will be:",o:["Destroyed in the proteasome","Sent out of the cell","Copied","Turned into DNA"],a:0,w:"Ubiquitin = trash tag."}},
-{s:"17.1",u:"u3",wk:15,t:"Biotechnology",slug:"17-1-biotechnology",
+{s:"17.1",u:"bt",wk:15,t:"Biotechnology",slug:"17-1-biotechnology",
  p:"Using what we know about DNA to make useful things.",
  pts:["<b>Gel electrophoresis</b>: DNA is negative, so it moves toward the + end. Small pieces travel farther.","<b>PCR</b>: makes millions of copies of a DNA piece (heat to separate, cool so primers bind, then extend).","<b>Restriction enzymes</b> cut DNA at specific spots. Pasting genes into plasmids makes <b>recombinant DNA</b>.","Also: cloning (Dolly the sheep), <b>GMOs</b> like Bt crops, and gene therapy."],
  q:{q:"On a gel, the DNA fragments that travel farthest are the:",o:["Smallest","Largest","Most positive","Most methylated"],a:0,w:"Small pieces slip through the gel faster."}},
-{s:"17.2",u:"u3",wk:15,t:"Mapping genomes",slug:"17-2-mapping-genomes",
+{s:"17.2",u:"bt",wk:15,t:"Mapping genomes",slug:"17-2-mapping-genomes",
  p:"Maps of where genes are on chromosomes.",
  pts:["<b>Genetic maps</b> use recombination frequency (how often genes get separated) to estimate distance.","<b>Physical maps</b> show the real distance in base pairs."],
  q:{q:"A map based on how often genes recombine is a:",o:["Genetic map","Physical map","Karyotype","Phylogenetic tree"],a:0,w:"Genetic maps come from recombination. Physical maps measure base pairs."}},
-{s:"17.3",u:"u3",wk:15,t:"Whole-genome sequencing",slug:"17-3-whole-genome-sequencing",
+{s:"17.3",u:"bt",wk:15,t:"Whole-genome sequencing",slug:"17-3-whole-genome-sequencing",
  p:"Reading every letter of an organism's DNA.",
  pts:["<b>Shotgun sequencing</b>: chop the DNA into random pieces, read them, and use the overlaps to put it back together, like a puzzle.","<b>Next-generation sequencing</b> is much faster and cheaper.","The <b>Human Genome Project</b> sequenced the human genome."],
  q:{q:"Shotgun sequencing works by:",o:["Reading random fragments and assembling them by their overlaps","Reading one whole chromosome in one go","Using only RNA","Cutting proteins apart"],a:0,w:"Random pieces + overlaps = the full sequence."}},
-{s:"17.4",u:"u3",wk:15,t:"Applying genomics",slug:"17-4-applying-genomics",
+{s:"17.4",u:"bt",wk:15,t:"Applying genomics",slug:"17-4-applying-genomics",
  p:"What we do with genome information.",
  pts:["Predicting disease risk from a person's genes.","<b>Pharmacogenomics</b>: choosing medicines that fit a person's genes.","<b>Metagenomics</b>: reading the DNA of a whole community of microbes at once, like from soil or your gut, without growing them in a lab.","Uses in farming and making biofuels."],
  q:{q:"Choosing a drug based on a patient's genes is:",o:["Pharmacogenomics","Metagenomics","Proteomics","Karyotyping"],a:0,w:"Pharmaco = drugs, genomics = genes."}},
@@ -2968,6 +3227,71 @@ var CARDS = [
   ].forEach(function (s) { SHORT.push(s); });
 })();
 
+/* Chapter 17: biotechnology and genomics. d: 1 Easy, 2 Medium, 3 Hard. sec points to the reading card. */
+(function () {
+  [
+  /* ---------- Easy ---------- */
+  {d:1,t:"bt",sec:"17.1",q:"In gel electrophoresis, DNA moves toward:",o:["The positive end","The negative end","The wells","The top of the gel"],a:0,w:"DNA is negative because of its phosphate backbone, so it runs to the positive (red) end."},
+  {d:1,t:"bt",sec:"17.1",q:"A Southern blot is used to find:",o:["A DNA sequence","An RNA","A protein","A lipid"],a:0,w:"SNoW DRoP: Southern DNA, Northern RNA, Western Protein."},
+  {d:1,t:"bt",sec:"17.1",ty:"fill",q:"Fill in: A Western blot detects ______.",a:["protein","proteins","a protein"],w:"SNoW DRoP: Western = Protein."},
+  {d:1,t:"bt",sec:"17.1",q:"A restriction enzyme:",o:["Cuts DNA at one specific sequence","Glues DNA pieces together","Copies DNA","Turns RNA into DNA"],a:0,w:"Restriction enzymes are the scissors. Each one cuts at its own short sequence, like EcoRI at GAATTC."},
+  {d:1,t:"bt",sec:"17.1",q:"Which enzyme seals a gene into a plasmid?",o:["DNA ligase","Restriction enzyme","Taq polymerase","Reverse transcriptase"],a:0,w:"Ligase is the glue."},
+  {d:1,t:"bt",sec:"17.1",q:"Bacteria taking up a plasmid from their surroundings is called:",o:["Transformation","Transcription","Translation","Denaturation"],a:0,w:"Transformation puts the recombinant plasmid into the bacteria."},
+  {d:1,t:"bt",sec:"17.1",q:"The three steps of one PCR cycle, in order, are:",o:["Denature, anneal, extend","Anneal, denature, extend","Extend, anneal, denature","Denature, extend, anneal"],a:0,w:"Melt, Mate, Make: strands separate, primers stick, Taq builds."},
+  {d:1,t:"bt",sec:"17.1",ty:"fill",q:"Fill in: Start with 1 copy of DNA. How many copies after 5 PCR cycles?",a:["32"],w:"Doubles each cycle: 2⁵ = 32."},
+  {d:1,t:"bt",sec:"17.1",q:"Dolly the sheep was made by:",o:["Somatic cell nuclear transfer","PCR","Gene therapy","Sanger sequencing"],a:0,w:"A body cell's nucleus went into an egg with no nucleus."},
+  {d:1,t:"bt",sec:"17.1",q:"A corn plant with a gene from a bacterium is called:",o:["Transgenic","Haploid","A clone","Recombinant frequency"],a:0,w:"Transgenic = a gene from another species, like Bt corn."},
+  {d:1,t:"bt",sec:"17.2",q:"A genetic (linkage) map is built from:",o:["Recombination frequency","Base pair counts","Protein sizes","Gel band colors"],a:0,w:"How often crossing over separates two genes tells you how far apart they are."},
+  {d:1,t:"bt",sec:"17.2",q:"A physical map measures distance in:",o:["Base pairs","Map units","Percent recombination","PCR cycles"],a:0,w:"A physical map is a ruler in base pairs."},
+  {d:1,t:"bt",sec:"17.3",q:"In Sanger sequencing, a ddNTP stops the new strand because it has no:",o:["3' OH group","Base","Phosphate","Sugar"],a:0,w:"No 3' OH, no place for the next nucleotide. DIdeoxy = DIe."},
+  {d:1,t:"bt",sec:"17.3",q:"Machines that read millions of DNA pieces at the same time do:",o:["Next-generation sequencing","Sanger sequencing","Gel electrophoresis","Transformation"],a:0,w:"Next-gen is fast and cheap because it reads millions of pieces at once."},
+  {d:1,t:"bt",sec:"17.4",q:"Sequencing the DNA of all the microbes in a soil sample at once is:",o:["Metagenomics","Pharmacogenomics","Gene therapy","Cloning"],a:0,w:"META = the whole crowd's DNA at once."},
+  {d:1,t:"bt",sec:"17.4",q:"Adding a working gene to a patient's cells to treat a genetic disease is:",o:["Gene therapy","Pharmacogenomics","Reproductive cloning","Shotgun sequencing"],a:0,w:"Gene therapy delivers a working copy, often with a harmless virus."},
+
+  /* ---------- Medium ---------- */
+  {d:2,t:"bt",sec:"17.1",ty:"fill",q:"Fill in: Start with 4 copies. How many copies after 3 PCR cycles?",a:["32"],w:"4 × 2³ = 4 × 8 = 32."},
+  {d:2,t:"bt",sec:"17.1",q:"What do the primers decide in PCR?",o:["Which piece of DNA gets copied","How hot the tube gets","How many cycles run","Which polymerase is used"],a:0,w:"Primers pair with the two ends of the target, so only the DNA between them is copied."},
+  {d:2,t:"bt",sec:"17.1",q:"Why is the tube cooled to about 55°C after heating to 95°C?",o:["So the primers can pair with the single strands","To kill bacteria","To make Taq work its fastest","To cut the DNA"],a:0,w:"At 95°C nothing can pair. Cooling lets the short primers stick (anneal)."},
+  {d:2,t:"bt",sec:"17.1",q:"Why are the gene and the plasmid cut with the same restriction enzyme?",o:["So their sticky ends match and pair up","So the plasmid is destroyed","So the gene gets copied","So the bacteria die"],a:0,w:"Same enzyme = same sticky ends, so the pieces fit like puzzle pieces before ligase seals them."},
+  {d:2,t:"bt",sec:"17.1",q:"In blue-white screening, which colonies most likely have your gene?",o:["White","Blue","Both","Neither"],a:0,w:"Your gene is pasted into lacZ and breaks it, so those colonies can't turn blue."},
+  {d:2,t:"bt",sec:"17.1",q:"To get bacteria to make a human protein, scientists usually clone cDNA instead of the gene from the chromosome. Why?",o:["Bacteria can't cut out introns, and cDNA has none","cDNA is shorter because it has extra exons","Bacteria can't read DNA","cDNA doesn't need a promoter"],a:0,w:"cDNA is copied from finished mRNA by reverse transcriptase, so the introns are already gone."},
+  {d:2,t:"bt",sec:"17.1",q:"Reverse transcriptase makes:",o:["DNA from an RNA template","RNA from a DNA template","Protein from mRNA","Copies of a plasmid"],a:0,w:"Reverse = backward from normal: RNA → DNA. The product is cDNA."},
+  {d:2,t:"bt",sec:"17.1",q:"A 1,200 bp piece of DNA is cut once, into 800 bp and 400 bp. Which band runs farthest?",o:["400 bp","800 bp","1,200 bp","They run together"],a:0,w:"Smallest runs farthest. The 1,200 piece is gone because it was cut."},
+  {d:2,t:"bt",sec:"17.1",q:"Agrobacterium tumefaciens is used in biotech because its Ti plasmid:",o:["Moves DNA into plant cells","Kills insect pests","Copies DNA in a tube","Makes human insulin"],a:0,w:"Scientists put the new gene in the Ti plasmid, and the bacterium delivers it into the plant."},
+  {d:2,t:"bt",sec:"17.1",q:"Scientists knock out a gene in mice and watch what changes. This is:",o:["Reverse genetics","Forward genetics","Shotgun sequencing","Reproductive cloning"],a:0,w:"Reverse genetics starts with the gene and asks what it does."},
+  {d:2,t:"bt",sec:"17.2",ty:"fill",q:"Fill in: Two genes recombine 15% of the time. How many map units apart are they?",a:["15","15 map units","15 cm","15 centimorgans"],w:"1% recombination = 1 map unit."},
+  {d:2,t:"bt",sec:"17.2",q:"Two genes show 50% recombination. Best explanation?",o:["They act unlinked: far apart or on different chromosomes","They are right next to each other","They are the same gene","Crossing over never happens between them"],a:0,w:"50% is the most possible. That's what you get from independent assortment."},
+  {d:2,t:"bt",sec:"17.3",q:"Whole-genome shotgun sequencing needs overlapping pieces because:",o:["The overlaps are how the computer puts the pieces back in order","Overlaps make the DNA longer","Only overlapping DNA can be read","The overlaps act as primers"],a:0,w:"Like a puzzle: matching edges show which piece goes next."},
+  {d:2,t:"bt",sec:"17.3",q:"After a Sanger reaction, the stopped pieces are sorted by:",o:["Size","Color","Charge","Shape"],a:0,w:"Sort shortest to longest, then read the color at the end of each."},
+  {d:2,t:"bt",sec:"17.4",q:"Mitochondrial DNA is useful for tracing ancestry because:",o:["It's passed down only from the mother","It's passed down only from the father","It never mutates","It's found only in sperm"],a:0,w:"Mitochondria come from the egg, so mtDNA follows the mother's line."},
+
+  /* ---------- Hard ---------- */
+  {d:3,t:"bt",sec:"17.1",q:"You start PCR with 10 copies of a gene and run 20 cycles. About how many copies do you have?",o:["About 10 million","About 200","About 1 million","About 20,000"],a:0,w:"2²⁰ ≈ 1,048,576 (about 1 million). Times 10 starting copies ≈ 10.5 million."},
+  {d:3,t:"bt",sec:"17.1",ty:"fill",q:"Fill in: Starting from 1 copy, what is the fewest number of PCR cycles needed to have more than 1,000 copies?",a:["10","10 cycles"],w:"2⁹ = 512 is not enough. 2¹⁰ = 1,024 is the first over 1,000."},
+  {d:3,t:"bt",sec:"17.1",q:"A student runs PCR with a normal DNA polymerase from human cells instead of Taq. What most likely happens?",o:["Little or no product, because the enzyme denatures in the first 95°C step","Twice as many copies, because human enzymes are faster","The primers stop working","The DNA is cut into pieces"],a:0,w:"Each cycle heats to about 95°C. A normal polymerase unfolds and stops working, so copying stops after the first heat."},
+  {d:3,t:"bt",sec:"17.1",q:"Crime scene DNA gives bands at 600 and 200 bp. Suspect 1: 800 bp. Suspect 2: 600 and 200 bp. Suspect 3: 600, 150 and 50 bp. Which suspect matches?",o:["Suspect 2","Suspect 1","Suspect 3","None of them"],a:0,w:"Every band must line up. Suspect 1 has no cut site (600 + 200 = 800). Suspect 3 has an extra cut in the 200 piece."},
+  {d:3,t:"bt",sec:"17.1",q:"Bacteria are plated on ampicillin and X-gal after transformation. A colony grows and is blue. It most likely has:",o:["A plasmid without your gene","A plasmid with your gene","No plasmid at all","Two copies of your gene"],a:0,w:"It grew, so it has the plasmid's resistance gene. Blue means lacZ still works, so nothing was pasted into it."},
+  {d:3,t:"bt",sec:"17.1",q:"Selecting transformed bacteria by growing them on ampicillin is most like which idea from the last unit?",o:["Selection: the environment lets only resistant individuals survive and reproduce","Genetic drift","Gene flow","Hardy-Weinberg equilibrium"],a:0,w:"The antibiotic is the selective pressure, the same as drug resistance in 18.1. Here people chose it, so it's artificial selection."},
+  {d:3,t:"bt",sec:"17.2",q:"Recombination: A to B is 8%, B to C is 3%, A to C is 11%. What is the gene order?",o:["A, B, C","A, C, B","B, A, C","C, A, B"],a:0,w:"The biggest distance (A to C, 11) goes on the ends. 8 + 3 = 11, so B is in the middle."},
+  {d:3,t:"bt",sec:"17.2",q:"In a test cross of 200 offspring, 30 are recombinant. How far apart are the genes?",o:["15 map units","30 map units","6.7 map units","170 map units"],a:0,w:"30 ÷ 200 = 0.15 = 15% = 15 map units."},
+  {d:3,t:"bt",sec:"17.2",q:"Two genes are 10 map units apart on the genetic map, but another pair 10 map units apart is twice as many base pairs apart. Why?",o:["Crossing over happens more often in some regions than others","Genetic maps are measured in base pairs","One pair of genes mutated","Physical maps ignore gene order"],a:0,w:"Map units count crossovers, not letters. Crossover hotspots make some regions look longer on the genetic map."},
+  {d:3,t:"bt",sec:"17.3",q:"Sanger pieces and their last letters: 3 bases ends in G, 1 base ends in T, 4 bases ends in A, 2 bases ends in C. What is the sequence of the new strand?",o:["5' TCGA 3'","5' GTAC 3'","5' AGCT 3'","5' ACGT 3'"],a:0,w:"Shortest to longest: 1 T, 2 C, 3 G, 4 A."},
+  {d:3,t:"bt",sec:"17.3",q:"Why does a Sanger reaction add only a little ddNTP along with plenty of normal nucleotides?",o:["So chains stop at random spots, giving a piece that ends at every position","So the reaction runs faster","Because ddNTPs are expensive","So no chains ever stop"],a:0,w:"With only ddNTPs, every chain would stop at the first letter. A little gives pieces of every length."},
+  {d:3,t:"bt",sec:"17.4",q:"Two patients get the same dose of a drug. One has severe side effects because of a variant in a gene for a liver enzyme that breaks the drug down. Which field would have predicted this?",o:["Pharmacogenomics","Metagenomics","Reproductive cloning","Linkage mapping"],a:0,w:"Pharmacogenomics uses a person's genes to choose the drug and dose."},
+  {d:3,t:"bt",sec:"17.4",q:"Why is metagenomics so useful for studying microbes?",o:["Most microbes can't be grown in a lab, but their DNA can still be read","It only needs one microbe","It makes microbes grow faster","It sorts microbes by size"],a:0,w:"It reads the DNA straight from the sample, so you learn about microbes no one has been able to culture."}
+  ].forEach(function (q) { QB.push(q); });
+
+  /* Old chapter 17 questions move into the new unit. */
+  ["In gel electrophoresis, the smallest DNA pieces", "PCR is used to", "In gene cloning, why do bacteria", "PCR uses a heat-stable DNA polymerase"].forEach(function (s) {
+    QB.forEach(function (q) { if (q.t === "u3" && q.q.indexOf(s) === 0) { q.t = "bt"; q.sec = "17.1"; } });
+  });
+
+  [
+  {t:"bt",h:1,q:"Explain how you would get bacteria to make human insulin. Name each tool and why it's needed, and how you'd know which bacteria have the gene.",m:["Start with insulin <b>mRNA</b> and use <b>reverse transcriptase</b> to make <b>cDNA</b>. It has no introns, which bacteria can't remove.","Cut the cDNA and a <b>plasmid</b> with the <b>same restriction enzyme</b> so their <b>sticky ends</b> match.","Seal them with <b>DNA ligase</b>: now it's <b>recombinant DNA</b>.","Put the plasmid into bacteria: <b>transformation</b>.","Grow them on an <b>antibiotic</b>: only bacteria with the plasmid survive. With <b>blue-white screening</b>, the <b>white</b> colonies have the gene.","Grow those bacteria in large amounts and collect the insulin they make."]},
+  {t:"bt",h:1,q:"A tiny drop of blood is found at a crime scene. Explain how PCR and gel electrophoresis could link it to a suspect. Include the 3 PCR steps and why DNA moves on the gel.",m:["<b>PCR</b> makes enough DNA to study: <b>denature</b> at about 95°C (strands separate), <b>anneal</b> at about 55°C (primers stick), <b>extend</b> at about 72°C (<b>Taq</b> builds).","Copies <b>double</b> each cycle: start × 2<sup>cycles</sup>, so 30 cycles gives about a billion times more.","Cut the DNA, or copy regions that differ between people, then run it on a <b>gel</b>.","DNA is <b>negative</b> (phosphate backbone), so it moves to the <b>positive</b> end. <b>Small pieces go farthest</b>. A ladder gives the sizes.","If every band in the suspect's lane lines up with the crime scene lane, it's a <b>match</b>. Any different band rules the suspect out."]}
+  ].forEach(function (s) { SHORT.push(s); });
+})();
+
 (function () {
 var root = document.documentElement;
 function $(s, c) { return (c || document).querySelector(s); }
@@ -2990,10 +3314,10 @@ themeBtn.addEventListener("click", function () {
 if (LMQ.addEventListener) LMQ.addEventListener("change", function () { paintToggle(); drawAll(); });
 
 /* ---------- Pages and routing ---------- */
-var PAGES = ["plan", "evo", "pop", "forces", "select", "review", "u1", "u2", "u3", "lab", "quiz", "cards", "cheat", "drill", "mock", "retry"];
-var SEC = { plan: "home", u1: "review", u2: "review", u3: "review", lab: "review", cards: "quiz", cheat: "home", mock: "quiz", retry: "quiz" };
-var UCOL = { evo: "evo", pop: "pop", forces: "forces", select: "select", u1: "review", u2: "review", u3: "review", lab: "review" };
-var TAB = { u1: "review", u2: "review", u3: "review", lab: "review", cards: "quiz", cheat: "plan", drill: "plan", mock: "plan", retry: "plan" };
+var PAGES = ["plan", "evo", "pop", "forces", "select", "review", "u1", "u2", "u3", "lab", "bt", "quiz", "cards", "cheat", "drill", "mock", "retry"];
+var SEC = { plan: "home", u1: "review", u2: "review", u3: "review", lab: "review", bt: "review", cards: "quiz", cheat: "home", mock: "quiz", retry: "quiz" };
+var UCOL = { evo: "evo", pop: "pop", forces: "forces", select: "select", u1: "review", u2: "review", u3: "review", lab: "review", bt: "review" };
+var TAB = { u1: "review", u2: "review", u3: "review", lab: "review", bt: "review", cards: "quiz", cheat: "plan", drill: "plan", mock: "plan", retry: "plan" };
 function vidReset(card) {
   var f = $("iframe", card); if (!f) return;
   card.removeChild(f); card.classList.remove("on"); $(".vplay", card).hidden = false;
@@ -3003,7 +3327,7 @@ function route() {
   if (h === "quiz-short") { anchor = h; h = "quiz"; }
   var secOpen = null, sm = /^sec-(\d+)-(\d+)$/.exec(h);
   if (sm) { var ss = sm[1] + "." + sm[2], rr = READ.filter(function (r) { return r.s === ss; })[0]; h = rr && PAGES.indexOf(rr.u) >= 0 ? rr.u : "plan"; if (rr) secOpen = ss; }
-  var dsec = null, dm = /^drill-(evo|pop|forces|select|u1|u2|u3|lab)-(1|2|3|climb)$/.exec(h);
+  var dsec = null, dm = /^drill-(evo|pop|forces|select|u1|u2|u3|lab|bt)-(1|2|3|climb)$/.exec(h);
   if (dm) { h = "drill"; dsec = UCOL[dm[1]]; startDrill(dm[1], dm[2]); }
   if (PAGES.indexOf(h) < 0 || (h === "drill" && !dm)) h = "plan";
   PAGES.forEach(function (p) { $("#" + p).hidden = p !== h; });
@@ -3053,7 +3377,7 @@ $$(".wp").forEach(function (wp) {
 
 /* ---------- Questions ---------- */
 var LVN = { 1: "Easy", 2: "Medium", 3: "Hard" };
-var TNAME = { evo: "18.1 Evolution", pop: "19.1 Hardy-Weinberg", forces: "19.2 Population genetics", select: "19.3 Selection", u1: "Unit 1 review", u2: "Unit 2 review", u3: "Unit 3 review", lab: "Lab review" };
+var TNAME = { evo: "18.1 Evolution", pop: "19.1 Hardy-Weinberg", forces: "19.2 Population genetics", select: "19.3 Selection", u1: "Unit 1 review", u2: "Unit 2 review", u3: "Unit 3 review", lab: "Lab review", bt: "Chapter 17 biotech" };
 QB.forEach(function (q, i) { q.id = i; });
 var SEEN = load("susie-final-seen", {});
 function pick(pool, n) {
@@ -3135,7 +3459,8 @@ var TIP = {
   u1: "Go back over water's properties, the 4 big molecules and what each organelle does.",
   u2: "Go back over passive vs. active transport, how enzymes work, and where each step of respiration and photosynthesis happens.",
   u3: "Practice Punnett squares, chromosome counts in mitosis vs. meiosis, and DNA → mRNA → protein.",
-  lab: "Reread what you did in each lab and the trick for it, especially the math ones: mitotic index, time in a phase, field of view."
+  lab: "Reread what you did in each lab and the trick for it, especially the math ones: mitotic index, time in a phase, field of view.",
+  bt: "Know the toolkit (restriction enzyme cuts, ligase glues, plasmid carries, Taq copies), PCR's 3 steps and the start × 2^cycles math, gels (small pieces run farthest, toward +), and why a ddNTP stops Sanger sequencing (no 3' OH)."
 };
 function whereLink(q) {
   if (q.sec && /^\d+\.\d+$/.test(q.sec) && READ.some(function (r) { return r.s === q.sec && PAGES.indexOf(r.u) >= 0; }))
@@ -3312,7 +3637,7 @@ $$(".qset[data-practice]").forEach(function (box) {
 $$(".newset").forEach(function (b) { b.addEventListener("click", function () { var box = $(".qset[data-practice=\"" + b.dataset.for + "\"]"); fillPractice(box); window.scrollTo(0, window.scrollY + box.getBoundingClientRect().top - 90); }); });
 
 /* ---------- Mixed final quiz ---------- */
-var LAST = ["evo", "pop", "forces", "select"], REV = ["u1", "u2", "u3", "lab"], QN = 25, mode = "mix", score = 0, answered = 0, missed = [], qres = [];
+var LAST = ["evo", "pop", "forces", "select", "bt"], REV = ["u1", "u2", "u3", "lab"], QN = 25, mode = "mix", score = 0, answered = 0, missed = [], qres = [];
 function fromTopics(ts, n) {
   /* spread evenly across topics, then fill up */
   var per = Math.floor(n / ts.length), out = [];
@@ -3344,7 +3669,7 @@ function endQuiz(n) {
   $("#quizEndMsg").textContent = pct >= 90 ? "Amazing. You're ready, mi amor." : pct >= 75 ? "Really good. Look over the ones you missed, then take a new quiz." : "Good practice. Reread the topics below, then take a new quiz. It will give you different questions.";
   var byT = {}; missed.forEach(function (q) { byT[q.t] = (byT[q.t] || 0) + 1; });
   var ul = $("#quizEndMiss"); ul.innerHTML = "";
-  var link = { lab: "#lab", u1: "#u1", u2: "#u2", u3: "#u3", evo: "#evo", pop: "#pop", forces: "#forces", select: "#select" };
+  var link = { bt: "#bt", lab: "#lab", u1: "#u1", u2: "#u2", u3: "#u3", evo: "#evo", pop: "#pop", forces: "#forces", select: "#select" };
   ul.hidden = true;
   var host = $("#quizEnd .rvhost") || $("#quizEnd").appendChild(el("div", "rvhost")); review(host, qres);
   $("#quizEnd").hidden = false;
@@ -3362,7 +3687,7 @@ $("#quizNew").addEventListener("click", function () { newQuiz(); var l = $("#qui
 newQuiz();
 
 /* ---------- Leveled practice page ---------- */
-var UNAME = { evo: "18.1 Evolution", pop: "19.1 Hardy-Weinberg", forces: "19.2 Drift, gene flow, mutation", select: "19.3 Kinds of selection", u1: "Unit 1: chemistry and cells", u2: "Unit 2: membranes and energy", u3: "Unit 3: division, genetics, DNA", lab: "Lab review" };
+var UNAME = { evo: "18.1 Evolution", pop: "19.1 Hardy-Weinberg", forces: "19.2 Drift, gene flow, mutation", select: "19.3 Kinds of selection", u1: "Unit 1: chemistry and cells", u2: "Unit 2: membranes and energy", u3: "Unit 3: division, genetics, DNA", lab: "Lab review", bt: "Chapter 17: biotech and genomics" };
 var LSAY = { climb: "4 Easy, 4 Medium, then 4 Hard. Each part builds on the one before.", 1: "Warm up with the basics and the key words.", 2: "Two-step questions and the simpler math.", 3: "Exam level: scenarios, data, graphs and multi-step math. Take your time and write things out." };
 var BEST = load("susie-final-best", {});
 var dr = { u: null, l: null, qs: [], score: 0, done: 0, res: [] };
@@ -3420,7 +3745,7 @@ $("#drNew").addEventListener("click", function () { startDrill(dr.u, dr.l); var 
 
 /* ---------- Mock final: exam mode, answers at the end ---------- */
 (function () {
-  var PLAN = { evo: 6, pop: 7, forces: 5, select: 6, u1: 4, u2: 4, u3: 5, lab: 3 }, MIN = 110;
+  var PLAN = { evo: 6, pop: 7, forces: 5, select: 5, u1: 4, u2: 4, u3: 3, lab: 2, bt: 4 }, MIN = 110;
   var qs = [], ans = [], shorts = [], selfg = [], endAt = 0, tick = null, over = false;
   function build() {
     qs = [];
@@ -3433,7 +3758,7 @@ $("#drNew").addEventListener("click", function () { startDrill(dr.u, dr.l); var 
     qs = shuffle(qs); ans = qs.map(function () { return null; });
     var hs = SHORT.filter(function (s) { return s.h; });
     function one(ts) { return shuffle(hs.filter(function (s) { return ts.indexOf(s.t) >= 0; }))[0]; }
-    shorts = [one(["pop"])].concat(shuffle(hs.filter(function (s) { return ["evo", "forces", "select"].indexOf(s.t) >= 0; })).slice(0, 2), [one(["u2", "u3"])]).filter(Boolean);
+    shorts = [one(["pop"])].concat(shuffle(hs.filter(function (s) { return ["evo", "forces", "select"].indexOf(s.t) >= 0; })).slice(0, 2), [one(["u2", "u3"]), one(["bt"])]).filter(Boolean);
     selfg = shorts.map(function () { return null; });
     var list = $("#mkList"); list.innerHTML = "";
     qs.forEach(function (q, i) {
@@ -3692,6 +4017,37 @@ function hw() {
 }
 ["#hwRec", "#hwTot"].forEach(function (s) { $(s).addEventListener("input", hw); });
 hw();
+
+/* ---------- Chapter 17: PCR copy counter and map distance ---------- */
+function stepList(rows) { return rows.map(function (r) { return "<li><span class=\"s\">" + r[0] + "</span><span class=\"w\">Why: " + r[1] + "</span></li>"; }).join(""); }
+function big(n) { return n >= 1e15 ? n.toExponential(2).replace("e+", " × 10^") : Math.round(n).toLocaleString("en-US"); }
+function pcr() {
+  var out = $("#pcrOut"); if (!out) return;
+  var a = parseFloat($("#pcrStart").value), c = parseInt($("#pcrCyc").value, 10);
+  if (!(a > 0) || !(c >= 0) || c > 60) { out.innerHTML = "<li><span class=\"s\">Type a starting number above 0 and 0 to 60 cycles.</span></li>"; return; }
+  var m = Math.pow(2, c);
+  out.innerHTML = stepList([
+    ["Copies = start × 2^cycles", "Every cycle copies every strand, so the amount doubles each time."],
+    ["2^" + c + " = " + big(m), "That's 2 multiplied by itself " + c + " times."],
+    [a + " × " + big(m) + " = " + big(a * m) + " copies", "Each starting copy turns into " + big(m) + " copies."]
+  ]);
+}
+function mapd() {
+  var out = $("#mapOut"); if (!out) return;
+  var r = parseFloat($("#mapRec").value), t = parseFloat($("#mapTot").value);
+  if (!(t > 0) || !(r >= 0) || r > t) { out.innerHTML = "<li><span class=\"s\">Type the recombinant count and a total that is bigger.</span></li>"; return; }
+  var pc = r / t * 100, pr = Math.round(pc * 10) / 10;
+  var rows = [
+    ["Recombination = " + r + " ÷ " + t + " = " + (Math.round(r / t * 1000) / 1000), "Recombinants are the offspring where crossing over mixed the genes."],
+    ["× 100 = " + pr + "%", "Turn the fraction into a percent."],
+    [pr + "% = " + pr + " map units", "1% recombination = 1 map unit (1 centimorgan)."]
+  ];
+  if (pc >= 50) rows.push(["50% or more means unlinked", "The genes are so far apart, or on different chromosomes, that they sort independently."]);
+  out.innerHTML = stepList(rows);
+}
+["#pcrStart", "#pcrCyc"].forEach(function (s) { var e = $(s); if (e) e.addEventListener("input", pcr); });
+["#mapRec", "#mapTot"].forEach(function (s) { var e = $(s); if (e) e.addEventListener("input", mapd); });
+pcr(); mapd();
 
 /* ---------- Drift simulator ---------- */
 var driftN = 50, driftRuns = null;
