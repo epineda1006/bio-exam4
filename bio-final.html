@@ -964,46 +964,29 @@ details.rvok[open] { display: grid; gap: 10px; }
 <!-- ================= PLAN ================= -->
 <section class="page" id="plan" data-sec="plan" hidden>
   <div class="hero gut">
-    <div class="kicker fade">BIOL 11A <b>final</b> · Tue Dec 8, 2:00 PM</div>
+    <div class="kicker fade">BIOL 11A <b>final</b> · Today 2:00 PM · NS 203</div>
     <h1 class="giant fade" style="--d:.08s">Hi mi amor! Pick a unit. :)</h1>
-    <p class="lede fade" style="--d:.16s">Tap <b>Learn</b> to study it, then practice <b>Easy</b>, <b>Medium</b> and <b>Hard</b>. Your exams are hard, so finish on Hard.</p>
+    <p class="lede fade" style="--d:.16s">Tap <b>Learn</b> to study it, then practice <b>Easy</b>, <b>Medium</b> and <b>Hard</b>. The final is about 60% the whole semester and 40% unit 4.</p>
   </div>
   <div class="sect gut">
-    <div class="kicker">Most likely on your final</div>
-    <h2 class="big">The last unit plus chapter 17: start here</h2>
+    <div class="kicker">Today's plan</div>
+    <h2 class="big">Go in this order. Tap a row when it's done.</h2>
+    <p class="lede" style="font-size:15px">Your final counts as your unit 4 exam, and it can replace your lowest of units 1 to 3 if it's higher. Every point helps.</p>
+    <ol class="plan" id="planList">
+      <li data-k="t-u2"><div><b>10:30 · Unit 2: membranes and energy</b><span>35 min, the biggest block. Skim the Learn page, then do Hard. Know transport, enzymes and where each step of respiration and photosynthesis happens.</span></div><a href="#u2">Open</a></li>
+      <li data-k="t-u1"><div><b>11:05 · Unit 1: chemistry and cells</b><span>20 min. Skim, then Hard.</span></div><a href="#u1">Open</a></li>
+      <li data-k="t-u3"><div><b>11:25 · Unit 3 and chapter 17</b><span>30 min. Skim unit 3, then the chapter 17 toolkit and PCR. Hard on each if you can.</span></div><a href="#u3">Open</a></li>
+      <li data-k="t-u4"><div><b>11:55 · Unit 4: 18.1 and 19.1 to 19.3</b><span>40 min. Natural selection, every Hardy-Weinberg worked problem, the 3 kinds of selection, then Hard.</span></div><a href="#evo">Open</a></li>
+      <li data-k="t-break"><div><b>12:35 · Break and eat</b><span>10 min. Step away from the phone.</span></div></li>
+      <li data-k="t-quiz"><div><b>12:45 · Short mock: mixed quiz</b><span>20 min. Pick "Like the final". 25 questions, mixed 60/40 like the real one.</span></div><a href="#quiz">Open</a></li>
+      <li data-k="t-miss"><div><b>1:05 · Review misses and the cheat sheet</b><span>10 min. Reread why you missed each one.</span></div><a href="#cheat">Open</a></li>
+    </ol>
+    <div class="note trick" style="margin-top:16px"><span class="lbl">Before you go, 1:15</span><p><b>882 Scantron</b> · <b>#2 pencil and eraser</b> · <b>NS 203</b> at <b>2:00 PM</b>. Get there a few minutes early. You've got this, mi amor.</p></div>
+  </div>
+  <div class="sect gut">
+    <div class="kicker">About 60% of your final</div>
+    <h2 class="big">Comprehensive: units 1 to 3, chapter 17 and labs</h2>
     <ul class="units">
-      <li class="ucard tc-evo" data-u="evo">
-        <a class="uhead" href="#evo"><span class="un">18.1</span><span class="ut"><b>Evolution and drug resistance</b><small>Natural selection, evidence, antibiotics</small></span><span class="tag hard">Most likely</span></a>
-        <div class="ulv">
-          <a class="ulearn" href="#evo">Learn</a>
-          <a class="lvb lv1" href="#drill-evo-1">Easy</a><a class="lvb lv2" href="#drill-evo-2">Medium</a><a class="lvb lv3" href="#drill-evo-3">Hard</a>
-        </div>
-        <a class="uclimb" href="#drill-evo-climb">Easy to hard in one go <span class="ubest" data-best="evo"></span></a>
-      </li>
-      <li class="ucard tc-pop" data-u="pop">
-        <a class="uhead" href="#pop"><span class="un">19.1</span><span class="ut"><b>Hardy-Weinberg</b><small>p + q = 1 and the math</small></span><span class="tag hard">Most likely</span></a>
-        <div class="ulv">
-          <a class="ulearn" href="#pop">Learn</a>
-          <a class="lvb lv1" href="#drill-pop-1">Easy</a><a class="lvb lv2" href="#drill-pop-2">Medium</a><a class="lvb lv3" href="#drill-pop-3">Hard</a>
-        </div>
-        <a class="uclimb" href="#drill-pop-climb">Easy to hard in one go <span class="ubest" data-best="pop"></span></a>
-      </li>
-      <li class="ucard tc-forces" data-u="forces">
-        <a class="uhead" href="#forces"><span class="un">19.2</span><span class="ut"><b>Drift, gene flow, mutation</b><small>What changes a population</small></span><span class="tag hard">Most likely</span></a>
-        <div class="ulv">
-          <a class="ulearn" href="#forces">Learn</a>
-          <a class="lvb lv1" href="#drill-forces-1">Easy</a><a class="lvb lv2" href="#drill-forces-2">Medium</a><a class="lvb lv3" href="#drill-forces-3">Hard</a>
-        </div>
-        <a class="uclimb" href="#drill-forces-climb">Easy to hard in one go <span class="ubest" data-best="forces"></span></a>
-      </li>
-      <li class="ucard tc-select" data-u="select">
-        <a class="uhead" href="#select"><span class="un">19.3</span><span class="ut"><b>Kinds of selection</b><small>Stabilizing, directional, diversifying</small></span><span class="tag hard">Most likely</span></a>
-        <div class="ulv">
-          <a class="ulearn" href="#select">Learn</a>
-          <a class="lvb lv1" href="#drill-select-1">Easy</a><a class="lvb lv2" href="#drill-select-2">Medium</a><a class="lvb lv3" href="#drill-select-3">Hard</a>
-        </div>
-        <a class="uclimb" href="#drill-select-climb">Easy to hard in one go <span class="ubest" data-best="select"></span></a>
-      </li>
       <li class="ucard tc-bt" data-u="bt">
         <a class="uhead" href="#bt"><span class="un">Ch. 17</span><span class="ut"><b>Biotech and genomics</b><small>PCR, gels, cloning, maps, sequencing</small></span><span class="tag hard">Key chapter</span></a>
         <div class="ulv">
@@ -1012,20 +995,6 @@ details.rvok[open] { display: grid; gap: 10px; }
         </div>
         <a class="uclimb" href="#drill-bt-climb">Easy to hard in one go <span class="ubest" data-best="bt"></span></a>
       </li>
-    </ul>
-    <div class="kicker" style="margin-top:22px">Chapters the last unit builds on</div>
-    <p class="lede" style="font-size:15px;margin-top:4px">Evolution runs on these. Skim each one if you have time.</p>
-    <div class="morerow">
-      <a class="pill ghost" href="#sec-11-1">11.1 Meiosis</a>
-      <a class="pill ghost" href="#sec-12-3">12.3 Laws of inheritance</a>
-      <a class="pill ghost" href="#sec-13-1">13.1 Linkage</a>
-      <a class="pill ghost" href="#sec-14-6">14.6 Mutations</a>
-    </div>
-  </div>
-  <div class="sect gut">
-    <div class="kicker">Also on the final</div>
-    <h2 class="big">Key ideas from the semester</h2>
-    <ul class="units small">
       <li class="ucard tc-u1" data-u="u1">
         <a class="uhead" href="#u1"><span class="un">Unit 1</span><span class="ut"><b>Chemistry and cells</b><small>Water, molecules, organelles</small></span></a>
         <div class="ulv">
@@ -1059,12 +1028,58 @@ details.rvok[open] { display: grid; gap: 10px; }
         <a class="uclimb" href="#drill-lab-climb">Easy to hard in one go <span class="ubest" data-best="lab"></span></a>
       </li>
     </ul>
+    <div class="kicker" style="margin-top:22px">Key chapters to skim</div>
+    <p class="lede" style="font-size:15px;margin-top:4px">Unit 4 builds on these, and they count in the comprehensive part too.</p>
+    <div class="morerow">
+      <a class="pill ghost" href="#sec-11-1">11.1 Meiosis</a>
+      <a class="pill ghost" href="#sec-12-3">12.3 Laws of inheritance</a>
+      <a class="pill ghost" href="#sec-13-1">13.1 Linkage</a>
+      <a class="pill ghost" href="#sec-14-6">14.6 Mutations</a>
+    </div>
+  </div>
+  <div class="sect gut">
+    <div class="kicker">About 40% of your final</div>
+    <h2 class="big">Unit 4: evolution and populations</h2>
+    <ul class="units">
+      <li class="ucard tc-evo" data-u="evo">
+        <a class="uhead" href="#evo"><span class="un">18.1</span><span class="ut"><b>Evolution and drug resistance</b><small>Natural selection, evidence, antibiotics</small></span><span class="tag hard">Unit 4</span></a>
+        <div class="ulv">
+          <a class="ulearn" href="#evo">Learn</a>
+          <a class="lvb lv1" href="#drill-evo-1">Easy</a><a class="lvb lv2" href="#drill-evo-2">Medium</a><a class="lvb lv3" href="#drill-evo-3">Hard</a>
+        </div>
+        <a class="uclimb" href="#drill-evo-climb">Easy to hard in one go <span class="ubest" data-best="evo"></span></a>
+      </li>
+      <li class="ucard tc-pop" data-u="pop">
+        <a class="uhead" href="#pop"><span class="un">19.1</span><span class="ut"><b>Hardy-Weinberg</b><small>p + q = 1 and the math</small></span><span class="tag hard">Unit 4</span></a>
+        <div class="ulv">
+          <a class="ulearn" href="#pop">Learn</a>
+          <a class="lvb lv1" href="#drill-pop-1">Easy</a><a class="lvb lv2" href="#drill-pop-2">Medium</a><a class="lvb lv3" href="#drill-pop-3">Hard</a>
+        </div>
+        <a class="uclimb" href="#drill-pop-climb">Easy to hard in one go <span class="ubest" data-best="pop"></span></a>
+      </li>
+      <li class="ucard tc-forces" data-u="forces">
+        <a class="uhead" href="#forces"><span class="un">19.2</span><span class="ut"><b>Drift, gene flow, mutation</b><small>What changes a population</small></span><span class="tag hard">Unit 4</span></a>
+        <div class="ulv">
+          <a class="ulearn" href="#forces">Learn</a>
+          <a class="lvb lv1" href="#drill-forces-1">Easy</a><a class="lvb lv2" href="#drill-forces-2">Medium</a><a class="lvb lv3" href="#drill-forces-3">Hard</a>
+        </div>
+        <a class="uclimb" href="#drill-forces-climb">Easy to hard in one go <span class="ubest" data-best="forces"></span></a>
+      </li>
+      <li class="ucard tc-select" data-u="select">
+        <a class="uhead" href="#select"><span class="un">19.3</span><span class="ut"><b>Kinds of selection</b><small>Stabilizing, directional, diversifying</small></span><span class="tag hard">Unit 4</span></a>
+        <div class="ulv">
+          <a class="ulearn" href="#select">Learn</a>
+          <a class="lvb lv1" href="#drill-select-1">Easy</a><a class="lvb lv2" href="#drill-select-2">Medium</a><a class="lvb lv3" href="#drill-select-3">Hard</a>
+        </div>
+        <a class="uclimb" href="#drill-select-climb">Easy to hard in one go <span class="ubest" data-best="select"></span></a>
+      </li>
+    </ul>
   </div>
   <div class="sect gut">
     <a class="mockcard" href="#mock">
       <span class="kicker">When you're ready</span>
       <b>Mock final</b>
-      <span>Hard, timed 1 hr 50 min like the real one. 40 multiple choice and 5 short answers. Answers show when you turn it in.</span>
+      <span>Hard, timed 1 hr 50 min like the real one. 40 multiple choice like the Scantron, about 60% semester and 40% unit 4. Short answers are optional. Answers show when you turn it in.</span>
       <span class="ubest" data-best="mock"></span>
     </a>
     <div class="morerow">
@@ -1075,36 +1090,18 @@ details.rvok[open] { display: grid; gap: 10px; }
     </div>
   </div>
   <details class="sect gut more">
-    <summary>Tonight's plan and what's on the final</summary>
+    <summary>What's on the final</summary>
 <div class="msub">
-    <div class="kicker">Tonight's plan</div>
-    <h2 class="big">Go in this order. Tap a row when it's done.</h2>
-    <ol class="plan" id="planList">
-      <li data-k="evo"><div><b>18.1 Evolution and drug resistance</b><span>About 40 min. Reading guide, lesson, one video, practice.</span></div><a href="#evo">Open</a></li>
-      <li data-k="pop"><div><b>19.1 Hardy-Weinberg math</b><span>About 45 min. Reading guide, then every worked problem.</span></div><a href="#pop">Open</a></li>
-      <li data-k="forces"><div><b>19.2 Drift, gene flow, mutation, mating</b><span>About 30 min. Play with the drift simulator.</span></div><a href="#forces">Open</a></li>
-      <li data-k="select"><div><b>19.3 Types of selection</b><span>About 30 min. Learn the 3 curve shapes.</span></div><a href="#select">Open</a></li>
-      <li data-k="bt"><div><b>Chapter 17 biotech and genomics</b><span>About 40 min. PCR, gels, cloning, maps, sequencing.</span></div><a href="#bt">Open</a></li>
-      <li data-k="review"><div><b>Semester review, units 1 to 3</b><span>About 75 min. Skim every section card, then practice.</span></div><a href="#review">Open</a></li>
-      <li data-k="lab"><div><b>Lab review</b><span>About 30 min. Labs are on the final too.</span></div><a href="#lab">Open</a></li>
-      <li data-k="cards"><div><b>Flashcards for 18 and 19</b><span>About 15 min. Say each word out loud.</span></div><a href="#cards">Open</a></li>
-      <li data-k="quiz"><div><b>Mixed final quiz, twice</b><span>About 30 min. New questions each time.</span></div><a href="#quiz">Open</a></li>
-      <li data-k="short"><div><b>Short answers, tomorrow morning</b><span>About 20 min. Say each answer out loud first.</span></div><a href="#quiz-short">Open</a></li>
-      <li data-k="mock"><div><b>Mock final, timed</b><span>1 hr 50 min, tomorrow morning. Hard on purpose. Then reread what you missed.</span></div><a href="#mock">Open</a></li>
-      <li data-k="cheat"><div><b>Cheat sheet, morning of</b><span>About 10 min. Print it or read it on your phone.</span></div><a href="#cheat">Open</a></li>
-    </ol>
-  </div>
-  <div class="msub">
     <div class="kicker">What's on it</div>
-    <h2 class="big">Mostly the last unit, plus the big ideas</h2>
+    <h2 class="big">About 60% the whole semester, 40% unit 4</h2>
     <ul class="facts">
-      <li><span>Biggest part</span><b>18.1 Evolution and drug resistance</b></li>
-      <li><span>Biggest part</span><b>19.1 to 19.3 Populations evolving</b></li>
+      <li><span>About 60%</span><b>Comprehensive: chapters 1 to 17 and labs</b></li>
+      <li><span>About 40%</span><b>Unit 4: 18.1 and 19.1 to 19.3</b></li>
       <li><span>Math to know</span><b>Hardy-Weinberg: p + q = 1</b></li>
-      <li><span>Also on it</span><b>Key ideas from chapters 1 to 17</b></li>
+      <li><span>Answer on</span><b>An 882 Scantron, so mostly multiple choice</b></li>
       <li><span>Question types</span><b>Multiple choice, fill in, short answer</b></li>
     </ul>
-    <p class="lede">The syllabus says the final "will primarily assess the last unit, while including key principles and concepts covered throughout the semester." So the last unit gets the most space here.</p>
+    <p class="lede">Your professor's announcement today (Dec 8): the final is part comprehensive (about 60%) and part unit 4 (about 40%), in NS 203 at 2 PM, on an 882 Scantron.</p>
     <div class="note"><span class="lbl">Checked against your syllabus</span><p><b>Week 16</b> (Nov 23 to 27, Thanksgiving week) was <b>18.1</b>. <b>Week 17</b> (Nov 30 to Dec 4) was <b>19.1 to 19.3</b>. Week 18 is the final. The syllabus also says reading assignments and lab work get tested, so every section has a reading link here.</p><p>The class outline is marked "tentative", so if your professor changed something in class, go with what he said.</p></div>
   </div>
   <div class="msub">
@@ -1176,7 +1173,7 @@ details.rvok[open] { display: grid; gap: 10px; }
   </div>
 
   <div class="sect gut">
-    <div class="kicker">Part 4 <span class="tag hard">Most likely on the test</span></div>
+    <div class="kicker">Part 4 <span class="tag hard">Key for the test</span></div>
     <h2 class="big">How bacteria become drug resistant</h2>
     <div class="start"><span class="lbl">Start here</span><p><b>In everyday words:</b> The medicine kills the weak germs. A few tough ones were already there by luck, and they survive and multiply.</p><p><b>Picture it:</b> You spray ants in your kitchen. Almost all die, but a few were born tough. Next week every ant is the tough kind. The spray didn't make them tough. It just cleared out everyone else.</p><p><b>Book word:</b> <b>Antibiotic resistance</b>, which is natural selection. The drug is the <b>selective pressure</b>.</p></div>
     <figure class="fig"><svg viewBox="0 0 680 200" role="img" aria-label="Four dishes: before the drug, the drug kills the blue bacteria, the red survivors remain, then regrow into a resistant population"><circle cx="85" cy="86" r="70" class="fd-dish"/><circle cx="79.5" cy="92.9" r="5" class="fd-b"/><circle cx="134.2" cy="82.0" r="5" class="fd-b"/><circle cx="85.9" cy="96.1" r="5" class="fd-b"/><circle cx="48.4" cy="87.4" r="5" class="fd-r"/><circle cx="100.1" cy="120.0" r="5" class="fd-b"/><circle cx="37.9" cy="63.2" r="5" class="fd-b"/><circle cx="102.9" cy="99.4" r="5" class="fd-b"/><circle cx="88.3" cy="34.9" r="5" class="fd-b"/><circle cx="49.1" cy="56.1" r="5" class="fd-b"/><circle cx="30.5" cy="81.8" r="5" class="fd-b"/><circle cx="78.1" cy="125.7" r="5" class="fd-b"/><circle cx="87.2" cy="102.3" r="5" class="fd-b"/><circle cx="85.0" cy="104.8" r="5" class="fd-b"/><circle cx="80.1" cy="60.3" r="5" class="fd-b"/><circle cx="124.5" cy="110.1" r="5" class="fd-b"/><circle cx="63.6" cy="54.6" r="5" class="fd-b"/><circle cx="60.5" cy="36.1" r="5" class="fd-b"/><circle cx="115.9" cy="74.4" r="5" class="fd-r"/><circle cx="125.2" cy="72.8" r="5" class="fd-b"/><circle cx="132.6" cy="82.5" r="5" class="fd-b"/><circle cx="35.5" cy="101.0" r="5" class="fd-b"/><circle cx="117.3" cy="59.3" r="5" class="fd-b"/><circle cx="37.1" cy="66.6" r="5" class="fd-b"/><circle cx="40.7" cy="56.6" r="5" class="fd-b"/><circle cx="119.5" cy="48.6" r="5" class="fd-b"/><circle cx="91.9" cy="79.9" r="5" class="fd-b"/><circle cx="49.1" cy="112.9" r="5" class="fd-b"/><circle cx="42.2" cy="102.7" r="5" class="fd-b"/><circle cx="40.5" cy="76.8" r="5" class="fd-b"/><circle cx="51.7" cy="59.3" r="5" class="fd-b"/><circle cx="62.3" cy="130.6" r="5" class="fd-r"/><circle cx="51.4" cy="73.7" r="5" class="fd-b"/><circle cx="126.1" cy="102.5" r="5" class="fd-b"/><circle cx="51.7" cy="58.0" r="5" class="fd-b"/><circle cx="116.6" cy="66.2" r="5" class="fd-b"/><circle cx="61.4" cy="36.5" r="5" class="fd-b"/><circle cx="37.5" cy="95.6" r="5" class="fd-b"/><circle cx="55.2" cy="97.7" r="5" class="fd-b"/><circle cx="70.1" cy="80.6" r="5" class="fd-b"/><circle cx="138.3" cy="84.1" r="5" class="fd-b"/><circle cx="93.7" cy="128.5" r="5" class="fd-b"/><circle cx="48.2" cy="45.9" r="5" class="fd-b"/><circle cx="55.9" cy="50.0" r="5" class="fd-b"/><circle cx="129.3" cy="98.0" r="5" class="fd-b"/><text x="85" y="186" text-anchor="middle" class="fd-t">1. Before the drug</text><path d="M159 86h18" class="fd-a" marker-end="url(#arr)"/><circle cx="255" cy="86" r="70" class="fd-dish"/><circle cx="249.5" cy="92.9" r="5" class="fd-b" opacity=".22"/><circle cx="304.2" cy="82.0" r="5" class="fd-b" opacity=".22"/><circle cx="255.9" cy="96.1" r="5" class="fd-b" opacity=".22"/><circle cx="218.4" cy="87.4" r="5" class="fd-r"/><circle cx="270.1" cy="120.0" r="5" class="fd-b" opacity=".22"/><circle cx="207.9" cy="63.2" r="5" class="fd-b" opacity=".22"/><circle cx="272.9" cy="99.4" r="5" class="fd-b" opacity=".22"/><circle cx="258.3" cy="34.9" r="5" class="fd-b" opacity=".22"/><circle cx="219.1" cy="56.1" r="5" class="fd-b" opacity=".22"/><circle cx="200.5" cy="81.8" r="5" class="fd-b" opacity=".22"/><circle cx="248.1" cy="125.7" r="5" class="fd-b" opacity=".22"/><circle cx="257.2" cy="102.3" r="5" class="fd-b" opacity=".22"/><circle cx="255.0" cy="104.8" r="5" class="fd-b" opacity=".22"/><circle cx="250.1" cy="60.3" r="5" class="fd-b" opacity=".22"/><circle cx="294.5" cy="110.1" r="5" class="fd-b" opacity=".22"/><circle cx="233.6" cy="54.6" r="5" class="fd-b" opacity=".22"/><circle cx="230.5" cy="36.1" r="5" class="fd-b" opacity=".22"/><circle cx="285.9" cy="74.4" r="5" class="fd-r"/><circle cx="295.2" cy="72.8" r="5" class="fd-b" opacity=".22"/><circle cx="302.6" cy="82.5" r="5" class="fd-b" opacity=".22"/><circle cx="205.5" cy="101.0" r="5" class="fd-b" opacity=".22"/><circle cx="287.3" cy="59.3" r="5" class="fd-b" opacity=".22"/><circle cx="207.1" cy="66.6" r="5" class="fd-b" opacity=".22"/><circle cx="210.7" cy="56.6" r="5" class="fd-b" opacity=".22"/><circle cx="289.5" cy="48.6" r="5" class="fd-b" opacity=".22"/><circle cx="261.9" cy="79.9" r="5" class="fd-b" opacity=".22"/><circle cx="219.1" cy="112.9" r="5" class="fd-b" opacity=".22"/><circle cx="212.2" cy="102.7" r="5" class="fd-b" opacity=".22"/><circle cx="210.5" cy="76.8" r="5" class="fd-b" opacity=".22"/><circle cx="221.7" cy="59.3" r="5" class="fd-b" opacity=".22"/><circle cx="232.3" cy="130.6" r="5" class="fd-r"/><circle cx="221.4" cy="73.7" r="5" class="fd-b" opacity=".22"/><circle cx="296.1" cy="102.5" r="5" class="fd-b" opacity=".22"/><circle cx="221.7" cy="58.0" r="5" class="fd-b" opacity=".22"/><circle cx="286.6" cy="66.2" r="5" class="fd-b" opacity=".22"/><circle cx="231.4" cy="36.5" r="5" class="fd-b" opacity=".22"/><circle cx="207.5" cy="95.6" r="5" class="fd-b" opacity=".22"/><circle cx="225.2" cy="97.7" r="5" class="fd-b" opacity=".22"/><circle cx="240.1" cy="80.6" r="5" class="fd-b" opacity=".22"/><circle cx="308.3" cy="84.1" r="5" class="fd-b" opacity=".22"/><circle cx="263.7" cy="128.5" r="5" class="fd-b" opacity=".22"/><circle cx="218.2" cy="45.9" r="5" class="fd-b" opacity=".22"/><circle cx="225.9" cy="50.0" r="5" class="fd-b" opacity=".22"/><circle cx="299.3" cy="98.0" r="5" class="fd-b" opacity=".22"/><text x="255" y="186" text-anchor="middle" class="fd-t">2. Drug kills most</text><path d="M329 86h18" class="fd-a" marker-end="url(#arr)"/><circle cx="425" cy="86" r="70" class="fd-dish"/><circle cx="388.4" cy="87.4" r="5" class="fd-r"/><circle cx="455.9" cy="74.4" r="5" class="fd-r"/><circle cx="402.3" cy="130.6" r="5" class="fd-r"/><text x="425" y="186" text-anchor="middle" class="fd-t">3. Survivors</text><path d="M499 86h18" class="fd-a" marker-end="url(#arr)"/><circle cx="595" cy="86" r="70" class="fd-dish"/><circle cx="589.5" cy="92.9" r="5" class="fd-b"/><circle cx="644.2" cy="82.0" r="5" class="fd-r"/><circle cx="595.9" cy="96.1" r="5" class="fd-r"/><circle cx="558.4" cy="87.4" r="5" class="fd-r"/><circle cx="610.1" cy="120.0" r="5" class="fd-r"/><circle cx="547.9" cy="63.2" r="5" class="fd-r"/><circle cx="612.9" cy="99.4" r="5" class="fd-r"/><circle cx="598.3" cy="34.9" r="5" class="fd-r"/><circle cx="559.1" cy="56.1" r="5" class="fd-r"/><circle cx="540.5" cy="81.8" r="5" class="fd-b"/><circle cx="588.1" cy="125.7" r="5" class="fd-r"/><circle cx="597.2" cy="102.3" r="5" class="fd-r"/><circle cx="595.0" cy="104.8" r="5" class="fd-r"/><circle cx="590.1" cy="60.3" r="5" class="fd-r"/><circle cx="634.5" cy="110.1" r="5" class="fd-r"/><circle cx="573.6" cy="54.6" r="5" class="fd-r"/><circle cx="570.5" cy="36.1" r="5" class="fd-r"/><circle cx="625.9" cy="74.4" r="5" class="fd-r"/><circle cx="635.2" cy="72.8" r="5" class="fd-b"/><circle cx="642.6" cy="82.5" r="5" class="fd-r"/><circle cx="545.5" cy="101.0" r="5" class="fd-r"/><circle cx="627.3" cy="59.3" r="5" class="fd-r"/><circle cx="547.1" cy="66.6" r="5" class="fd-r"/><circle cx="550.7" cy="56.6" r="5" class="fd-r"/><circle cx="629.5" cy="48.6" r="5" class="fd-r"/><circle cx="601.9" cy="79.9" r="5" class="fd-r"/><circle cx="559.1" cy="112.9" r="5" class="fd-r"/><circle cx="552.2" cy="102.7" r="5" class="fd-b"/><circle cx="550.5" cy="76.8" r="5" class="fd-r"/><circle cx="561.7" cy="59.3" r="5" class="fd-r"/><circle cx="572.3" cy="130.6" r="5" class="fd-r"/><circle cx="561.4" cy="73.7" r="5" class="fd-r"/><circle cx="636.1" cy="102.5" r="5" class="fd-r"/><circle cx="561.7" cy="58.0" r="5" class="fd-r"/><circle cx="626.6" cy="66.2" r="5" class="fd-r"/><circle cx="571.4" cy="36.5" r="5" class="fd-r"/><circle cx="547.5" cy="95.6" r="5" class="fd-b"/><circle cx="565.2" cy="97.7" r="5" class="fd-r"/><circle cx="580.1" cy="80.6" r="5" class="fd-r"/><circle cx="648.3" cy="84.1" r="5" class="fd-r"/><circle cx="603.7" cy="128.5" r="5" class="fd-r"/><circle cx="558.2" cy="45.9" r="5" class="fd-r"/><circle cx="565.9" cy="50.0" r="5" class="fd-r"/><circle cx="639.3" cy="98.0" r="5" class="fd-r"/><text x="595" y="186" text-anchor="middle" class="fd-t">4. They regrow</text></svg><figcaption>Blue = killed by the antibiotic. Red = already had a resistance mutation before the drug was ever used.</figcaption></figure>
@@ -1571,7 +1568,7 @@ details.rvok[open] { display: grid; gap: 10px; }
   </div>
 
   <div class="sect gut">
-    <div class="kicker">Part 2 <span class="tag hard">Most likely on the test</span></div>
+    <div class="kicker">Part 2 <span class="tag hard">Key for the test</span></div>
     <h2 class="big">Stabilizing, directional, diversifying</h2>
     <div class="start"><span class="lbl">Start here</span><p><b>In everyday words:</b> Selection decides which end of a trait does best: the middle, one side, or both sides.</p><p><b>Picture it:</b> Line everyone up by height. If medium-height people have the most kids, the line squeezes toward the middle. If tall people do, the whole line shifts tall. If both short and tall do and medium loses, the line splits into two groups.</p><p><b>Book word:</b> <b>Stabilizing</b>, <b>directional</b> and <b>diversifying</b> (also called <b>disruptive</b>) selection.</p></div>
     <div class="tool tc-select">
@@ -2357,7 +2354,7 @@ details.rvok[open] { display: grid; gap: 10px; }
     <div class="wb" style="margin-top:14px"><button class="pill" type="button" id="cheatPrint">Print it</button></div>
   </div>
   <article class="cheat gut">
-    <h2 class="ch-title">BIOL 11A final · Tue Dec 8, 2:00 PM · mostly 18.1 and 19.1 to 19.3</h2>
+    <h2 class="ch-title">BIOL 11A final · Tue Dec 8, 2:00 PM · NS 203 · 882 Scantron · ~60% semester, ~40% unit 4</h2>
     <div class="blk"><h3>18.1 Natural selection</h3>
       <p><b>VIP-S</b>: Variation (from mutation), Inheritance (in DNA), Production of too many offspring, then Selection. <b>Populations</b> evolve, not individuals. Mutations are random, selection is not. <b>Fitness</b> = number of offspring.</p></div>
     <div class="blk"><h3>Drug resistance</h3>
@@ -2382,7 +2379,7 @@ details.rvok[open] { display: grid; gap: 10px; }
     <div class="blk"><h3>On the test</h3>
       <p>Watch for "individual" vs "population". In H-W, never take the square root of the dominant percent. Short answers: name the term in bold, then give one example. You've got this, mi amor.</p></div>
   </article>
-  <div class="endrow gut noprint" style="margin-top:0"><button class="done-btn" type="button" data-done="cheat" aria-pressed="false">I read it</button><a class="nextlink" href="#plan">Back to<b>Tonight's plan</b></a></div>
+  <div class="endrow gut noprint" style="margin-top:0"><button class="done-btn" type="button" data-done="cheat" aria-pressed="false">I read it</button><a class="nextlink" href="#plan">Back to<b>Today's plan</b></a></div>
 </section>
 
 <!-- ================= QUIZ ================= -->
@@ -2390,14 +2387,14 @@ details.rvok[open] { display: grid; gap: 10px; }
   <div class="hero gut">
     <div class="kicker fade"><b>Final quiz</b></div>
     <h1 class="giant fade" style="--d:.08s">Mixed final quiz</h1>
-    <p class="lede fade" style="--d:.16s">25 questions, mixed like the real final: mostly the last unit, plus the big ideas. You get new questions every time, and every answer explains why.</p>
+    <p class="lede fade" style="--d:.16s">25 questions, mixed like the real final: about 60% the whole semester and 40% unit 4. You get new questions every time, and every answer explains why.</p>
     <div class="wb" style="margin-top:14px"><a class="pill" href="#mock" style="text-decoration:none;display:inline-flex;align-items:center">Mock final, timed</a> <a class="pill ghost" href="#cards" style="text-decoration:none;display:inline-flex;align-items:center">Vocab flashcards first</a> <a class="pill ghost missonly" href="#retry" style="text-decoration:none;display:inline-flex;align-items:center" hidden>My misses<span class="misscount"></span></a></div>
   </div>
   <div class="sect gut">
     <div class="chips" id="quizMode">
       <button class="chip" type="button" data-m="mix" aria-pressed="true">Like the final</button>
-      <button class="chip" type="button" data-m="last" aria-pressed="false">Last unit only</button>
-      <button class="chip" type="button" data-m="rev" aria-pressed="false">Review only</button>
+      <button class="chip" type="button" data-m="last" aria-pressed="false">Unit 4 only</button>
+      <button class="chip" type="button" data-m="rev" aria-pressed="false">Units 1 to 3 only</button>
     </div>
     <div class="qbar"><span><b id="qScore">0</b>right</span><span id="qCount">0 of 25 answered</span><div class="prog"><i id="qProg"></i></div></div>
     <div class="qset" id="quizList"></div>
@@ -2416,7 +2413,7 @@ details.rvok[open] { display: grid; gap: 10px; }
     <p class="lede">Read the question, say or write your answer, then tap <b>Show a model answer</b> to compare. Hit the bold words and you'll get the points.</p>
     <div class="qset" id="shortList"></div>
   </div>
-  <div class="endrow gut" style="margin-top:0"><button class="done-btn" type="button" data-done="quiz" aria-pressed="false">I took the quiz</button><a class="nextlink" href="#plan">Back to<b>Tonight's plan</b></a></div>
+  <div class="endrow gut" style="margin-top:0"><button class="done-btn" type="button" data-done="quiz" aria-pressed="false">I took the quiz</button><a class="nextlink" href="#plan">Back to<b>Today's plan</b></a></div>
 </section>
 
 <!-- ================= LEVELED PRACTICE ================= -->
@@ -2451,22 +2448,22 @@ details.rvok[open] { display: grid; gap: 10px; }
   <div class="hero gut">
     <div class="kicker fade"><b>Mock final</b> · hard</div>
     <h1 class="giant fade" style="--d:.08s">Practice the real thing</h1>
-    <p class="lede fade" style="--d:.16s">40 multiple choice and 5 short answers, timed <b>1 hr 50 min</b> like your 2:00 to 3:50 slot. Most of it is the last unit and chapter 17. It's harder than the practice on purpose. You won't see answers until you turn it in.</p>
+    <p class="lede fade" style="--d:.16s">40 multiple choice like your 882 Scantron, timed <b>1 hr 50 min</b> like your 2:00 to 3:50 slot. About 60% is the whole semester and 40% is unit 4, like the real one. Short answers at the end are optional. It's harder than the practice on purpose. You won't see answers until you turn it in.</p>
   </div>
   <div class="sect gut" id="mkStartBox">
     <ul class="rows">
       <li><b>Find a quiet spot</b><div><p>No notes, no phone except this page. Have paper for the math.</p></div></li>
       <li><b>Go in order, skip if stuck</b><div><p>You can change any answer until you turn it in.</p></div></li>
-      <li><b>Write the short answers</b><div><p>Type them, or write on paper. After you turn it in, check yours against the model answer.</p></div></li>
+      <li><b>Short answers are optional</b><div><p>The real final is on a Scantron, so focus on the multiple choice. Do the short answers only if you have time.</p></div></li>
     </ul>
     <div class="wb" style="margin-top:18px"><button class="pill" type="button" id="mkStart">Start the mock final</button></div>
   </div>
   <div class="mkbar" id="mkBar" hidden><span class="mkt" id="mkTime">1:50:00</span><span id="mkCount">0 of 44</span><button class="pill" type="button" id="mkTurn">Turn it in</button></div>
   <div class="sect gut" id="mkBody" hidden>
-    <div class="kicker">Part 1</div>
+    <div class="kicker">Part 1 · like the Scantron</div>
     <h2 class="big">Multiple choice and fill in</h2>
     <div class="qset" id="mkList"></div>
-    <div class="kicker" style="margin-top:40px">Part 2</div>
+    <div class="kicker" style="margin-top:40px">Part 2 · optional</div>
     <h2 class="big">Short answers</h2>
     <p class="lede">Answer in full sentences. Use the bold vocab words.</p>
     <div class="qset" id="mkShort"></div>
@@ -3344,7 +3341,7 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 
-/* ---------- Done marks and tonight's plan ---------- */
+/* ---------- Done marks and today's plan ---------- */
 var DONE = load("susie-final-done", {});
 function paintDone() {
   $$(".done-btn").forEach(function (b) { b.setAttribute("aria-pressed", DONE[b.dataset.done] ? "true" : "false"); });
@@ -3637,7 +3634,7 @@ $$(".qset[data-practice]").forEach(function (box) {
 $$(".newset").forEach(function (b) { b.addEventListener("click", function () { var box = $(".qset[data-practice=\"" + b.dataset.for + "\"]"); fillPractice(box); window.scrollTo(0, window.scrollY + box.getBoundingClientRect().top - 90); }); });
 
 /* ---------- Mixed final quiz ---------- */
-var LAST = ["evo", "pop", "forces", "select", "bt"], REV = ["u1", "u2", "u3", "lab"], QN = 25, mode = "mix", score = 0, answered = 0, missed = [], qres = [];
+var LAST = ["evo", "pop", "forces", "select"], REV = ["u1", "u2", "u3", "bt", "lab"], QN = 25, mode = "mix", score = 0, answered = 0, missed = [], qres = [];
 function fromTopics(ts, n) {
   /* spread evenly across topics, then fill up */
   var per = Math.floor(n / ts.length), out = [];
@@ -3646,7 +3643,7 @@ function fromTopics(ts, n) {
   return out.concat(pick(left, n - out.length));
 }
 function newQuiz() {
-  var qs = mode === "last" ? fromTopics(LAST, QN) : mode === "rev" ? fromTopics(REV, QN) : fromTopics(LAST, 16).concat(fromTopics(REV, 9));
+  var qs = mode === "last" ? fromTopics(LAST, QN) : mode === "rev" ? fromTopics(REV, QN) : fromTopics(LAST, 10).concat(fromTopics(REV, 15));
   qs = shuffle(qs); score = 0; answered = 0; missed = []; qres = [];
   var list = $("#quizList"); list.innerHTML = "";
   qs.forEach(function (q, i) {
@@ -3704,7 +3701,7 @@ function paintBest() {
 function startDrill(u, l) {
   dr.u = u; dr.l = l; dr.score = 0; dr.done = 0; dr.res = [];
   var last = ["evo", "pop", "forces", "select"].indexOf(u) >= 0;
-  $("#drKick").innerHTML = last ? "<b>Most likely</b> on your final" : "<b>Key ideas</b> on your final";
+  $("#drKick").innerHTML = last ? "<b>Unit 4</b> · about 40% of your final" : "<b>Comprehensive</b> · about 60% of your final";
   $("#drName").textContent = UNAME[u];
   $("#drSay").textContent = LSAY[l];
   $("#drLearn").href = "#" + u;
@@ -3745,7 +3742,7 @@ $("#drNew").addEventListener("click", function () { startDrill(dr.u, dr.l); var 
 
 /* ---------- Mock final: exam mode, answers at the end ---------- */
 (function () {
-  var PLAN = { evo: 6, pop: 7, forces: 5, select: 5, u1: 4, u2: 4, u3: 3, lab: 2, bt: 4 }, MIN = 110;
+  var PLAN = { u1: 6, u2: 6, u3: 6, bt: 3, lab: 3, evo: 4, pop: 5, forces: 3, select: 4 }, MIN = 110;
   var qs = [], ans = [], shorts = [], selfg = [], endAt = 0, tick = null, over = false;
   function build() {
     qs = [];
@@ -3758,7 +3755,7 @@ $("#drNew").addEventListener("click", function () { startDrill(dr.u, dr.l); var 
     qs = shuffle(qs); ans = qs.map(function () { return null; });
     var hs = SHORT.filter(function (s) { return s.h; });
     function one(ts) { return shuffle(hs.filter(function (s) { return ts.indexOf(s.t) >= 0; }))[0]; }
-    shorts = [one(["pop"])].concat(shuffle(hs.filter(function (s) { return ["evo", "forces", "select"].indexOf(s.t) >= 0; })).slice(0, 2), [one(["u2", "u3"]), one(["bt"])]).filter(Boolean);
+    shorts = [one(["u2"]), one(["u3"]), one(["bt"]), one(["pop"]), one(["evo", "forces", "select"])].filter(Boolean);
     selfg = shorts.map(function () { return null; });
     var list = $("#mkList"); list.innerHTML = "";
     qs.forEach(function (q, i) {
